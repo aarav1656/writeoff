@@ -7,6 +7,7 @@ import { taxPlan } from '@/lib/formula';
 import { price, qty, short, sol, solscan, usd } from '@/lib/format';
 import { Outcome, Progress, executePlan } from '@/lib/execute';
 import { planCsv, receiptCsv } from '@/lib/receipt';
+import { Avatar, CopyButton, Disc, External, Mark, WriteoffBar } from './bits';
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
@@ -23,7 +24,13 @@ function daysLeft(): number {
   return Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 86_400_000));
 }
 
-const ACTION_LABEL: Record<Row['action'], string> = { sell: 'Sell to USDC', close_dust: 'Close dust', abandon: 'No route: burn and close' };
+const SLIPPAGE = 0.01;
+const RATES = [0, 15, 24, 32];
+const SAMPLES = [
+  { addr: 'HPHGUYJnZ42QtDLXj58PRHY3fC84bgTeJA6GCF4L7XwT', title: 'Everyday memecoin trader', sub: 'A handful of losing bags, all with a Jupiter exit' },
+  { addr: '57CLUhRaKwFDma8u3h7NRyZXwTzqyTbJSgUPrDzwev1d', title: 'Heavy pump.fun trader', sub: 'Many positions, partial fills, empty accounts to close' },
+  { addr: 'MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa', title: 'Trading bot', sub: 'Shows how Writeoff refuses wallets that are not retail' },
+];
 
 export function Ledger() {
   const { wallets, select, publicKey, connected, disconnect, signAllTransactions, signTransaction, wallet } = useWallet();
@@ -40,16 +47,17 @@ export function Ledger() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [execError, setExecError] = useState<string | null>(null);
   const [days, setDays] = useState<number | null>(null);
-  const [dustOpen, setDustOpen] = useState(false);
-  const booted = useRef(false);
-
+  const [filter, setFilter] = useState<'all' | 'big' | 'route'>('all');
   const [mounted, setMounted] = useState(false);
+  const booted = useRef(false);
+  const dlg = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
     setDays(daysLeft());
     setMounted(true);
   }, []);
 
-  const run = useCallback(async (wallet: string) => {
+  const run = useCallback(async (w: string) => {
     setScanning(true);
     setError(null);
     setScan(null);
@@ -57,7 +65,7 @@ export function Ledger() {
     setProgress(null);
     setExecError(null);
     try {
-      const res = await fetch(`/api/scan?wallet=${encodeURIComponent(wallet.trim())}`);
+      const res = await fetch(`/api/scan?wallet=${encodeURIComponent(w.trim())}`);
       const body = await res.json();
       if (body.state === 'error') throw new Error(body.error);
       setScan(body as ScanResult);
@@ -90,12 +98,19 @@ export function Ledger() {
   const ok = scan?.state === 'ok' ? scan : null;
   const selectedRows = useMemo(() => (ok ? ok.rows.filter((r) => picked.has(r.mint)) : []), [ok, picked]);
   const selectedLoss = selectedRows.reduce((s, r) => s + r.bookableLossUsd, 0);
+  const selectedPaid = selectedRows.reduce((s, r) => s + r.costBasisUsd, 0);
+  const selectedExit = selectedRows.reduce((s, r) => s + r.exitUsd, 0);
   const plan = taxPlan(selectedLoss, Number(gains) || 0, Number(rate) || 0);
   const dustRows = ok && includeDust ? ok.dust : [];
   const emptyAccts = ok && includeEmpty ? ok.emptyAccounts : [];
   const rentBack = [...selectedRows, ...dustRows].reduce((s, r) => s + r.rentLamports, 0) + emptyAccts.reduce((s, a) => s + a.rentLamports, 0);
-  const canSign = !!ok && connected && publicKey?.toBase58() === ok.wallet && selectedRows.length + dustRows.length + emptyAccts.length > 0 && (!progress || progress.phase === 'done');
+  const owner = !!ok && connected && publicKey?.toBase58() === ok.wallet;
+  const canSign = owner && selectedRows.length + dustRows.length + emptyAccts.length > 0 && (!progress || progress.phase === 'done');
   const busy = !!progress && progress.phase !== 'done';
+  const visible = useMemo(() => {
+    if (!ok) return [];
+    return ok.rows.filter((r) => (filter === 'big' ? r.bookableLossUsd >= 10 : filter === 'route' ? r.routes > 0 : true));
+  }, [ok, filter]);
 
   const toggle = (mint: string) =>
     setPicked((p) => {
@@ -107,6 +122,7 @@ export function Ledger() {
 
   const book = async () => {
     if (!ok || !publicKey) return;
+    dlg.current?.close();
     setExecError(null);
     setOutcome(null);
     try {
@@ -117,13 +133,7 @@ export function Ledger() {
         for (const t of txs) out.push(await signTransaction(t));
         return out;
       };
-      const o = await executePlan({
-        owner: ok.wallet,
-        rows: [...selectedRows, ...dustRows],
-        empties: emptyAccts,
-        signAll,
-        onProgress: setProgress,
-      });
+      const o = await executePlan({ owner: ok.wallet, rows: [...selectedRows, ...dustRows], empties: emptyAccts, signAll, onProgress: setProgress });
       setOutcome(o);
       const fresh = await (await fetch(`/api/scan?wallet=${ok.wallet}`)).json();
       setScan(fresh);
@@ -135,238 +145,334 @@ export function Ledger() {
   };
 
   const installed = wallets.filter((w) => w.readyState === 'Installed');
+  const connectBtn = !mounted ? null : connected && publicKey ? (
+    <button className="btn sm" onClick={() => disconnect()} title="Disconnect">
+      <span className="dot" /> {wallet?.adapter.name} {short(publicKey.toBase58())}
+    </button>
+  ) : installed.length ? (
+    <button className="btn sm" onClick={() => select(installed[0].adapter.name)}>Connect {installed[0].adapter.name}</button>
+  ) : null;
+
+  const lookup = (big?: boolean) => (
+    <form
+      className={big ? 'start-form' : 'lookup'}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (input.trim()) void run(input);
+      }}
+    >
+      <label htmlFor={big ? 'wallet-big' : 'wallet'} className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Wallet address</label>
+      <input id={big ? 'wallet-big' : 'wallet'} className="input mono" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste a Solana address" spellCheck={false} autoComplete="off" />
+      <button type="submit" className="btn primary" disabled={scanning || !input.trim()}>{scanning ? 'Reading' : 'Scan'}</button>
+    </form>
+  );
+
+  const bookLabel = busy ? 'In progress' : selectedRows.length ? `Book ${selectedRows.length} loss${selectedRows.length === 1 ? '' : 'es'}` : 'Select a bag to book';
+  const signHint = !ok ? '' : !connected ? 'Connect the scanned wallet to sign. Reading is open to any address.' : !owner ? 'The connected wallet differs from the scanned address.' : '';
+
+  const figure = (
+    <div className="rail-fig">
+      <span className="rail-label">Bookable loss</span>
+      <span className="figure">{usd(selectedLoss)}</span>
+    </div>
+  );
 
   return (
-    <main className="sheet">
-      <div className="margin" aria-hidden />
-      <header className="masthead">
-        <div className="kicker">
-          <span>Schedule of unrealized losses</span>
-          <span>{days !== null ? `${days} days to the year-end close` : ''}</span>
+    <>
+      <header className="topbar">
+        <div className="topbar-in">
+          <a className="brand" href="/"><Mark /> Writeoff</a>
+          <span className="chip hide-sm"><span className="dot" /> Solana</span>
+          {days !== null && <span className="chip warn hide-sm">Tax year closes in {days} days</span>}
+          {connectBtn}
         </div>
-        <h1>Writeoff</h1>
-        <p className="lede">
-          Every memecoin you still hold under water, priced at the exit Jupiter will actually pay, entered against your gains, sold and closed in one signing session.
-        </p>
       </header>
 
-      <section className="lookup" aria-label="Wallet">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (input.trim()) void run(input);
-          }}
-        >
-          <label htmlFor="wallet">Wallet address</label>
-          <div className="lookup-row">
-            <input id="wallet" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste a Solana address" spellCheck={false} autoComplete="off" />
-            <button type="submit" className="btn ink" disabled={scanning || !input.trim()}>
-              {scanning ? 'Reading the chain' : 'Scan'}
-            </button>
-          </div>
-        </form>
-        <div className="connect">
-          {!mounted ? null : connected && publicKey ? (
-            <div className="connected">
-              <span>{wallet?.adapter.name} {short(publicKey.toBase58())}</span>
-              <button className="link" onClick={() => disconnect()}>Disconnect</button>
+      <main className="wrap">
+        {error && <p className="notice" role="alert">{error} <button className="link" onClick={() => input && void run(input)}>Retry</button></p>}
+
+        {!ok && !scan && !scanning && !error && (
+          <section className="panel start" aria-label="Find your losses">
+            <h1>Find the losses hiding in a wallet</h1>
+            {lookup(true)}
+            <div>
+              <p className="hint" style={{ marginBottom: 8 }}>Or try a public wallet</p>
+              <div className="samples">
+                {SAMPLES.map((s) => (
+                  <button key={s.addr} type="button" className="sample" onClick={() => { setInput(s.addr); void run(s.addr); }}>
+                    <Avatar seed={s.addr} />
+                    <span className="tok-t">
+                      <span className="tok-sym">{s.title}</span>
+                      <span className="tok-sub">{s.sub}</span>
+                    </span>
+                    <span className="mono muted">{short(s.addr)}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          ) : installed.length ? (
-            installed.map((w) => (
-              <button key={w.adapter.name} className="btn" onClick={() => select(w.adapter.name)}>
-                Connect {w.adapter.name}
-              </button>
-            ))
-          ) : (
-            <span className="muted">No wallet extension detected. Paste an address to read any wallet.</span>
-          )}
-        </div>
-      </section>
+            <ul className="steps">
+              <li><b>Read</b><span>Balances come from Solana, what you paid comes from CoinGecko.</span></li>
+              <li><b>Price</b><span>Each bag is valued at what Jupiter will pay for it right now.</span></li>
+              <li><b>Book</b><span>One approval sells every bag and closes its empty account.</span></li>
+            </ul>
+          </section>
+        )}
 
-      {error && <p className="notice" role="alert">{error}</p>}
-      {scanning && <p className="notice quiet">Reading CoinGecko PnL, token accounts on Solana, and a Jupiter exit quote per bag.</p>}
+        {(scan || scanning) && (
+          <div className="ident">
+            <Avatar seed={ok?.wallet ?? scan?.wallet ?? input} />
+            <div className="ident-main">
+              <div className="ident-addr">
+                <span className="mono" style={{ fontSize: 16 }}>{scan ? short(scan.wallet, 5) : short(input || '        ', 5)}</span>
+                {scan && <CopyButton text={scan.wallet} />}
+                {scan && <span className={owner ? 'chip saved' : 'chip'}>{owner ? 'Connected' : 'Watch-only'}</span>}
+              </div>
+              <div className="ident-facts">
+                {ok ? (
+                  <><b>{ok.provenance.heldMints}</b> tokens held, <b>{ok.rows.length}</b> under water, <b>{sol(ok.reclaimableRentLamports)}</b> of rent to reclaim</>
+                ) : scanning ? 'Reading CoinGecko, Solana and Jupiter' : ''}
+              </div>
+            </div>
+            {lookup()}
+          </div>
+        )}
 
-      {scan?.state === 'not_retail' && (
-        <section className="gate">
-          <div className="stamp stamp-red">Not a retail wallet</div>
-          <p>
-            CoinGecko reports {usd(scan.realizedUsd, 0)} realized and {usd(scan.unrealizedUsd, 0)} unrealized across {scan.totalTokens.toLocaleString()} tokens. Writeoff prices wallets under {usd(scan.thresholdUsd, 0)} in aggregate PnL, so no figures are produced here.
-          </p>
-        </section>
-      )}
+        {scan?.state === 'not_retail' && (
+          <section className="panel gate" aria-label="Not a retail wallet">
+            <span className="chip loss">Not a retail wallet</span>
+            <p>This wallet is too large for Writeoff to price. CoinGecko reports its aggregate PnL above {usd(scan.thresholdUsd, 0)}, which marks a trading desk or a bot rather than a person, so no loss figures are shown.</p>
+            <div className="gate-grid">
+              <div><b>{usd(scan.realizedUsd, 0)}</b><span>realized</span></div>
+              <div><b>{usd(scan.unrealizedUsd, 0)}</b><span>unrealized</span></div>
+              <div><b>{scan.totalTokens.toLocaleString()}</b><span>tokens traded</span></div>
+            </div>
+          </section>
+        )}
 
-      {scan?.state === 'empty' && (
-        <section className="gate">
-          <div className="stamp">Nothing to book</div>
-          <p>{scan.reason}</p>
-        </section>
-      )}
+        {scan?.state === 'empty' && (
+          <section className="panel empty" aria-label="Nothing to book">
+            <h2>Nothing to book</h2>
+            <p>{scan.reason}</p>
+          </section>
+        )}
+
+        {scanning && (
+          <div className="grid">
+            <section className="panel" aria-busy="true" aria-label="Loading positions">
+              <div className="panel-head"><h2 className="grow">Losing positions</h2></div>
+              {[0, 1, 2, 3, 4].map((i) => <div className="skel" key={i} />)}
+            </section>
+            <aside className="panel rail" aria-hidden><div className="rail-fig"><span className="rail-label">Bookable loss</span><span className="figure muted">$0.00</span></div></aside>
+          </div>
+        )}
+
+        {ok && (
+          <div className="grid">
+            <div>
+              <section className="panel" aria-label="Losing positions">
+                <div className="panel-head">
+                  <h2 className="grow">Losing positions</h2>
+                  <span className="muted" style={{ fontSize: 13 }}>Largest loss first</span>
+                </div>
+                <div className="toolbar">
+                  <button className="fchip" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button>
+                  <button className="fchip" aria-pressed={filter === 'big'} onClick={() => setFilter('big')}>Loss over $10</button>
+                  <button className="fchip" aria-pressed={filter === 'route'} onClick={() => setFilter('route')}>Has a Jupiter route</button>
+                  <span className="sel-count">
+                    <span>Selected <b>{selectedRows.length}</b> of {ok.rows.length}</span>
+                    <button className="link" onClick={() => setPicked(new Set(ok.rows.filter((r) => r.action === 'sell' && !r.thinExit).map((r) => r.mint)))}>Select all</button>
+                    <button className="link" onClick={() => setPicked(new Set())}>Clear</button>
+                  </span>
+                </div>
+                <table className="tbl">
+                  <thead>
+                    <tr>
+                      <th><span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Select</span></th>
+                      <th>Token</th>
+                      <th className="num">Held</th>
+                      <th className="num">Paid</th>
+                      <th className="num">Jupiter exit</th>
+                      <th>Exit vs paid</th>
+                      <th className="num">Loss</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visible.map((r) => (
+                      <tr key={r.mint} className={picked.has(r.mint) ? '' : 'off'}>
+                        <td><input type="checkbox" className="cb" aria-label={`Select ${r.symbol}`} checked={picked.has(r.mint)} onChange={() => toggle(r.mint)} /></td>
+                        <td className="c-tok">
+                          <div className="tok">
+                            <Disc seed={r.mint} label={r.symbol} />
+                            <div className="tok-t">
+                              <span className="tok-sym">{r.symbol}</span>
+                              <span className="tok-sub">
+                                <a className="ext mono" style={{ fontSize: 12 }} href={`https://solscan.io/token/${r.mint}`} target="_blank" rel="noreferrer">{short(r.mint)} <External /></a>
+                                {r.action === 'abandon' && <span className="chip warn" style={{ height: 20, fontSize: 11 }}>No route: burn</span>}
+                                {r.thinExit && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}`}>Thin exit</span>}
+                              </span>
+                              <span className="tok-meta">Paid {usd(r.costBasisUsd)}, exit {r.routes ? usd(r.exitUsd) : 'none'}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="num c-held"><div className="cell2"><span>{qty(r.held)}</span><span className="sub">avg {price(r.avgCostUsd)}</span></div></td>
+                        <td className="num c-paid">{usd(r.costBasisUsd)}<span className="m-only"></span></td>
+                        <td className="num c-exit">
+                          {r.routes ? (
+                            <div className="cell2"><span>{usd(r.exitUsd)}</span><span className="sub">{r.priceImpactPct !== null ? `${r.priceImpactPct.toFixed(2)}% impact` : 'quoted'}</span></div>
+                          ) : <span className="muted">no route</span>}
+                        </td>
+                        <td className="c-bar"><WriteoffBar paid={r.costBasisUsd} exit={r.exitUsd} /></td>
+                        <td className="num c-loss">
+                          <div className="cell2"><span className="loss-v">{usd(-r.bookableLossUsd)}</span><span className="sub">{r.costBasisUsd > 0 ? `${Math.round((r.bookableLossUsd / r.costBasisUsd) * 100)}% below cost` : ''}</span></div>
+                        </td>
+                      </tr>
+                    ))}
+                    {!visible.length && (
+                      <tr><td colSpan={7} className="muted" style={{ textAlign: 'center', height: 96 }}>{ok.rows.length ? 'No position matches this filter.' : 'No held position sits below its CoinGecko cost at today’s exit.'}</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </section>
+
+              {(ok.dust.length > 0 || ok.emptyAccounts.length > 0) && (
+                <section className="panel" style={{ marginTop: 20 }} aria-label="Rent recovery">
+                  <div className="panel-head"><h2 className="grow">Rent to reclaim</h2><span className="muted" style={{ fontSize: 13 }}>{sol(ok.reclaimableRentLamports)}</span></div>
+                  <div className="rows">
+                    {ok.dust.length > 0 && (
+                      <label className="row">
+                        <input type="checkbox" className="cb" checked={includeDust} onChange={(e) => setIncludeDust(e.target.checked)} />
+                        <span className="grow"><b>Close {ok.dust.length} dust positions</b><span>Under $1 of cost each, {usd(ok.dustBasisUsd)} combined. They are burned, the account is closed, the deposit comes back.</span></span>
+                        <span className="muted">{sol(ok.dust.reduce((s, r) => s + r.rentLamports, 0))}</span>
+                      </label>
+                    )}
+                    {ok.emptyAccounts.length > 0 && (
+                      <label className="row">
+                        <input type="checkbox" className="cb" checked={includeEmpty} onChange={(e) => setIncludeEmpty(e.target.checked)} />
+                        <span className="grow"><b>Close {ok.emptyAccounts.length} empty token accounts</b><span>Nothing is held in them, so closing costs nothing and returns the deposit.</span></span>
+                        <span className="muted">{sol(ok.emptyAccounts.reduce((s, a) => s + a.rentLamports, 0))}</span>
+                      </label>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              <p className="prov">
+                Read at slot {ok.provenance.slot.toLocaleString()}, {new Date(ok.provenance.asOf).toUTCString()}. {ok.provenance.coingeckoRows.toLocaleString()} of {ok.provenance.coingeckoTotalTokens.toLocaleString()} CoinGecko positions scanned, {ok.provenance.heldMints} still held on-chain, {ok.provenance.quoted} priced against Jupiter. Paid is CoinGecko average cost times the balance held on-chain.
+              </p>
+
+              {execError && <p className="notice" role="alert" style={{ marginTop: 16 }}>{execError}</p>}
+
+              {progress && progress.phase !== 'done' && (
+                <section className="panel" style={{ marginTop: 20 }} aria-live="polite" aria-label="Progress">
+                  <div className="panel-head"><h2 className="grow">{progress.phase}</h2><span className="muted" style={{ fontSize: 13 }}>{progress.detail}</span></div>
+                  <ol className="steps-list">
+                    {progress.results.map((r) => (
+                      <li key={r.id}><span className="grow">{r.label}</span><a className="ext mono" style={{ fontSize: 12 }} href={solscan(r.signature)} target="_blank" rel="noreferrer">{short(r.signature, 6)} <External /></a><span className={`state ${r.status}`}>{r.status}</span></li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {outcome && (
+                <section className="panel" style={{ marginTop: 20 }} aria-label="Receipt">
+                  <div className="panel-head"><h2 className="grow">Receipt</h2><span className="chip saved">Booked</span></div>
+                  <ol className="steps-list">
+                    {outcome.results.map((r) => (
+                      <li key={r.id}>
+                        <span className="grow">{r.label}</span>
+                        <a className="ext mono" style={{ fontSize: 12 }} href={solscan(r.signature)} target="_blank" rel="noreferrer">{short(r.signature, 6)} <External /></a>
+                        <b style={{ fontWeight: 500, minWidth: 96, textAlign: 'right' }}>{r.status === 'finalized' ? (r.usdcReceived ? `+${usd(r.usdcReceived)} USDC` : `${(r.solDeltaLamports ?? 0) / 1e9 >= 0 ? '+' : ''}${((r.solDeltaLamports ?? 0) / 1e9).toFixed(5)} SOL`) : r.error ?? r.status}</b>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="totals">
+                    <div className="kv"><span>USDC received</span><b>{usd(outcome.results.reduce((s, r) => s + (r.usdcReceived ?? 0), 0))}</b></div>
+                    <div className="kv"><span>Net SOL, rent back less fees</span><b>{(outcome.results.reduce((s, r) => s + (r.solDeltaLamports ?? 0), 0) / 1e9).toFixed(5)}</b></div>
+                    <div className="kv"><span>Positions verified closed on-chain</span><b>{outcome.postCondition.remainingMints.length === 0 ? 'All' : `${outcome.postCondition.remainingMints.length} remain`}</b></div>
+                    <button className="btn" style={{ marginTop: 12, alignSelf: 'flex-start' }} onClick={() => download(`writeoff-receipt-${outcome.wallet.slice(0, 6)}.csv`, receiptCsv(outcome))}>Download receipt CSV</button>
+                  </div>
+                </section>
+              )}
+            </div>
+
+            <aside className="panel rail" aria-label="Plan">
+              {figure}
+              <div className="rail-sub">{selectedRows.length} of {ok.rows.length} bags{selectedPaid > 0 ? `, ${Math.round((selectedLoss / selectedPaid) * 100)}% below what you paid` : ''}</div>
+              <div>
+                <WriteoffBar paid={selectedPaid} exit={selectedExit} wide />
+                <div className="legend">
+                  <span><i style={{ background: '#4b5563' }} />Exit {usd(selectedExit)}</span>
+                  <span><i style={{ background: 'var(--loss)' }} />Loss {usd(selectedLoss)}</span>
+                  <span>Paid {usd(selectedPaid)}</span>
+                </div>
+              </div>
+              <div className="sep" />
+              <div>
+                <label className="field-label" htmlFor="gains">Realized gains this year</label>
+                <div className="money"><span>$</span><input id="gains" className="input" inputMode="decimal" value={gains} onChange={(e) => setGains(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0" /></div>
+                <div className="chips" role="group" aria-label="Tax rate">
+                  {RATES.map((r) => <button key={r} className="fchip" aria-pressed={Number(rate) === r} onClick={() => setRate(String(r))}>{r}%</button>)}
+                  <input className="input" aria-label="Custom tax rate" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} />
+                </div>
+              </div>
+              <div>
+                <div className="kv"><span>Offset against gains</span><b>{usd(plan.offsetUsd)}</b></div>
+                <div className="kv saved"><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
+                <div className="kv"><span>Sold for, about</span><b>{usd(selectedExit)} USDC</b></div>
+                <div className="kv"><span>Minimum received ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}</b></div>
+                <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
+              </div>
+              <button className="btn primary block" disabled={!canSign || busy} onClick={() => dlg.current?.showModal()}>{bookLabel}</button>
+              {signHint && <p className="hint">{signHint}</p>}
+              <button className="btn" onClick={() => download(`writeoff-plan-${ok.wallet.slice(0, 6)}.csv`, planCsv(ok.wallet, selectedRows, ok.provenance.asOf))} disabled={!selectedRows.length}>Download plan CSV</button>
+            </aside>
+          </div>
+        )}
+
+        <footer className="foot">
+          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko</a>
+          <span>Exits quoted by Jupiter. Settled on Solana.</span>
+          <span>Not tax advice.</span>
+        </footer>
+      </main>
 
       {ok && (
-        <>
-          <section className="summary" aria-label="Plan">
-            <div className="total">
-              <span className="label">Bookable loss, selected</span>
-              <span className="figure loss">{usd(selectedLoss)}</span>
-              <span className="sub">of {usd(ok.totalBookableLossUsd)} on the ledger across {ok.rows.length} positions</span>
-            </div>
-            <div className="offset">
-              <label>
-                <span>Realized gains this year</span>
-                <span className="field"><i>$</i><input inputMode="decimal" value={gains} onChange={(e) => setGains(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0" /></span>
-              </label>
-              <label>
-                <span>Tax rate</span>
-                <span className="field"><input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} /><i>%</i></span>
-              </label>
-              <div className="line"><span>Offset against gains</span><b>{usd(plan.offsetUsd)}</b></div>
-              <div className="line saved"><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
-              <div className="line"><span>Rent returned on close</span><b>{sol(rentBack)}</b></div>
-            </div>
-          </section>
-
-          <section className="ledger" aria-label="Positions">
-            <table>
-              <thead>
-                <tr>
-                  <th className="c-sel" />
-                  <th>Token</th>
-                  <th className="num">Held</th>
-                  <th className="num">Avg cost <em>CoinGecko</em></th>
-                  <th className="num">Cost basis</th>
-                  <th className="num">Jupiter exit</th>
-                  <th className="num">Bookable loss</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ok.rows.map((r) => (
-                  <tr key={r.mint} className={picked.has(r.mint) ? 'on' : ''}>
-                    <td className="c-sel"><input type="checkbox" aria-label={`Select ${r.symbol}`} checked={picked.has(r.mint)} onChange={() => toggle(r.mint)} /></td>
-                    <td>
-                      <b className="sym">{r.symbol}</b>
-                      <a className="mint" href={`https://solscan.io/token/${r.mint}`} target="_blank" rel="noreferrer">{short(r.mint)}</a>
-                    </td>
-                    <td className="num">{qty(r.held)}</td>
-                    <td className="num">{price(r.avgCostUsd)}</td>
-                    <td className="num">{usd(r.costBasisUsd)}</td>
-                    <td className="num">{r.routes ? usd(r.exitUsd) : <span className="muted">no route</span>}</td>
-                    <td className="num loss">{usd(r.bookableLossUsd)}</td>
-                    <td>
-                      <span className={`act act-${r.action}`}>{ACTION_LABEL[r.action]}</span>
-                      {r.thinExit && (
-                        <span className="badge" title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}`}>Thin exit</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-                {!ok.rows.length && (
-                  <tr><td colSpan={8} className="muted pad">No held position sits below its CoinGecko cost at today&apos;s exit.</td></tr>
-                )}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td colSpan={6}>Total bookable loss</td>
-                  <td className="num loss total-cell">{usd(ok.totalBookableLossUsd)}</td>
-                  <td />
-                </tr>
-              </tfoot>
-            </table>
-
-            {(ok.dust.length > 0 || ok.emptyAccounts.length > 0) && (
-              <div className="rent">
-                <h2>Rent recovery</h2>
-                {ok.dust.length > 0 && (
-                  <div className="rent-row">
-                    <label>
-                      <input type="checkbox" checked={includeDust} onChange={(e) => setIncludeDust(e.target.checked)} />
-                      <span><b>Dust: close accounts, reclaim rent</b> {ok.dust.length} positions under $1 of cost basis ({usd(ok.dustBasisUsd)} combined)</span>
-                    </label>
-                    <button className="link" onClick={() => setDustOpen((o) => !o)}>{dustOpen ? 'Hide' : 'Show'}</button>
-                  </div>
-                )}
-                {dustOpen && (
-                  <ul className="dust">
-                    {ok.dust.map((r) => (
-                      <li key={r.mint}><b>{r.symbol}</b><span>{qty(r.held)} held</span><span>{usd(r.costBasisUsd, 4)} basis</span><span>{sol(r.rentLamports)}</span></li>
-                    ))}
-                  </ul>
-                )}
-                {ok.emptyAccounts.length > 0 && (
-                  <div className="rent-row">
-                    <label>
-                      <input type="checkbox" checked={includeEmpty} onChange={(e) => setIncludeEmpty(e.target.checked)} />
-                      <span><b>Empty token accounts</b> {ok.emptyAccounts.length} closable, {sol(ok.emptyAccounts.reduce((s, a) => s + a.rentLamports, 0))} locked as rent</span>
-                    </label>
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
-
-          <section className="actions">
-            <div>
-              <button className="btn ink big" disabled={!canSign || busy} onClick={book}>
-                {busy ? 'In progress' : `Book ${selectedRows.length} loss${selectedRows.length === 1 ? '' : 'es'} and close accounts`}
-              </button>
-              {!connected && <p className="muted">Connect the scanned wallet to sign. Reading is open to any address.</p>}
-              {connected && publicKey && publicKey.toBase58() !== ok.wallet && <p className="muted">Connected wallet differs from the scanned address.</p>}
-            </div>
-            <button className="btn" onClick={() => download(`writeoff-plan-${ok.wallet.slice(0, 6)}.csv`, planCsv(ok.wallet, selectedRows, ok.provenance.asOf))} disabled={!selectedRows.length}>
-              Download plan CSV
-            </button>
-          </section>
-
-          <p className="prov">
-            Read at slot {ok.provenance.slot.toLocaleString()} on {new Date(ok.provenance.asOf).toUTCString()}. {ok.provenance.coingeckoRows.toLocaleString()} of {ok.provenance.coingeckoTotalTokens.toLocaleString()} CoinGecko positions scanned, {ok.provenance.heldMints} still held on-chain, {ok.provenance.quoted} priced against Jupiter. Cost basis is CoinGecko average cost times the balance held on-chain.
-          </p>
-        </>
+        <div className="dock">
+          {figure}
+          <button className="btn primary" disabled={!canSign || busy} onClick={() => dlg.current?.showModal()}>{bookLabel}</button>
+        </div>
       )}
 
-      {execError && <p className="notice" role="alert">{execError}</p>}
-      {progress && progress.phase !== 'done' && (
-        <section className="progress" aria-live="polite">
-          <span className="label">{progress.phase}</span>
-          <p>{progress.detail}</p>
-          <ol>
-            {progress.results.map((r) => (
-              <li key={r.id}><span>{r.label}</span><a href={solscan(r.signature)} target="_blank" rel="noreferrer">{short(r.signature, 6)}</a><b>{r.status}</b></li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {outcome && (
-        <section className="receipt" aria-label="Receipt">
-          <div className="paper">
-            <div className="stamp stamp-green">Booked</div>
-            <h2>Receipt</h2>
-            <p className="rline">{outcome.wallet}</p>
-            <p className="rline">{new Date(outcome.finishedAt).toUTCString()}</p>
-            <hr />
-            <ol>
-              {outcome.results.map((r) => (
-                <li key={r.id} className={r.status}>
-                  <span>{r.label}</span>
-                  <a href={solscan(r.signature)} target="_blank" rel="noreferrer">{short(r.signature, 6)}</a>
-                  <b>{r.status === 'finalized' ? (r.usdcReceived ? `+${usd(r.usdcReceived)} USDC` : `${(r.solDeltaLamports ?? 0) / 1e9 >= 0 ? '+' : ''}${((r.solDeltaLamports ?? 0) / 1e9).toFixed(5)} SOL`) : r.error ?? r.status}</b>
-                </li>
-              ))}
-            </ol>
-            <hr />
-            <div className="rtotal"><span>USDC received</span><b>{usd(outcome.results.reduce((s, r) => s + (r.usdcReceived ?? 0), 0))}</b></div>
-            <div className="rtotal"><span>Net SOL (rent back, less fees)</span><b>{(outcome.results.reduce((s, r) => s + (r.solDeltaLamports ?? 0), 0) / 1e9).toFixed(5)}</b></div>
-            <div className="rtotal"><span>Positions verified closed on-chain</span><b>{outcome.postCondition.remainingMints.length === 0 ? 'all' : `${outcome.postCondition.remainingMints.length} remain`}</b></div>
-            <button className="btn ink" onClick={() => download(`writeoff-receipt-${outcome.wallet.slice(0, 6)}.csv`, receiptCsv(outcome))}>Download receipt CSV</button>
+      <dialog ref={dlg} aria-labelledby="dlg-title" onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }}>
+        <div className="dlg-head">
+          <h2 id="dlg-title">Review before you sign</h2>
+          <p>Your wallet asks once. Each sale and its account close happen in one transaction, all or nothing per bag.</p>
+        </div>
+        <div className="dlg-list">
+          {selectedRows.map((r) => (
+            <label className="dlg-row" key={r.mint}>
+              <input type="checkbox" className="cb" checked onChange={() => toggle(r.mint)} aria-label={`Remove ${r.symbol} from the batch`} />
+              <Disc seed={r.mint} label={r.symbol} size={28} />
+              <span className="grow"><b style={{ fontWeight: 500 }}>Sell {qty(r.held)} {r.symbol}</b><span className="sub">Close the account, rent back {sol(r.rentLamports)}</span></span>
+              <b style={{ fontWeight: 500 }}>+{usd(r.exitUsd)}</b>
+            </label>
+          ))}
+          {dustRows.length > 0 && <div className="dlg-row"><span className="grow"><b style={{ fontWeight: 500 }}>Close {dustRows.length} dust positions</b></span><span className="muted">{sol(dustRows.reduce((s, r) => s + r.rentLamports, 0))}</span></div>}
+          {emptyAccts.length > 0 && <div className="dlg-row"><span className="grow"><b style={{ fontWeight: 500 }}>Close {emptyAccts.length} empty accounts</b></span><span className="muted">{sol(emptyAccts.reduce((s, a) => s + a.rentLamports, 0))}</span></div>}
+        </div>
+        <div className="dlg-foot">
+          <div>
+            <div className="kv"><span>You receive about</span><b>{usd(selectedExit)} USDC</b></div>
+            <div className="kv"><span>At least ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))} USDC</b></div>
+            <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
+            <div className="kv"><span>Loss booked</span><b>{usd(selectedLoss)}</b></div>
           </div>
-        </section>
-      )}
-
-      <footer>
-        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko</a>
-        <span>Exits quoted by Jupiter. Settled on Solana.</span>
-        <span>Not tax advice.</span>
-      </footer>
-    </main>
+          <div className="dlg-actions">
+            <button className="btn" onClick={() => dlg.current?.close()}>Cancel</button>
+            <button className="btn primary" onClick={book} disabled={!canSign}>Approve in wallet</button>
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 }

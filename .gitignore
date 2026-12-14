@@ -11,3 +11,5 @@ tsconfig.tsbuildinfo
 .vercel
 submission/*.mp4
 submission/DONE.md
+design-research/
+.uicraft-read.json

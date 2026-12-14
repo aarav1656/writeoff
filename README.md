@@ -34,11 +34,11 @@ Wallets whose aggregate CoinGecko PnL passes $1,000,000 receive a **Not a retail
 
 ## Screenshots
 
-![Ledger summary with the offset panel](docs/ledger.png)
+![Losing positions with the plan rail: bookable loss, offset against gains, tax saved, rent returned](docs/ledger.png)
 
-![Positions with live Jupiter exits](docs/positions.png)
+![Review before you sign: every sale and account close, untickable per bag](docs/positions.png)
 
-![A bot wallet receiving the not-retail stamp](docs/bot-gate.png)
+![A bot wallet refused by the retail gate](docs/bot-gate.png)
 
 ## How CoinGecko API is used
 
