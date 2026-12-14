@@ -42,6 +42,6 @@ export function swapInstructions(quote: Quote, userPublicKey: string): Promise<S
   return getJson<SwapInstructions>(`${ROOT}/swap-instructions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ quoteResponse: quote, userPublicKey, wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true }),
+    body: JSON.stringify({ quoteResponse: quote, userPublicKey, wrapAndUnwrapSol: false, dynamicComputeUnitLimit: true, prioritizationFeeLamports: { priorityLevelWithMaxLamports: { maxLamports: 200000, priorityLevel: 'high' } } }),
   });
 }

@@ -1,0 +1,12 @@
+import fs from 'fs';
+import { Connection, VersionedTransaction } from '@solana/web3.js';
+const env = Object.fromEntries(fs.readFileSync(new URL('../.env', import.meta.url), 'utf8').split('\n').filter((l) => l.includes('=')).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')]));
+const w='FUFi7WSDyycfJxthQY9ANdSHQZjKkfmtbw6eptWo9f56';
+const scan = await (await fetch('http://localhost:3111/api/scan?wallet='+w)).json();
+const r = scan.rows.find((x:any)=>x.action==='abandon'); console.log(JSON.stringify({sym:r.symbol,held:r.held,heldRaw:r.heldRaw,prog:r.program,acct:r.account,exit:r.exitUsd,routes:r.routes}));
+const built = await (await fetch('http://localhost:3111/api/build',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({owner:w,items:[{mint:r.mint,program:r.program,intent:'burn'}],empties:[]})})).json();
+const tx = VersionedTransaction.deserialize(Buffer.from(built.txs[0].base64,'base64'));
+console.log(tx.message.compiledInstructions.map(i=>({p:tx.message.staticAccountKeys[i.programIdIndex].toBase58().slice(0,6), d:Buffer.from(i.data).toString('hex')})));
+const conn=new Connection(env.SOLANA_RPC_URL);
+const sim=await conn.simulateTransaction(tx,{sigVerify:false,replaceRecentBlockhash:true});
+console.log(sim.value.err, sim.value.logs);
