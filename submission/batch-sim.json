@@ -1,0 +1,59 @@
+{
+  "ranAt": "2026-12-14T07:07:34.763Z",
+  "finalizedSlot": 481320445,
+  "wallet": "HPHGUYJnZ42QtDLXj58PRHY3fC84bgTeJA6GCF4L7XwT",
+  "bags": 6,
+  "transactions": 6,
+  "allClean": true,
+  "reclaimableRentLamports": 4552600,
+  "buildKeys": [
+    "txs",
+    "failures",
+    "blockhash",
+    "lastValidBlockHeight"
+  ],
+  "txs": [
+    {
+      "label": "Sell and close 42cX",
+      "kind": "sell_close",
+      "bytes": 775,
+      "err": null,
+      "unitsConsumed": 119484
+    },
+    {
+      "label": "Sell and close 4nV5",
+      "kind": "sell_close",
+      "bytes": 774,
+      "err": null,
+      "unitsConsumed": 114731
+    },
+    {
+      "label": "Sell and close 3JgF",
+      "kind": "sell_close",
+      "bytes": 765,
+      "err": null,
+      "unitsConsumed": 89256
+    },
+    {
+      "label": "Sell and close E6Lw",
+      "kind": "sell_close",
+      "bytes": 687,
+      "err": null,
+      "unitsConsumed": 86692
+    },
+    {
+      "label": "Sell and close GvV7",
+      "kind": "sell_close",
+      "bytes": 700,
+      "err": null,
+      "unitsConsumed": 135588
+    },
+    {
+      "label": "Sell and close 5EXx",
+      "kind": "sell_close",
+      "bytes": 1020,
+      "err": null,
+      "unitsConsumed": 115192
+    }
+  ]
+}

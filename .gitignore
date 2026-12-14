@@ -9,3 +9,5 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 *.log
 .vercel
+submission/*.mp4
+submission/DONE.md

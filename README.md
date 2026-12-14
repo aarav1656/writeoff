@@ -26,7 +26,7 @@ Wallets whose aggregate CoinGecko PnL passes $1,000,000 receive a **Not a retail
 
 ## Evidence
 
-- 45 wallets sampled from live pump.fun trades: 36 priced end to end, 5 stamped as not retail by the PnL gate, 4 rejected as invalid addresses.
+- 100 wallets sampled from live pump.fun trades at finalized slot 481,314,939: 68 priced end to end, 16 stamped as not retail by the PnL gate. Of the 50 losing bags found, 48 (96%) have a Jupiter exit, and the real exit books $52.52 more loss than CoinGecko spot values show. The call and the sample are in `submission/NUMBERS.md`; `submission/wow.mjs` reproduces it.
 - The bot wallet `MfDuWe...` reads $3.06B realized in CoinGecko and is stamped. The retail wallet `57CLUh...` returns 18 held losing positions with $1,251.07 of bookable loss across 157 CoinGecko rows.
 - 34 sell-and-close, burn-and-close and close-empty transactions built by the app for four sampled retail wallets simulate clean on Solana mainnet (`tests/simulate.mts`, signature verification off, fee payer is the sampled wallet).
 - `tests/scan.test.ts` re-reads CoinGecko, the RPC and Jupiter independently and checks every row. Skewing the formula turns it red; restoring it turns it green.
