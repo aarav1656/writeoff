@@ -14,6 +14,15 @@ export interface Quote {
 }
 
 export async function quoteToUsdc(mint: string, amountRaw: string, slippageBps = 100): Promise<Quote | null> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const q = await quoteOnce(mint, amountRaw, slippageBps);
+    if (q) return q;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  return null;
+}
+
+async function quoteOnce(mint: string, amountRaw: string, slippageBps: number): Promise<Quote | null> {
   const url = `${ROOT}/quote?inputMint=${mint}&outputMint=${USDC_MINT}&amount=${amountRaw}&slippageBps=${slippageBps}`;
   try {
     return await getJson<Quote>(url);
