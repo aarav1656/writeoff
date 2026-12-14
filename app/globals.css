@@ -73,8 +73,8 @@ button { font: inherit; color: inherit; }
 .ident { display: flex; align-items: center; gap: 14px; padding: 0 0 20px; flex-wrap: wrap; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; }
 .ident-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.tok-meta { display: none; font-size: 12px; line-height: 16px; color: var(--text-2); }
-.ident-addr { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 500; line-height: 24px; }
+.tok-meta { display: none; font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; }
+.ident-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 16px; font-weight: 500; line-height: 24px; }
 .ident-facts { color: var(--text-2); font-size: 13px; }
 .ident-facts b { color: var(--text); font-weight: 500; }
 .lookup { display: flex; gap: 8px; margin-left: auto; width: min(460px, 100%); }

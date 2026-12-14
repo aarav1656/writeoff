@@ -163,11 +163,14 @@ export function Ledger() {
     >
       <label htmlFor={big ? 'wallet-big' : 'wallet'} className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>Wallet address</label>
       <input id={big ? 'wallet-big' : 'wallet'} className="input mono" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Paste a Solana address" spellCheck={false} autoComplete="off" />
-      <button type="submit" className="btn primary" disabled={scanning || !input.trim()}>{scanning ? 'Reading' : 'Scan'}</button>
+      <button type="submit" className="btn primary" disabled={scanning}>{scanning ? 'Reading' : 'Scan'}</button>
     </form>
   );
 
-  const bookLabel = busy ? 'In progress' : selectedRows.length ? `Book ${selectedRows.length} loss${selectedRows.length === 1 ? '' : 'es'}` : 'Select a bag to book';
+  const bookLabel = busy ? 'In progress' : !selectedRows.length ? 'Select a bag to book' : !connected ? `Connect wallet to book ${selectedRows.length}` : !owner ? 'Connect the scanned wallet' : `Book ${selectedRows.length} loss${selectedRows.length === 1 ? '' : 'es'}`;
+  const needsConnect = !!ok && !connected && selectedRows.length > 0 && installed.length > 0;
+  const onBook = () => (needsConnect ? select(installed[0].adapter.name) : dlg.current?.showModal());
+  const bookDisabled = busy || (!needsConnect && !canSign);
   const signHint = !ok ? '' : !connected ? 'Connect the scanned wallet to sign. Reading is open to any address.' : !owner ? 'The connected wallet differs from the scanned address.' : '';
 
   const figure = (
@@ -226,6 +229,7 @@ export function Ledger() {
                 <span className="mono" style={{ fontSize: 16 }}>{scan ? short(scan.wallet, 5) : short(input || '        ', 5)}</span>
                 {scan && <CopyButton text={scan.wallet} />}
                 {scan && <span className={owner ? 'chip saved' : 'chip'}>{owner ? 'Connected' : 'Watch-only'}</span>}
+                {ok && <span className="chip" title={`Read at ${new Date(ok.provenance.asOf).toUTCString()}`}>Slot {ok.provenance.slot.toLocaleString()} · {new Date(ok.provenance.asOf).toISOString().slice(11, 16)} UTC</span>}
               </div>
               <div className="ident-facts">
                 {ok ? (
@@ -310,7 +314,7 @@ export function Ledger() {
                                 {r.action === 'abandon' && <span className="chip warn" style={{ height: 20, fontSize: 11 }}>No route: burn</span>}
                                 {r.thinExit && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}`}>Thin exit</span>}
                               </span>
-                              <span className="tok-meta">Paid {usd(r.costBasisUsd)}, exit {r.routes ? usd(r.exitUsd) : 'none'}</span>
+                              <span className="tok-meta">Paid {usd(r.costBasisUsd)} · Exit {r.routes ? usd(r.exitUsd) : 'none'}</span>
                             </div>
                           </div>
                         </td>
@@ -412,17 +416,18 @@ export function Ledger() {
                 <div className="money"><span>$</span><input id="gains" className="input" inputMode="decimal" value={gains} onChange={(e) => setGains(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0" /></div>
                 <div className="chips" role="group" aria-label="Tax rate">
                   {RATES.map((r) => <button key={r} className="fchip" aria-pressed={Number(rate) === r} onClick={() => setRate(String(r))}>{r}%</button>)}
-                  <input className="input" aria-label="Custom tax rate" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} />
+                  <input className="input" aria-label="Other tax rate" placeholder="Other" inputMode="decimal" value={RATES.includes(Number(rate)) ? '' : rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} />
                 </div>
               </div>
               <div>
                 <div className="kv"><span>Offset against gains</span><b>{usd(plan.offsetUsd)}</b></div>
-                <div className="kv saved"><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
+                <div className={plan.taxSavedUsd > 0 ? 'kv saved' : 'kv'}><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
                 <div className="kv"><span>Sold for, about</span><b>{usd(selectedExit)} USDC</b></div>
                 <div className="kv"><span>Minimum received ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}</b></div>
                 <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
               </div>
-              <button className="btn primary block" disabled={!canSign || busy} onClick={() => dlg.current?.showModal()}>{bookLabel}</button>
+              {!(Number(gains) > 0) && <p className="hint">Enter this year’s realized gains to see the tax saved.</p>}
+              <button className="btn primary block" disabled={bookDisabled} onClick={onBook}>{bookLabel}</button>
               {signHint && <p className="hint">{signHint}</p>}
               <button className="btn" onClick={() => download(`writeoff-plan-${ok.wallet.slice(0, 6)}.csv`, planCsv(ok.wallet, selectedRows, ok.provenance.asOf))} disabled={!selectedRows.length}>Download plan CSV</button>
             </aside>
@@ -439,7 +444,7 @@ export function Ledger() {
       {ok && (
         <div className="dock">
           {figure}
-          <button className="btn primary" disabled={!canSign || busy} onClick={() => dlg.current?.showModal()}>{bookLabel}</button>
+          <button className="btn primary" disabled={bookDisabled} onClick={onBook}>{bookLabel}</button>
         </div>
       )}
 
@@ -464,6 +469,7 @@ export function Ledger() {
           <div>
             <div className="kv"><span>You receive about</span><b>{usd(selectedExit)} USDC</b></div>
             <div className="kv"><span>At least ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))} USDC</b></div>
+            <div className="kv"><span>Worst price impact</span><b>{Math.max(0, ...selectedRows.map((r) => r.priceImpactPct ?? 0)).toFixed(2)}%</b></div>
             <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
             <div className="kv"><span>Loss booked</span><b>{usd(selectedLoss)}</b></div>
           </div>
