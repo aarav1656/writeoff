@@ -1,0 +1,49 @@
+import { getJson } from './http';
+
+const ROOT = 'https://pro-api.coingecko.com/api/v3';
+export const PAGE_SIZE = 100;
+export const MAX_PAGES = 5;
+
+function headers() {
+  const key = process.env.COINGECKO_API_KEY;
+  if (!key) throw new Error('COINGECKO_API_KEY is not configured');
+  return { 'x-cg-pro-api-key': key, accept: 'application/json' };
+}
+
+export interface PnlRow {
+  address: string;
+  name: string;
+  symbol: string;
+  decimals: number;
+  realized_pnl_usd: string | null;
+  unrealized_pnl_usd: string | null;
+  average_buy_price_usd: string | null;
+  total_buy_usd: string | null;
+  total_sell_usd: string | null;
+}
+
+export interface PnlPage {
+  total_realized_pnl_usd: string;
+  total_unrealized_pnl_usd: string;
+  total_tokens: number;
+  token_stats: PnlRow[];
+}
+
+export async function fetchPnlPage(wallet: string, page: number): Promise<PnlPage> {
+  const url = `${ROOT}/onchain/wallets/${wallet}/pnl?networks=solana&per_page=${PAGE_SIZE}&page=${page}`;
+  const body = await getJson<{ data: { attributes: PnlPage } }>(url, { headers: headers() });
+  return body.data.attributes;
+}
+
+export async function fetchTokenPrices(mints: string[]): Promise<Record<string, number>> {
+  const out: Record<string, number> = {};
+  for (let i = 0; i < mints.length; i += 30) {
+    const chunk = mints.slice(i, i + 30);
+    const url = `${ROOT}/onchain/simple/networks/solana/token_price/${chunk.join(',')}`;
+    const body = await getJson<{ data: { attributes: { token_prices: Record<string, string | null> } } }>(url, { headers: headers() });
+    for (const [mint, price] of Object.entries(body.data.attributes.token_prices ?? {})) {
+      if (price !== null && Number.isFinite(Number(price))) out[mint] = Number(price);
+    }
+  }
+  return out;
+}
