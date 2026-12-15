@@ -51,6 +51,7 @@ All calls are made server side with the Pro API key in the `x-cg-pro-api-key` he
 - `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` supplies each wallet's token list and the average buy price that sets the cost basis. Writeoff pages through up to five pages (500 positions) and reports how many of the wallet's positions it covered.
 - `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows, followed by cursor. Realized gain per sell is the sell value minus the amount sold times CoinGecko's average cost for that token, which prefills the gains field. The wallet's lifetime realized PnL is the fallback when no sells come back.
 - The same response carries the wallet's realized and unrealized totals, which drive the retail gate.
+- `GET /onchain/wallets/{address}/balances?networks=solana` supplies each held token's CoinGecko balance, cross-checked against the on-chain amount (a gap above 0.5% marks the row Balance unconfirmed and the on-chain amount is the one signed) and its `total_reserve_in_usd`, shown as the Pool figure and raising Thin exit when the reserve is under 5x the position's exit value.
 - `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the CoinGecko spot value of each held token, compared against the Jupiter exit to raise the Thin exit badge.
 
 Data by CoinGecko, linked in the footer of every page.

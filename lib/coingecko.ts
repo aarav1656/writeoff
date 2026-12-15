@@ -60,6 +60,28 @@ export async function fetchTradesPage(wallet: string, from: string, to: string, 
   return { trades: body.data ?? [], nextCursor: body.meta?.next_cursor ?? null };
 }
 
+export interface BalanceRow {
+  address: string;
+  token_type: string;
+  balance: string;
+  total_reserve_in_usd: string | null;
+}
+
+export interface Balances {
+  holdings: number;
+  rows: BalanceRow[];
+}
+
+export async function fetchBalances(wallet: string): Promise<Balances> {
+  const url = `${ROOT}/onchain/wallets/${wallet}/balances?networks=solana`;
+  const body = await getJson<{ data: { attributes: { balances: (BalanceRow & { network: string })[]; networks: { network: string; holdings: number }[] } } }>(url, { headers: headers() });
+  const a = body.data.attributes;
+  return {
+    holdings: a.networks.find((n) => n.network === 'solana')?.holdings ?? 0,
+    rows: a.balances.filter((b) => b.network === 'solana' && b.token_type !== 'native'),
+  };
+}
+
 export async function fetchTokenPrices(mints: string[]): Promise<Record<string, number>> {
   const out: Record<string, number> = {};
   for (let i = 0; i < mints.length; i += 30) {

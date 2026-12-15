@@ -1,9 +1,9 @@
 import { PublicKey } from '@solana/web3.js';
-import { PnlRow, MAX_PAGES, fetchPnlPage, fetchTokenPrices } from './coingecko';
+import { Balances, PnlRow, MAX_PAGES, fetchBalances, fetchPnlPage, fetchTokenPrices } from './coingecko';
 import { HeldAccount, readTokenAccounts } from './chain';
 import { mapLimit } from './http';
 import { quoteToUsdc } from './jupiter';
-import { bookableLossUsd, classify, costBasisUsd, isThinExit } from './formula';
+import { balanceUnconfirmed, bookableLossUsd, classify, costBasisUsd, isThinExit, isThinReserve } from './formula';
 import { DUST_BASIS_USD, EmptyAccount, OUTLIER_USD, Provenance, Row, ScanResult, USDC_MINT, USDT_MINT, WSOL_MINT } from './types';
 
 const QUOTE_BUDGET = 40;
@@ -39,7 +39,8 @@ export async function scanWallet(input: string): Promise<ScanResult> {
   const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fetchPnlPage(wallet, i + 2)));
   const pnlRows: PnlRow[] = [first, ...rest].flatMap((p) => p.token_stats);
 
-  const { accounts, slot } = await readTokenAccounts(wallet);
+  const [{ accounts, slot }, balances] = await Promise.all([readTokenAccounts(wallet), fetchBalances(wallet).catch((): Balances | null => null)]);
+  const cgByMint = new Map((balances?.rows ?? []).map((b) => [b.address, b]));
   const canonical = accounts.filter((a) => a.canonical);
   const heldByMint = new Map<string, HeldAccount>();
   for (const a of canonical) if (BigInt(a.amountRaw) > 0n) heldByMint.set(a.mint, a);
@@ -67,6 +68,9 @@ export async function scanWallet(input: string): Promise<ScanResult> {
 
   const build = (c: Cand, exitUsd: number, routes: number, impact: number | null, cgPrice: number | undefined): Row => {
     const cgValue = cgPrice === undefined ? null : cgPrice * c.acct.uiAmount;
+    const bal = cgByMint.get(c.acct.mint);
+    const cgBalance = bal ? Number(bal.balance) : null;
+    const reserve = bal?.total_reserve_in_usd != null && Number.isFinite(Number(bal.total_reserve_in_usd)) ? Number(bal.total_reserve_in_usd) : null;
     return {
       mint: c.acct.mint,
       symbol: c.pnl.symbol,
@@ -83,8 +87,11 @@ export async function scanWallet(input: string): Promise<ScanResult> {
       routes,
       priceImpactPct: impact,
       cgValueUsd: cgValue,
+      cgBalance,
+      balanceUnconfirmed: balanceUnconfirmed(cgBalance, c.acct.uiAmount),
+      poolReserveUsd: reserve,
       bookableLossUsd: bookableLossUsd(c.basis, exitUsd),
-      thinExit: routes > 0 && isThinExit(exitUsd, cgValue),
+      thinExit: routes > 0 && (isThinExit(exitUsd, cgValue) || isThinReserve(reserve, exitUsd)),
       action: classify(c.basis, routes > 0, exitUsd),
     };
   };
@@ -108,6 +115,10 @@ export async function scanWallet(input: string): Promise<ScanResult> {
     quoted: toQuote.length,
     skippedUnquoted: bigC.length - toQuote.length,
     nonCanonicalAccounts: accounts.length - canonical.length,
+    balancesRead: balances !== null,
+    coingeckoBalanceRows: balances?.rows.length ?? 0,
+    coingeckoBalanceHoldings: balances?.holdings ?? 0,
+    balanceUnconfirmed: [...rows, ...dust].filter((r) => r.balanceUnconfirmed).length,
   };
 
   if (!rows.length && !dust.length && !emptyAccounts.length) {

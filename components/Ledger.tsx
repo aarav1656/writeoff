@@ -315,9 +315,10 @@ export function Ledger() {
                               <span className="tok-sub">
                                 <a className="ext mono" style={{ fontSize: 12 }} href={`https://solscan.io/token/${r.mint}`} target="_blank" rel="noreferrer">{short(r.mint)} <External /></a>
                                 {r.action === 'abandon' && <span className="chip warn" style={{ height: 20, fontSize: 11 }}>No route: burn</span>}
-                                {r.thinExit && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}`}>Thin exit</span>}
+                                {r.balanceUnconfirmed && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={r.cgBalance === null ? 'CoinGecko has no balance for this mint; the on-chain amount is used' : `CoinGecko balance ${qty(r.cgBalance)} differs from the on-chain ${qty(r.held)}; the on-chain amount is used`}>Balance unconfirmed</span>}
+                                {r.thinExit && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}; pool reserve ${r.poolReserveUsd !== null ? usd(r.poolReserveUsd) : 'n/a'}`}>Thin exit</span>}
                               </span>
-                              <span className="tok-meta">Paid {usd(r.costBasisUsd)} · Exit {r.routes ? usd(r.exitUsd) : 'none'}</span>
+                              <span className="tok-meta">Paid {usd(r.costBasisUsd)} · Exit {r.routes ? usd(r.exitUsd) : 'none'} · Pool {r.poolReserveUsd !== null ? usd(r.poolReserveUsd) : 'n/a'}</span>
                             </div>
                           </div>
                         </td>
