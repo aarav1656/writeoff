@@ -13,6 +13,10 @@ const baseId = (k) => k.split('@')[0];
 const LBASE = {}; const lineKeys = [...new Set(LIDS.map(baseId))];
 lineKeys.forEach((id, i) => { LBASE[id] = [i === 0 ? SC.live[0] : (T[lineKeys[i - 1]][1] + T[id][0]) / 2, i === lineKeys.length - 1 ? SC.live[1] : (T[id][1] + T[lineKeys[i + 1]][0]) / 2]; });
 const LB = LIDS.map((k) => { const [a, b] = LBASE[baseId(k)]; const f = k.includes('@') ? parseFloat(k.split('@')[1]) : 0; return [a + (b - a) * f, b]; });
+const BJ = JSON.parse(fs.readFileSync(D + '../batch-sim-fresh.json', 'utf8'));
+const BATCH = JSON.stringify({ n: BJ.transactions, slot: BJ.finalizedSlot, ran: BJ.ranAt, rows: BJ.txs.map((t) => ({ l: t.label, k: t.kind })) });
+const L7 = [(T.pm ? 0 : 0)];
+const XB = [(T.l6[1] + T.l7[0]) / 2, (T.l7[1] + T.l8[0]) / 2];
 const hasAudio = fs.existsSync(D + 'assets/mix.wav');
 const hasLive = fs.existsSync(D + 'assets/live.mp4');
 const scenes = ['p', 's', 'h', 'a', 'c'].filter((k) => SC[k]);
@@ -38,18 +42,21 @@ html,body{margin:0;background:#0b0d10}
 <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="${total.toFixed(3)}">
 ${live}
 ${sceneDivs}
+<div id="sc-x" class="clip scene" data-start="${XB[0].toFixed(3)}" data-duration="${(XB[1] - XB[0]).toFixed(3)}" data-track-index="6"></div>
 ${capDivs}
 ${tagDiv}
 ${audio}
 </div>
 <script>
-const ENDPOINTS_JSON=${JSON.stringify(JSON.stringify(JSON.parse(fs.readFileSync(D + 'endpoints.json', 'utf8'))))}; const T=${JSON.stringify(T)}; const SC=${JSON.stringify(SC)}; const TOTAL=${total.toFixed(3)}; const LINES=${JSON.stringify(LINES)}; const SC_FIRST={p:true};
+const ENDPOINTS_JSON=${JSON.stringify(JSON.stringify(JSON.parse(fs.readFileSync(D + 'endpoints.json', 'utf8'))))}; const BATCH_JSON=${JSON.stringify(JSON.stringify(JSON.parse(BATCH)))}; const SCX=${JSON.stringify(XB)}; const T=${JSON.stringify(T)}; const SC=${JSON.stringify(SC)}; const TOTAL=${total.toFixed(3)}; const LINES=${JSON.stringify(LINES)}; const SC_FIRST={p:true};
 ${src('engine.js')}
 ${scenes.map((k) => src(k + '.js')).join('\n')}
+${src('x.js')}
 const LIVE=document.getElementById('live'); const ZOOM=${JSON.stringify(ZOOM)}; const LB=${JSON.stringify(LB)}; const LIDS=${JSON.stringify(LIDS)};
 function zoomState(t){ let cur=ZOOM[LIDS[0]]; let s=cur[0],tx=-cur[1]*cur[0],ty=-cur[2]*cur[0]; for(let i=1;i<LIDS.length;i++){ const z=ZOOM[LIDS[i]]; const k=eio(seg(t,LB[i][0]-0.25,LB[i][0]+0.55)); const ns=z[0], ntx=-z[1]*z[0], nty=-z[2]*z[0]; s=lerp(s,ns,k); tx=lerp(tx,ntx,k); ty=lerp(ty,nty,k);} return [s,tx,ty]; }
 function draw(t){
   ${scenes.map((k) => `if(t>=SC.${k}[0]-0.05&&t<=SC.${k}[1]+0.05&&window.draw_${k})window.draw_${k}(t);`).join('\n  ')}
+  if(t>=SCX[0]-0.05&&t<=SCX[1]+0.05&&window.draw_x)window.draw_x(t);
   if(LIVE){ seamStyle(LIVE,t,SC.live[0],SC.live[1],false,false); const z=zoomState(t); LIVE.style.transformOrigin='0 0'; LIVE.style.transform=LIVE.style.transform+' matrix('+z[0].toFixed(4)+',0,0,'+z[0].toFixed(4)+','+z[1].toFixed(2)+','+z[2].toFixed(2)+')'; }
 }
 window.__timelines=window.__timelines||{};

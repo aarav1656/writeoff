@@ -65,9 +65,9 @@
  {
   "id": "h3",
   "scene": "how",
-  "text": "For every losing bag it asks Jupiter, an exchange, what a buyer would pay right now.",
+  "text": "For every losing bag it asks Jupiter, a crypto exchange, what a buyer would pay right now.",
   "screen": "Jupiter exit quote per bag",
-  "cap": "For every losing bag it asks Jupiter, an exchange, what a buyer would pay right now."
+  "cap": "For every losing bag it asks Jupiter, a crypto exchange, what a buyer would pay right now."
  },
  {
   "id": "h4",
@@ -93,9 +93,9 @@
  {
   "id": "a1",
   "scene": "arch",
-  "text": "Under the hood, small server routes scan the wallet, build the transactions and draw the share card.",
+  "text": "Under the hood, a small server reads the wallet, builds the transactions and draws the share card.",
   "screen": "architecture: routes scan, build, og, actions",
-  "cap": "Under the hood, small server routes scan the wallet, build the transactions and draw the share card."
+  "cap": "Under the hood, a small server reads the wallet, builds the transactions and draws the share card."
  },
  {
   "id": "a2",
@@ -163,9 +163,9 @@
  {
   "id": "l7",
   "scene": "live",
-  "text": "We rehearsed all forty one transactions on the live network without sending them. All pass.",
+  "text": "We rehearsed all thirty three transactions on the live network without sending them. All thirty three would go through.",
   "screen": "41 of 41 dry runs",
-  "cap": "We rehearsed all forty-one transactions on the live network without sending them. All pass."
+  "cap": "We rehearsed all thirty-three transactions on the live network without sending them. All thirty-three would go through."
  },
  {
   "id": "l8",

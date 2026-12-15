@@ -1,0 +1,248 @@
+{
+  "ranAt": "2026-12-15T21:03:35.267Z",
+  "finalizedSlot": 481949641,
+  "wallet": "57CLUhRaKwFDma8u3h7NRyZXwTzqyTbJSgUPrDzwev1d",
+  "bags": 21,
+  "transactions": 33,
+  "allClean": true,
+  "reclaimableRentLamports": 211646395,
+  "buildKeys": [
+    "txs",
+    "failures",
+    "blockhash",
+    "lastValidBlockHeight"
+  ],
+  "txs": [
+    {
+      "label": "Sell and close MukL",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 151740
+    },
+    {
+      "label": "Sell and close CUg7",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 145762
+    },
+    {
+      "label": "Sell and close 31Hz",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 147145
+    },
+    {
+      "label": "Sell and close CTPo",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 147227
+    },
+    {
+      "label": "Sell and close Dpgt",
+      "kind": "sell_close",
+      "bytes": 826,
+      "err": null,
+      "unitsConsumed": 145153
+    },
+    {
+      "label": "Sell and close C1fJ",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 147210
+    },
+    {
+      "label": "Sell and close 2GDK",
+      "kind": "sell_close",
+      "bytes": 681,
+      "err": null,
+      "unitsConsumed": 156202
+    },
+    {
+      "label": "Sell and close BCdw",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 147044
+    },
+    {
+      "label": "Sell and close AEtW",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 153313
+    },
+    {
+      "label": "Sell and close 38M2",
+      "kind": "sell_close",
+      "bytes": 702,
+      "err": null,
+      "unitsConsumed": 148682
+    },
+    {
+      "label": "Sell and close Cwub",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 147100
+    },
+    {
+      "label": "Sell and close 59Tt",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 148817
+    },
+    {
+      "label": "Sell and close FeMb",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 147109
+    },
+    {
+      "label": "Sell and close Wd77",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 145742
+    },
+    {
+      "label": "Sell and close 8J69",
+      "kind": "sell_close",
+      "bytes": 679,
+      "err": null,
+      "unitsConsumed": 141062
+    },
+    {
+      "label": "Sell and close 4Cxj",
+      "kind": "sell_close",
+      "bytes": 745,
+      "err": null,
+      "unitsConsumed": 141140
+    },
+    {
+      "label": "Sell and close 8DLF",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 145851
+    },
+    {
+      "label": "Sell and close 4SnK",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 153631
+    },
+    {
+      "label": "Sell and close nLN1",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 150814
+    },
+    {
+      "label": "Sell and close 6W3H",
+      "kind": "sell_close",
+      "bytes": 680,
+      "err": null,
+      "unitsConsumed": 147279
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 668,
+      "err": null,
+      "unitsConsumed": 5478
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 12 empty accounts",
+      "kind": "close_empty",
+      "bytes": 636,
+      "err": null,
+      "unitsConsumed": 17592
+    },
+    {
+      "label": "Close 6 empty accounts",
+      "kind": "close_empty",
+      "bytes": 402,
+      "err": null,
+      "unitsConsumed": 8796
+    }
+  ]
+}

@@ -17,8 +17,8 @@ const cols=samples.map((s,i)=>{
   const lab=txt(PH[0],x,230+Math.ceil(s.n/perRow)*66+14,s.n+' losing bags','font:500 28px IBM Plex Mono;color:#8a93a0;opacity:0');
   const res=txt(PH[0],x,230+Math.ceil(s.n/perRow)*66+54,s.ok+' with a buyer','font:600 34px IBM Plex Sans;color:#3ecf8e;opacity:0');
   return {head,dots,lab,res};});
-const big=txt(PH[0],96,760,'<span id="c-big" style="'+mono+'font-size:200px;font-weight:500;letter-spacing:-.05em;color:#3ecf8e">0</span><span style="'+mono+'font-size:96px;color:#e9edf2"> of 78</span>','white-space:nowrap;opacity:0');
-const bigSub=txt(PH[0],1120,800,'losing bags still had a buyer on Jupiter<br><span style="color:#8a93a0">92% across the three samples</span>','font:500 40px/1.35 IBM Plex Sans;color:#e9edf2;opacity:0');
+const big=txt(PH[0],96,650,'<span id="c-big" style="'+mono+'font-size:200px;font-weight:500;letter-spacing:-.05em;color:#3ecf8e">0</span><span style="'+mono+'font-size:96px;color:#e9edf2"> of 78</span>','white-space:nowrap;opacity:0');
+const bigSub=txt(PH[0],1120,700,'losing bags still had a buyer on Jupiter<br><span style="color:#8a93a0">92% across the three samples</span>','font:500 40px/1.35 IBM Plex Sans;color:#e9edf2;opacity:0');
 const bigEl=big.querySelector('#c-big');
 // ===== PH3 : github
 txt(PH[1],96,70,'Open source','font:600 56px IBM Plex Sans;color:#e9edf2');
@@ -31,6 +31,7 @@ const term=mk('<div style="position:absolute;left:1180px;top:210px;width:644px;h
 txt(term,32,32,'$ pnpm install<br>$ cp .env.example .env<br>$ pnpm dev',mono+'font-size:30px;line-height:1.7;color:#e9edf2');
 txt(PH[1],1180,550,'One command setup, then the same app runs on your machine.','font:500 34px/1.35 IBM Plex Sans;color:#8a93a0;width:640px');
 // ===== PH4 : end card
+const hero=txt(PH[2],0,300,'<div style="text-align:center;font:500 30px IBM Plex Sans;letter-spacing:.14em;color:#8a93a0">THIS WALLET, ONE APPROVAL</div><div style="display:flex;justify-content:center;gap:110px;margin-top:40px"><div style="text-align:center"><div style="font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">TAX SAVED</div><div style="'+mono+'font-size:190px;font-weight:500;color:#3ecf8e;letter-spacing:-.05em">\u2248 $'+NUM.tax+'</div></div><div style="text-align:center"><div style="font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS BACK</div><div style="'+mono+'font-size:190px;font-weight:500;color:#f5a524;letter-spacing:-.05em">\u2248 $'+NUM.solUsd+'</div></div></div>','width:1920px;opacity:0');
 const wm=txt(PH[2],0,200,'Writeoff','width:1920px;text-align:center;font:600 230px IBM Plex Sans;letter-spacing:-.05em;color:#e9edf2');
 const mk4=txt(PH[2],904,60,mark(112),'');
 const tag=['Sell the bags.','Book the loss.','Close the accounts.','One approval.'].map((s,i)=>txt(PH[2],0,520+i*74,s,'width:1920px;text-align:center;font:'+(i==3?'600':'500')+' 56px IBM Plex Sans;color:'+(i==3?'#ff5c61':'#e9edf2')+';opacity:0'));
@@ -46,7 +47,7 @@ window.draw_c=function(t){
   const all=[]; cols.forEach((c,i)=>{c.head.style.opacity=eo3(seg(t,S0+0.3+i*0.15,S0+0.8+i*0.15)); c.dots.forEach(d=>all.push(d));});
   cols.forEach((c,i)=>{const sT=c1[0]+0.3+i*0.4; c.dots.forEach(d=>{const s0=sT+d.ord*1.6; const k=eo3(seg(t,s0,s0+0.25)); d.d.style.opacity=k; d.d.style.transform='scale('+lerp(0.2,1,k)+')';});
     c.lab.style.opacity=eo3(seg(t,sT+2.0,sT+2.4));
-    const rk=at('c2','Of seventy')+0.0; const r0=c2[0]+0.2+i*0.35; c.res.style.opacity=eo3(seg(t,r0,r0+0.4));
+    const r0=c2[0]+0.2+i*0.35; c.res.style.opacity=eo3(seg(t,r0,r0+0.4));
     c.dots.forEach(d=>{const k=eo3(seg(t,r0,r0+0.5)); if(d.good){ d.d.style.background=k>0?'rgb('+Math.round(lerp(255,62,k))+','+Math.round(lerp(92,207,k))+','+Math.round(lerp(97,142,k))+')':'#ff5c61'; } else { d.d.style.background=k>0?'rgb('+Math.round(lerp(255,70,k))+','+Math.round(lerp(92,76,k))+','+Math.round(lerp(97,84,k))+')':'#ff5c61'; }});});
   const bk=eo3(seg(t,c2[0]+0.9,c2[0]+1.5)); big.style.opacity=bk; bigSub.style.opacity=eo3(seg(t,c2[0]+1.8,c2[0]+2.4));
   bigEl.textContent=Math.round(72*eo3(seg(t,c2[0]+1.0,c2[0]+2.0)));
@@ -54,8 +55,9 @@ window.draw_c=function(t){
   const c4=T.c4; gh.style.opacity=eo4(seg(t,b23+0.2,b23+0.8)); term.style.opacity=eo3(seg(t,b23+0.5,b23+1.1));
   trs.forEach((r,i)=>{const s0=lerp(c4[0]+0.3,c4[1]-0.3,i/6); r.style.opacity=0.3+0.7*eo3(seg(t,s0,s0+0.35)); r.style.transform='translate3d('+((1-eo3(seg(t,s0,s0+0.35)))*20)+'px,0,0)';});
   // PH4
-  const c5=T.c5; const w=eo4(seg(t,b34+0.1,b34+0.7)); wm.style.opacity=w; wm.style.transform='translate3d(0,'+((1-w)*40)+'px,0)'; mk4.style.opacity=w;
-  tag.forEach((n,i)=>{const s0=c5[0]+0.4+i*0.5; const k=eo4(seg(t,s0,s0+0.4)); n.style.opacity=k; n.style.transform='translate3d(0,'+((1-k)*30)+'px,0)';});
-  url.style.opacity=eo3(seg(t,c5[0]+2.6,c5[0]+3.2)); att.style.opacity=eo3(seg(t,c5[0]+3.0,c5[0]+3.6));
+  const c5=T.c5; const hk=eo4(seg(t,b34+0.1,b34+0.7))*(1-eo3(seg(t,c5[0]+2.6,c5[0]+3.1))); hero.style.opacity=hk; hero.style.transform='translate3d(0,'+((1-eo4(seg(t,b34+0.1,b34+0.7)))*40)+'px,0)';
+  const w=eo4(seg(t,c5[0]+3.0,c5[0]+3.6)); wm.style.opacity=w; wm.style.transform='translate3d(0,'+((1-w)*40)+'px,0)'; mk4.style.opacity=w;
+  tag.forEach((n,i)=>{const s0=c5[0]+3.4+i*0.4; const k=eo4(seg(t,s0,s0+0.35)); n.style.opacity=k; n.style.transform='translate3d(0,'+((1-k)*30)+'px,0)';});
+  url.style.opacity=eo3(seg(t,c5[0]+5.0,c5[0]+5.5)); att.style.opacity=eo3(seg(t,c5[0]+5.3,c5[0]+5.8));
 };
 })();

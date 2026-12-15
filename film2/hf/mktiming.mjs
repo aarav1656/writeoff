@@ -10,7 +10,7 @@ const dur = (l) => {
   }
   return { d: l.cap.split(/\s+/).length / 2.9, real: false };
 };
-const GAP = +(process.env.GAP || 0.2), SGAP = +(process.env.SGAP || 0.5), LEAD = 0.55, TAIL = +(process.env.TAIL || 1.0);
+const GAP = +(process.env.GAP || 0.2), SGAP = +(process.env.SGAP || 0.45), LEAD = 0.55, TAIL = +(process.env.TAIL || 1.5);
 const HOLD = { l2: 0.5, s3: 2.1 };
 const key = { problem: 'p', solution: 's', how: 'h', arch: 'a', live: 'live', close: 'c' };
 let t = LEAD; const T = {}; const files = []; let prev = null; let real = 0;

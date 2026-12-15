@@ -1,0 +1,73 @@
+Burned-in captions with timestamps (film seconds). The voiceover says the same words.
+
+0.6-4.5s  This wallet paid four hundred ninety-seven dollars for one memecoin.
+4.5-6.7s  A buyer would pay seventy-seven today.
+6.7-8.1s  Traders call that a bag.
+8.3-10.1s  Writeoff sells bags like this,
+10.1-12.1s  books the loss against your taxes,
+12.1-15.3s  and refunds your locked deposits, all with one approval.
+15.5-17.8s  This wallet holds about twenty of them.
+17.8-20.3s  Sell at a loss before December thirty-first,
+20.3-22.3s  and the loss lowers your tax bill.
+22.5-24.7s  Each token also keeps a small deposit
+24.7-26.7s  locked until its account is closed.
+26.7-28.3s  Here, about twelve dollars.
+28.7-31.4s  Writeoff does three things, with one approval.
+31.6-33.0s  It sells each bag at the
+33.0-34.7s  price a buyer will really pay,
+34.7-35.8s  and books the loss.
+36.0-37.9s  Then it closes the empty accounts,
+37.9-39.9s  and the deposits come back to you.
+42.5-43.9s  Paste any wallet address.
+43.9-45.8s  CoinGecko, a crypto data service,
+45.8-47.6s  tells it what the wallet holds,
+47.6-49.2s  what it paid for each token,
+49.2-50.6s  and every trade it made.
+50.8-54.0s  Then it double-checks them on the Solana network itself,
+54.0-56.3s  so a stale number never becomes a claim.
+56.5-59.7s  For every losing bag it asks Jupiter, a crypto exchange,
+59.7-61.6s  what a buyer would pay right now.
+61.8-63.6s  What you paid, minus that price,
+63.6-65.0s  is the loss you can book.
+65.2-68.6s  CoinGecko also explains why a bag died: its security flags,
+68.6-72.1s  price history, liquidity pulls, top holders and recent trades.
+72.3-74.5s  Then you approve once in your wallet,
+74.5-77.1s  and every bag sells and every account closes.
+77.5-80.3s  Under the hood, a small server reads the wallet,
+80.3-83.0s  builds the transactions and draws the share card.
+83.2-85.1s  The data keys stay on the server.
+85.1-86.6s  Only your wallet can sign.
+87.1-89.4s  Here is that same wallet in the live app:
+89.4-91.8s  about twenty bags worth less than it paid.
+92.0-94.4s  Each row sets what it paid, from CoinGecko,
+94.4-96.2s  against what Jupiter pays today.
+96.2-97.4s  The gap is the loss.
+98.1-99.5s  Tap why it died on any bag.
+99.5-102.0s  CoinGecko shows its price since the first buy,
+102.0-104.9s  the liquidity that was pulled, and who holds the rest.
+105.1-108.2s  Losses only save tax against profits already taken.
+108.2-111.8s  So Writeoff reads the sells this wallet made since January,
+111.8-115.1s  and fills in the profit: about four thousand dollars.
+115.3-116.6s  At twenty-four percent,
+116.6-120.2s  selling these bags saves almost three hundred dollars in tax,
+120.2-122.4s  and returns twelve dollars of deposits.
+122.6-125.6s  Pick your own currency and every figure converts.
+125.6-127.2s  Market mood sits beside it,
+127.2-130.7s  and a receipt lists every CoinGecko call behind the scan.
+130.9-134.0s  A wallet with three billion dollars of profit is a fund,
+134.0-136.6s  not a person, so Writeoff will not plan for it.
+136.8-140.1s  Before you sign, you review every sale and every deposit.
+140.3-142.9s  We rehearsed all thirty-three transactions on
+142.9-145.2s  the live network without sending them.
+145.2-147.2s  All thirty-three would go through.
+147.4-149.0s  Every result is also a link.
+149.0-150.9s  A share card to post, and a Blink:
+150.9-153.7s  a link that opens as a transaction in your wallet.
+154.1-155.4s  Is one wallet enough?
+155.4-159.1s  We checked three samples of a hundred recent memecoin traders.
+159.3-161.3s  We found seventy-eight losing bags.
+161.3-163.1s  Seventy-two still had a buyer.
+163.3-164.5s  The code is on GitHub,
+164.5-167.3s  and its tests check every row against live data.
+167.5-170.6s  Writeoff turns your losing memecoins into a tax loss,
+170.6-173.2s  and gets your deposits back, in one approval.
