@@ -43,7 +43,9 @@ export async function GET(req: NextRequest) {
       links: { actions: [{ type: 'transaction', label: 'Close accounts', href: `/api/actions/close-dust?account=${encodeURIComponent(account)}` }] },
     });
   } catch (e) {
-    return error(e instanceof Error && e.message.includes('valid Solana') ? e.message : 'Could not read this wallet right now.', 400);
+    if (e instanceof Error && /Invalid public key|valid Solana/.test(e.message)) return error('account must be a valid Solana public key.', 400);
+    console.error('close-dust read failed', e instanceof Error ? e.message : e);
+    return error('Could not read this wallet right now.', 502);
   }
 }
 

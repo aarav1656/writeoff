@@ -111,7 +111,7 @@ export function Ledger() {
       setScanCalls((body.timings as Call[] | undefined) ?? []);
       if (body.state === 'ok') setPicked(new Set((body.rows as Row[]).filter((r) => r.action === 'sell' && !r.thinExit).map((r) => r.mint)));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'scan failed');
+      setError(e instanceof TypeError ? 'Could not reach Writeoff. Check your connection and retry.' : e instanceof Error ? e.message : 'scan failed');
     } finally {
       setScanning(false);
     }

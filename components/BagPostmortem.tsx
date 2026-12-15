@@ -103,7 +103,7 @@ function Drawer({ row, wallet, onClose }: { row: Row; wallet: string; onClose: (
     fetch(`/api/bag/${row.mint}?${q}`)
       .then((r) => r.json() as Promise<Loaded>)
       .then(setData)
-      .catch((e) => setData({ state: 'error', error: e instanceof Error ? e.message : 'request failed' }));
+      .catch((e) => setData({ state: 'error', error: e instanceof TypeError ? 'Could not reach Writeoff. Check your connection and retry.' : e instanceof Error ? e.message : 'request failed' }));
   }, [row.mint, row.avgCostUsd, wallet]);
   useEffect(load, [load]);
   useEffect(() => {

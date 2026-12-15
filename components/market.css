@@ -1,4 +1,4 @@
-.cur-select { height: 32px; flex: none; width: auto; max-width: 150px; padding: 0 8px; font-size: 13px; cursor: pointer; }
+.cur-select { height: 32px; flex: none; width: auto; max-width: 150px; padding: 0 8px; font-size: 13px; cursor: pointer; text-overflow: ellipsis; }
 .mood { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; font-size: 13px; color: var(--text-2); }
 .mood b { font-weight: 500; color: var(--text); }
 .mood svg { display: block; }
