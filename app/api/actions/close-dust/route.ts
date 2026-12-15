@@ -47,9 +47,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-async function buildAction(req: NextRequest) {
-  const body = await req.json().catch(() => null) as { account?: string } | null;
-  const account = body?.account ?? '';
+async function buildAction(req: NextRequest, account: string) {
   try {
     new PublicKey(account);
   } catch {
@@ -112,11 +110,9 @@ async function buildAction(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const clone = req.clone() as NextRequest;
-  let res = await buildAction(req);
-  if (res.status === 502) {
-    console.error('close-dust build failed once, retrying');
-    res = await buildAction(clone);
-  }
+  const body = await req.json().catch(() => null) as { account?: string } | null;
+  const account = body?.account ?? '';
+  let res = await buildAction(req, account);
+  if (res.status === 502) res = await buildAction(req, account);
   return res;
 }
