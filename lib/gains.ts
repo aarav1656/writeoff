@@ -1,6 +1,6 @@
 import { PnlRow, TradeAttrs, fetchPnlPage, fetchTradesPage, MAX_PAGES } from './coingecko';
 import { mapLimit } from './http';
-import { USDC_MINT, USDT_MINT, WSOL_MINT } from './types';
+import { OUTLIER_USD, USDC_MINT, USDT_MINT, WSOL_MINT } from './types';
 
 const WINDOW_DAYS = 29;
 const MAX_PAGES_PER_WINDOW = 12;
@@ -114,6 +114,9 @@ export async function ytdGains(wallet: string, now = new Date()): Promise<GainsR
   const lifetime = Number(first.total_realized_pnl_usd);
   const lifetimeRealizedUsd = Number.isFinite(lifetime) ? lifetime : null;
 
+  if (Math.abs(lifetime) > OUTLIER_USD) {
+    return { year, since, state: 'none', realizedUsd: 0, label: '', sells: 0, costedSells: 0, uncostedSells: 0, trades: 0, truncated: false, lifetimeRealizedUsd, asOf: now.toISOString() };
+  }
   const byId = new Map<string, TradeAttrs>();
   let truncated = false;
   let failed = false;

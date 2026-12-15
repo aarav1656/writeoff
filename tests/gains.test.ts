@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { realizedFromTrades, withBuyAverages, ytdWindows } from '../lib/gains';
+import { ytdGains, realizedFromTrades, withBuyAverages, ytdWindows } from '../lib/gains';
 import type { TradeAttrs } from '../lib/coingecko';
 
 const BASE = process.env.BASE ?? 'http://localhost:3111';
@@ -78,4 +78,12 @@ test('app route matches an independent read of the same wallet', async () => {
   }
   assert.equal(sells, res.sells);
   assert.ok(Math.abs(net - res.realizedUsd) < 0.01, 'independent ' + net + ' vs app ' + res.realizedUsd);
+});
+
+test('no sells in the window falls back to lifetime realized PnL, labelled as lifetime', async () => {
+  const early = await ytdGains(WALLET, new Date('2026-01-01T06:00:00Z'));
+  const pnl = await cg('/onchain/wallets/' + WALLET + '/pnl?networks=solana&per_page=1&page=1');
+  assert.equal(early.state, 'lifetime');
+  assert.ok(/lifetime/i.test(early.label));
+  assert.ok(Math.abs(early.realizedUsd - Number(pnl.data.attributes.total_realized_pnl_usd)) < 1, 'lifetime figure must equal CoinGecko total_realized_pnl_usd');
 });
