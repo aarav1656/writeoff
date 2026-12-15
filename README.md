@@ -8,7 +8,7 @@ Your dead memecoins are a deduction. Writeoff finds every losing bag in a Solana
 
 1. **Paste an address or connect Phantom, Solflare or Backpack.** Reading is open to any wallet. Signing needs the wallet you scanned.
 2. **The ledger fills in.** Each held position shows the balance on-chain, CoinGecko's average cost, the cost basis, the live Jupiter exit in USDC, and the bookable loss.
-3. **Enter this year's realized gains and your rate.** Writeoff shows the offset and the tax saved for the positions you tick.
+3. **Gains fill themselves.** Writeoff reads this year's sells from CoinGecko, prices each against CoinGecko's average cost and prefills your realized gains, editable, with the method printed under the field. Pick your rate and it says in plain words how much the bags you ticked offset and what that saves.
 4. **Book it.** One Jupiter swap per sell with the token account closed in the same transaction, burn and close for bags with no route, and batched closes for empty accounts. Approve once, watch every transaction reach finalized, then the wallet is re-read from the chain to confirm the positions are gone.
 
 The loss formula is fixed and visible on screen:
@@ -45,6 +45,7 @@ Wallets whose aggregate CoinGecko PnL passes $1,000,000 receive a **Not a retail
 All calls are made server side with the Pro API key in the `x-cg-pro-api-key` header, from the Next.js route `app/api/scan`. The key never reaches the browser.
 
 - `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` supplies each wallet's token list and the average buy price that sets the cost basis. Writeoff pages through up to five pages (500 positions) and reports how many of the wallet's positions it covered.
+- `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows, followed by cursor. Realized gain per sell is the sell value minus the amount sold times CoinGecko's average cost for that token, which prefills the gains field. The wallet's lifetime realized PnL is the fallback when no sells come back.
 - The same response carries the wallet's realized and unrealized totals, which drive the retail gate.
 - `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the CoinGecko spot value of each held token, compared against the Jupiter exit to raise the Thin exit badge.
 
