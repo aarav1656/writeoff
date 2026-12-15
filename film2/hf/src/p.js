@@ -53,8 +53,8 @@ const ring=mk('<div style="position:absolute;width:112px;height:112px;border-rad
 const d31=days[30].n; ring.style.left=(parseFloat(d31.style.left)-8)+'px'; ring.style.top=(parseFloat(d31.style.top)-8)+'px';
 const shut=mk('<div style="position:absolute;left:0;top:-704px;width:100%;height:704px;background:#0b0d10;border-bottom:4px solid #ff5c61;display:flex;align-items:flex-end;justify-content:center"><div style="font:600 64px IBM Plex Sans;letter-spacing:.04em;color:#ff5c61;padding-bottom:70px;text-align:center;line-height:1.1">TAX YEAR<br>CLOSES DEC 31</div></div>',cal);
 // locks counter
-const cnt=mk('<div style="position:absolute;left:1130px;top:270px;width:690px;opacity:0"><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS LOCKED IN THIS WALLET</div><div id="p-lock" style="font:600 150px IBM Plex Mono;color:#f5a524;letter-spacing:-.04em;margin-top:8px">0.0000</div><div style="font:500 44px IBM Plex Mono;color:#e9edf2;margin-top:-8px">SOL <span style="color:#8a93a0;font-weight:400">\u2248 $12 held until each account closes</span></div></div>',ph3);
-const lockEl=cnt.querySelector('#p-lock');
+const cnt=mk('<div style="position:absolute;left:1130px;top:270px;width:690px;opacity:0"><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS LOCKED IN THIS WALLET</div><div id="p-lock" style="font:600 150px IBM Plex Mono;color:#f5a524;letter-spacing:-.04em;margin-top:8px">0.0000</div><div style="font:500 44px IBM Plex Mono;color:#e9edf2;margin-top:-8px">SOL <span style="color:#8a93a0;font-weight:400">\u2248 $<span id="p-lockusd">0</span> held until each account closes</span></div></div>',ph3);
+const lockEl=cnt.querySelector('#p-lock'); const lockUsd=cnt.querySelector('#p-lockusd');
 
 function drawP(t){
   const b12=(T.p1[1]+T.p2[0])/2, b23=(T.p2[1]+T.p3[0])/2;
@@ -111,7 +111,7 @@ function drawP(t){
   const lk0=T.p4[0]+0.25, lk1=T.p4[1]-1.0;
   const cK=eo4(seg(t,T.p4[0]-0.1,T.p4[0]+0.5)); cnt.style.opacity=cK; cnt.style.transform='translate3d('+((1-cK)*160)+'px,0,0)';
   let nlock=0; bags.forEach((b,i)=>{ const ts=lerp(lk0,lk1,b.ord); const k=eo3(seg(t,ts,ts+0.18)); b.lk.style.opacity=k; b.lk.style.transform='scale('+lerp(1.7,1,k)+')'; b.dn.style.opacity=1-k; if(k>=1) nlock++; });
-  const lv=NUM.sol*eo3(seg(t,lk0,lk1+0.3)); lockEl.textContent=lv.toFixed(4);
+  const lv=NUM.sol*eo3(seg(t,lk0,lk1+0.3)); lockEl.textContent=lv.toFixed(4); lockUsd.textContent=Math.round(lv/NUM.sol*NUM.solUsd);
 }
 window.draw_p=drawP;
 })();

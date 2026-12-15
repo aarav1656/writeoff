@@ -55,6 +55,6 @@ window.draw_s=function(t){
   back.style.opacity=eo3(seg(t,s3[0]+1.6,s3[0]+2.1));
   cards[2].ck.style.opacity=eo3(seg(t,s3[1]-0.2,s3[1]+0.2));
   const rk=eo4(seg(t,s3[1]+0.1,s3[1]+0.8)); res.style.opacity=rk; res.style.transform='translate3d(0,'+((1-rk)*40)+'px,0)';
-  const fadeK=eo3(seg(t,s3[1]-0.1,s3[1]+0.5)); cards.forEach(c=>{c.n.style.opacity=1-0.88*fadeK;}); head.style.opacity=1-fadeK; btn.style.opacity=1-fadeK;
+  const fadeK=eo3(seg(t,s3[1]-0.1,s3[1]+0.5)); cards.forEach(c=>{c.n.style.opacity=1-0.98*fadeK;}); head.style.opacity=1-fadeK; btn.style.opacity=1-fadeK;
 };
 })();

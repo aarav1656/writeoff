@@ -12,10 +12,10 @@ const title=txt(PH[0],96,70,'Do losing bags still have a buyer?','font:600 56px 
 const cols=samples.map((s,i)=>{
   const x=96+i*600;
   const head=txt(PH[0],x,170,'SAMPLE '+(i+1)+' <span style="color:#7b8492">\u00b7 100 wallets \u00b7 '+s.t+'</span>','font:500 28px IBM Plex Sans;letter-spacing:.08em;color:#8a93a0');
-  const dots=[]; const perRow=8; const order=[...Array(s.n).keys()].sort(()=>R()-.5); const bad=new Set(order.slice(0,s.n-s.ok));
-  for(let j=0;j<s.n;j++){const c=j%perRow,r=Math.floor(j/perRow); const d=mk('<div style="position:absolute;left:'+(x+c*66)+'px;top:'+(230+r*66)+'px;width:52px;height:52px;border-radius:14px;border:3px solid #ff5c61;box-sizing:border-box;background:rgba(255,92,97,.12);opacity:0;display:flex;align-items:center;justify-content:center"><svg class="ar" width="26" height="26" viewBox="0 0 24 24" style="position:absolute"><path d="M12 5v13M6 13l6 6 6-6" stroke="#ff5c61" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="jp" style="position:absolute;opacity:0">'+BR('jupiter.svg',34)+'</div></div>',PH[0]); dots.push({d,ar:d.querySelector('.ar'),jp:d.querySelector('.jp'),good:!bad.has(j),ord:R()});}
-  const lab=txt(PH[0],x,230+Math.ceil(s.n/perRow)*66+14,s.n+' losing bags','font:500 28px IBM Plex Mono;color:#8a93a0;opacity:0');
-  const res=txt(PH[0],x,230+Math.ceil(s.n/perRow)*66+54,s.ok+' with a buyer','font:600 34px IBM Plex Sans;color:#3ecf8e;opacity:0');
+  const dots=[]; const perRow=16; const order=[...Array(s.n).keys()].sort(()=>R()-.5); const bad=new Set(order.slice(0,s.n-s.ok));
+  for(let j=0;j<s.n;j++){const c=j%perRow,r=Math.floor(j/perRow); const d=mk('<div style="position:absolute;left:'+(x+c*34)+'px;top:'+(230+r*84)+'px;width:24px;height:64px;border-radius:7px;background:#ff5c61;opacity:0"></div>',PH[0]); dots.push({d,good:!bad.has(j),ord:R()});}
+  const lab=txt(PH[0],x,230+Math.ceil(s.n/perRow)*84+8,s.n+' losing bags','font:500 28px IBM Plex Mono;color:#8a93a0;opacity:0');
+  const res=txt(PH[0],x,230+Math.ceil(s.n/perRow)*84+48,BR('jupiter.svg',36,'display:inline-block;vertical-align:middle;margin-right:12px')+s.ok+' with a buyer','font:600 34px IBM Plex Sans;color:#3ecf8e;opacity:0');
   return {head,dots,lab,res};});
 const big=txt(PH[0],96,650,'<span id="c-big" style="'+mono+'font-size:200px;font-weight:500;letter-spacing:-.05em;color:#3ecf8e">0</span><span style="'+mono+'font-size:96px;color:#e9edf2"> of 78</span>','white-space:nowrap;opacity:0');
 const bigSub=txt(PH[0],1120,700,'losing bags still had a buyer on Jupiter<br><span style="color:#8a93a0">92% across the three samples</span>','font:500 40px/1.35 IBM Plex Sans;color:#e9edf2;opacity:0');
@@ -29,7 +29,7 @@ const tests=['every row matches independent CoinGecko, RPC and Jupiter reads','b
 const trs=tests.map((s,i)=>txt(gh,40,184+i*66,'<span style="color:#5aa0ff;margin-right:16px">\u25b8</span>'+s,mono+'font-size:22px;color:#e9edf2;opacity:.3;white-space:nowrap'));
 const term=mk('<div style="position:absolute;left:1180px;top:210px;width:644px;height:300px;border-radius:20px;background:#0f1216;border:2px solid #232830"></div>',PH[1]);
 txt(term,32,32,'$ pnpm install<br>$ cp .env.example .env<br>$ pnpm dev',mono+'font-size:30px;line-height:1.7;color:#e9edf2');
-txt(PH[1],1180,550,'One command setup, then the same app runs on your machine.','font:500 34px/1.35 IBM Plex Sans;color:#8a93a0;width:640px');
+txt(PH[1],1180,550,'Three commands, then the same app runs on your machine.','font:500 34px/1.35 IBM Plex Sans;color:#8a93a0;width:640px');
 // ===== PH4 : end card
 const hero=txt(PH[2],0,300,'<div style="text-align:center;font:500 30px IBM Plex Sans;letter-spacing:.14em;color:#8a93a0">THIS WALLET, ONE APPROVAL</div><div style="display:flex;justify-content:center;gap:110px;margin-top:40px"><div style="text-align:center"><div style="font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">TAX SAVED</div><div style="'+mono+'font-size:190px;font-weight:500;color:#3ecf8e;letter-spacing:-.05em">\u2248 $'+NUM.tax+'</div></div><div style="text-align:center"><div style="font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS BACK</div><div style="'+mono+'font-size:190px;font-weight:500;color:#f5a524;letter-spacing:-.05em">\u2248 $'+NUM.solUsd+'</div></div></div>','width:1920px;opacity:0');
 const wm=txt(PH[2],0,200,'Writeoff','width:1920px;text-align:center;font:600 230px IBM Plex Sans;letter-spacing:-.05em;color:#e9edf2');
@@ -48,7 +48,7 @@ window.draw_c=function(t){
   cols.forEach((c,i)=>{const sT=c1[0]+0.3+i*0.4; c.dots.forEach(d=>{const s0=sT+d.ord*1.6; const k=eo3(seg(t,s0,s0+0.25)); d.d.style.opacity=k; d.d.style.transform='scale('+lerp(0.2,1,k)+')';});
     c.lab.style.opacity=eo3(seg(t,sT+2.0,sT+2.4));
     const r0=c2[0]+0.2+i*0.35; c.res.style.opacity=eo3(seg(t,r0,r0+0.4));
-    c.dots.forEach(d=>{const k=eo3(seg(t,r0,r0+0.5)); if(d.good){ d.d.style.borderColor='rgb('+Math.round(lerp(255,62,k))+','+Math.round(lerp(92,207,k))+','+Math.round(lerp(97,142,k))+')'; d.d.style.background='rgba('+Math.round(lerp(255,62,k))+','+Math.round(lerp(92,207,k))+','+Math.round(lerp(97,142,k))+',.14)'; d.ar.style.opacity=1-k; d.jp.style.opacity=k; } else { d.d.style.borderColor='rgb('+Math.round(lerp(255,70,k))+','+Math.round(lerp(92,76,k))+','+Math.round(lerp(97,84,k))+')'; d.d.style.background='rgba(70,76,84,'+(0.12*k+0.12*(1-k))+')'; d.ar.style.opacity=1-0.55*k; }});});
+    c.dots.forEach(d=>{const k=eo3(seg(t,r0,r0+0.5)); if(d.good){ d.d.style.background='rgb('+Math.round(lerp(255,62,k))+','+Math.round(lerp(92,207,k))+','+Math.round(lerp(97,142,k))+')'; } else { d.d.style.background='rgb('+Math.round(lerp(255,70,k))+','+Math.round(lerp(92,76,k))+','+Math.round(lerp(97,84,k))+')'; }});});
   const bk=eo3(seg(t,c2[0]+0.9,c2[0]+1.5)); big.style.opacity=bk; bigSub.style.opacity=eo3(seg(t,c2[0]+1.8,c2[0]+2.4));
   bigEl.textContent=Math.round(72*eo3(seg(t,c2[0]+1.0,c2[0]+2.0)));
   // PH2

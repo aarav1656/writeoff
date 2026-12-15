@@ -57,15 +57,15 @@ const phf=mk('<div style="position:absolute;left:'+PHX+'px;top:'+PHY+'px;width:5
 txt(phf,28,26,BR('phantom.svg',52,'border-radius:14px'),'');
 txt(phf,96,34,'Confirm transaction','font:600 32px IBM Plex Sans;color:#ffffff');
 txt(phf,28,100,'<div style="display:flex;align-items:center;gap:12px;background:#222;border-radius:12px;padding:10px 16px;font:500 22px IBM Plex Mono;color:#c9c9c9"><svg width="26" height="26" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#181c22"/><path d="M5 8l5.2 5.2 3-3L19 16" fill="none" stroke="#ff5c61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="#e9edf2" stroke-width="2.2" stroke-linecap="round"/></svg>writeoff-rho.vercel.app</div>','');
-txt(phf,28,176,'BALANCE CHANGES','font:500 20px IBM Plex Sans;letter-spacing:.12em;color:#8e8e8e');
+txt(phf,28,176,'BALANCE CHANGES, FIRST BAG','font:500 20px IBM Plex Sans;letter-spacing:.12em;color:#8e8e8e');
 const phRows=[['OTC','OTC','\u2212119,802','#ff7a59',0],['USDC','USDC','+'+NUM.exit.toFixed(2),'#3ecf8e',0],['SOL','SOL','+0.0015','#3ecf8e',0]].map((r,i)=>txt(phf,28,214+i*76,'<div style="display:flex;align-items:center;gap:16px;width:464px;height:64px;background:#222;border-radius:14px;padding:0 16px;box-sizing:border-box;justify-content:space-between"><div style="display:flex;align-items:center;gap:14px">'+TK(r[0],40)+'<span style="font:600 28px IBM Plex Sans;color:#fff">'+r[1]+'</span></div><span style="font:500 28px IBM Plex Mono;color:'+r[3]+'">'+r[2]+'</span></div>',''));
 txt(phf,28,446,'<div style="display:flex;align-items:center;gap:14px;width:464px;height:64px;background:#222;border-radius:14px;padding:0 16px;box-sizing:border-box"><div style="display:flex">'+['Huss','TrumpWars','fone','OWED'].map((s,i)=>TK(s,40,'border:2px solid #222;margin-left:'+(i?-12:0)+'px')).join('')+'</div><span style="font:500 24px IBM Plex Sans;color:#c9c9c9">and the other bags</span></div>','');
 txt(phf,28,536,'<div style="display:flex;gap:14px"><div style="width:224px;height:64px;border-radius:32px;background:#2a2a2a;color:#fff;display:flex;align-items:center;justify-content:center;font:600 28px IBM Plex Sans">Cancel</div></div>','');
 const apb=txt(phf,262,536,'Confirm','width:230px;height:64px;border-radius:32px;background:#ab9ff2;color:#181818;display:flex;align-items:center;justify-content:center;font:600 28px IBM Plex Sans');
 const rowsB=box(A4+760,280,1040,460);
 const rowT=[['OTC','Sell OTC, close its account'],['Huss','Sell Huss, close its account'],['TrumpWars','Sell TrumpWars, close its account'],['fone','Sell fone, close its account'],[null,'\u2026 and every other bag']];
-const rws=rowT.map((r,i)=>{const n=mk('<div style="position:absolute;left:34px;right:34px;top:'+(20+i*88)+'px;height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #232830;font:500 32px IBM Plex Sans;color:#e9edf2"><span style="display:flex;align-items:center;gap:18px">'+(r[0]?TK(r[0],46):'<span style="width:46px"></span>')+r[1]+'</span><span class="st" style="'+mono+'font-size:26px;color:#3ecf8e;opacity:0">sold \u00b7 closed</span></div>',rowsB); return {n,st:n.querySelector('.st')};});
-const depo=txt(world,A4+760,775,TK('SOL',88)+'<div><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS BACK IN YOUR WALLET</div><div id="h-dep" style="'+mono+'font-size:80px;font-weight:500;color:#3ecf8e;letter-spacing:-.04em;line-height:1.05">+0.0000 SOL</div></div>','opacity:0;display:flex;align-items:center;gap:24px');
+const rws=rowT.map((r,i)=>{const n=mk('<div style="position:absolute;left:34px;right:34px;top:'+(20+i*88)+'px;height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #232830;font:500 32px IBM Plex Sans;color:#e9edf2"><span style="display:flex;align-items:center;gap:18px">'+(r[0]?TK(r[0],46):'<span style="width:46px"></span>')+r[1]+'</span><span class="st" style="'+mono+'font-size:26px;color:#3ecf8e;opacity:0">sells \u00b7 closes</span></div>',rowsB); return {n,st:n.querySelector('.st')};});
+const depo=txt(world,A4+760,775,TK('SOL',88)+'<div><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS YOU GET BACK</div><div id="h-dep" style="'+mono+'font-size:80px;font-weight:500;color:#3ecf8e;letter-spacing:-.04em;line-height:1.05">+0.0000 SOL</div></div>','opacity:0;display:flex;align-items:center;gap:24px');
 const depEl=depo.querySelector('#h-dep');
 
 // ---- stage 4 : explain (endpoint wall)
@@ -117,6 +117,6 @@ window.draw_h=function(t){
   const h5=T.h5; phf.style.opacity=eo4(seg(t,h5[0]-0.1,h5[0]+0.5)); phf.style.transform='translate3d(0,'+((1-eo4(seg(t,h5[0]-0.1,h5[0]+0.5)))*40)+'px,0)'; const pr=seg(t,h5[0]+0.9,h5[0]+1.1)*(1-seg(t,h5[0]+1.1,h5[0]+1.4)); apb.style.transform='scale('+(1-0.06*pr)+')'; apb.style.background=pr>0.3?'#c9c0f7':'#ab9ff2';
   rowsB.style.opacity=eo3(seg(t,h5[0]+0.1,h5[0]+0.7));
   rws.forEach((r,i)=>{const k=eo3(seg(t,h5[0]+1.2+i*0.35,h5[0]+1.6+i*0.35)); r.st.style.opacity=k; });
-  const dk=seg(t,h5[0]+1.4,h5[1]); depo.style.opacity=eo3(seg(t,h5[0]+1.4,h5[0]+1.9)); depEl.textContent='+'+(NUM.sol*eo3(dk)).toFixed(4)+' SOL';
+  const dk=seg(t,h5[0]+1.4,h5[1]-1.2); depo.style.opacity=eo3(seg(t,h5[0]+1.4,h5[0]+1.9)); depEl.textContent='+'+(NUM.sol*eo3(dk)).toFixed(4)+' SOL';
 };
 })();

@@ -9,16 +9,16 @@ const box=(x,y,w,h,extra)=>mk('<div style="position:absolute;left:'+x+'px;top:'+
 const txt=(p,x,y,html,css)=>mk('<div style="position:absolute;left:'+x+'px;top:'+y+'px;'+(css||'')+'">'+html+'</div>',p);
 txt(wrap,96,60,'How it is built','font:600 52px IBM Plex Sans;color:#e9edf2');
 // columns
-const colB=box(96,170,470,760,'background:#0f1216;'); txt(colB,30,22,'BROWSER','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
+const colB=box(96,170,470,760,'background:#0f1216;'); txt(colB,30,12,'BROWSER','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
 const page=box(126,250,410,150,'background:#181c22'); txt(page,24,22,'Writeoff app','font:600 34px IBM Plex Sans;color:#e9edf2'); txt(page,24,76,'page.tsx \u00b7 Ledger',mono+'font-size:24px;color:#7b8492');
 const wad=box(126,450,410,150,'background:#181c22'); txt(wad,24,22,'Wallet adapter','font:600 34px IBM Plex Sans;color:#e9edf2'); txt(wad,330,18,BR('phantom.svg',58,'border-radius:15px'),'');txt(wad,24,76,'signs every transaction',mono+'font-size:23px;color:#7b8492');
 const blk=box(126,740,410,150,'background:#181c22'); txt(blk,24,22,'Any Blink client','font:600 34px IBM Plex Sans;color:#e9edf2'); txt(blk,336,24,BR('x-white.svg',44),'');txt(blk,24,76,'a link that opens as a transaction',mono+'font-size:21px;color:#7b8492;width:360px;line-height:1.3');
-const colS=box(690,170,640,760,'background:#0f1216;'); txt(colS,30,22,'NEXT.JS SERVER','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');txt(colS,400,14,'<div style="display:flex;align-items:center;gap:14px">'+BR('nextjs-white.svg',32)+BR('vercel-white.svg',26)+'</div>','');
+const colS=box(690,170,640,760,'background:#0f1216;'); txt(colS,30,12,'NEXT.JS SERVER','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');txt(colS,380,2,'<div style="display:flex;align-items:center;gap:16px">'+BR('nextjs-white.svg',36)+BR('vercel-white.svg',30)+'</div>','');
 const routes=[['/api/scan','read and price a wallet'],['/api/scan/gains','profits since January'],['/api/build','unsigned transactions'],['/api/actions/close-dust','the Blink'],['/api/og','share card image'],['/api/rpc','RPC proxy'],['/api/bag/[mint]','post-mortem for one bag'],['/api/fx','local currency rates']];
 const RY=i=>218+i*78;
 const rEls=routes.map((r,i)=>{const n=box(720,RY(i),580,68,'background:#181c22'); txt(n,22,4,r[0],mono+'font-size:28px;color:#e9edf2;font-weight:500'); txt(n,22,38,r[1],'font:400 23px IBM Plex Sans;color:#8a93a0'); return n;});
 const keys=box(720,846,580,64,'background:rgba(245,165,36,.12);border-color:#f5a524;display:flex;align-items:center;gap:14px;padding-left:20px;box-sizing:border-box'); keys.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#f5a524"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#f5a524" stroke-width="2.6" fill="none"/></svg><span style="font:500 24px IBM Plex Sans;color:#f5a524">API keys live here, never in the browser</span>';
-const colX=box(1450,170,374,760,'background:#0f1216;'); txt(colX,30,22,'DATA AND SETTLEMENT','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
+const colX=box(1450,170,374,760,'background:#0f1216;'); txt(colX,30,12,'DATA AND SETTLEMENT','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
 const ext=[['CoinGecko Pro','16 endpoints: wallets, tokens, pools, rates','coingecko.png','border-radius:50%'],['Helius RPC','Solana token accounts','helius-mark.svg',''],['Jupiter','exit quotes and swaps','jupiter.svg','']];
 const EY=[260,480,700];
 const eEls=ext.map((e,i)=>{const n=box(1480,EY[i],314,170,'background:#181c22'); txt(n,22,20,BR(e[2],52,e[3]),'');txt(n,88,30,e[0],'font:600 30px IBM Plex Sans;color:#e9edf2'); txt(n,22,92,e[1],'font:400 26px/1.3 IBM Plex Sans;color:#8a93a0;width:272px'); return n;});
