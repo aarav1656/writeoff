@@ -15,6 +15,7 @@ import { CurrencySelect } from './CurrencySelect';
 import { MarketMood } from './MarketMood';
 import { DataReceipt } from './DataReceipt';
 import { ShareCard } from './ShareCard';
+import { BagPostmortem } from './BagPostmortem';
 import { Avatar, CopyButton, Disc, External, Mark, WriteoffBar } from './bits';
 
 function download(name: string, text: string) {
@@ -354,6 +355,7 @@ export function Ledger() {
                               <span className="tok-sym">{r.symbol}</span>
                               <span className="tok-sub">
                                 <a className="ext mono" style={{ fontSize: 12 }} href={`https://solscan.io/token/${r.mint}`} target="_blank" rel="noreferrer">{short(r.mint)} <External /></a>
+                                <BagPostmortem row={r} wallet={ok.wallet} />
                                 {r.action === 'abandon' && <span className="chip warn" style={{ height: 20, fontSize: 11 }}>No route: burn</span>}
                                 {r.balanceUnconfirmed && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={r.cgBalance === null ? 'CoinGecko has no balance for this mint; the on-chain amount is used' : `CoinGecko balance ${qty(r.cgBalance)} differs from the on-chain ${qty(r.held)}; the on-chain amount is used`}>Balance unconfirmed</span>}
                                 {r.thinExit && <span className="chip warn" style={{ height: 20, fontSize: 11 }} title={`CoinGecko value ${r.cgValueUsd !== null ? usd(r.cgValueUsd) : 'n/a'} against a Jupiter exit of ${usd(r.exitUsd)}; pool reserve ${r.poolReserveUsd !== null ? usd(r.poolReserveUsd) : 'n/a'}`}>Thin exit</span>}
