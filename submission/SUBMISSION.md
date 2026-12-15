@@ -21,14 +21,29 @@ Paste any Solana address. Writeoff finds every losing memecoin bag in the wallet
 Measured on a fresh sample of 100 recent pump.fun trader wallets: 10 hold losing bags, 17 bags in all, and 16 of them (94%) have a Jupiter exit right now. Priced at the real exit the sample books $320.20 of loss against $95.30 at CoinGecko's listed values. Three fresh samples the same morning pool to 72 of 78 losing bags with a buyer (92%).
 
 ## What role the CoinGecko API plays
-CoinGecko is the source of what every wallet paid, what it holds, this year's realized gains, and the retail gate.
+CoinGecko is the data layer of Writeoff. Sixteen Pro endpoints, all read server side with the key in `x-cg-pro-api-key`, answer six questions about a wallet. Each scan also prints a "CoinGecko data at work" panel with the call count, median and slowest latency and status of every endpoint it used.
 
-- `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` returns each token's average buy price. Cost basis is that price times the balance the wallet holds on chain. Writeoff pages through up to five pages (500 positions) and reports how many positions it covered.
-- The same response carries realized and unrealized totals. A wallet whose aggregate passes $1,000,000 is stamped "Not a retail wallet" and gets no figures; the measured bot wallet reads $3.06B realized.
-- `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows. Writeoff prices each sell against CoinGecko's average cost for the token and prefills the gains field with the net, with the method printed under the field. The wallet's lifetime realized PnL is the labelled fallback.
-- `GET /onchain/wallets/{address}/balances?networks=solana` supplies each held token's CoinGecko balance and `total_reserve_in_usd`. Writeoff cross-checks the balance against the chain (a gap above 0.5% marks the row Balance unconfirmed and the chain amount is the one signed) and shows the pool reserve beside every exit; on the film's wallet 37 balance rows covered 38 holdings with none unconfirmed.
-- `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the CoinGecko spot value of each held token. It is compared with the Jupiter exit, and a gap above 50% raises a Thin exit badge and unticks the row.
-- Every call runs server side with the Pro key in `x-cg-pro-api-key`; a leak check greps every client asset of the deployed build for the key and finds none. Data by CoinGecko is linked in the footer of every page.
+**What did the wallet pay, and is it retail? (1)**
+- `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` returns each token's average buy price. Cost basis is that price times the balance held on chain, paged up to 500 positions with the coverage printed. The same response carries realized and unrealized totals: a wallet above $1,000,000 aggregate is stamped "Not a retail wallet" and gets no figures (the measured bot reads $3.06B realized).
+
+**What does it hold, and what is it worth on paper? (2)**
+- `GET /onchain/wallets/{address}/balances?networks=solana` supplies each held token's CoinGecko balance and `total_reserve_in_usd`. The balance is cross-checked against the chain (a gap above 0.5% marks the row Balance unconfirmed and the chain amount is the one signed) and the reserve is shown beside every exit; on the film's wallet 37 balance rows covered 38 holdings with none unconfirmed.
+- `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the spot value of each held token. It is set against the Jupiter exit, and a gap above 50% raises a Thin exit badge and unticks the row.
+
+**What are this year's realized gains? (1)**
+- `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows. Each sell is priced against CoinGecko's average cost and the net prefills the gains field, with the method printed under it. With `token=` the same endpoint finds the wallet's first buy of a bag.
+
+**What is it in my currency? (3)**
+- `GET /exchange_rates` and `GET /simple/supported_vs_currencies` convert every figure, the picker lists the fiat currencies CoinGecko supports, and the default follows the browser locale.
+- `GET /simple/price?ids=solana&vs_currencies={fiat}` prices the returned deposit in that currency.
+
+**What is the market doing? (2)**
+- `GET /global/fear_and_greed_chart?days=7` and `GET /global` add the day's Fear and Greed reading with its seven-day bars and the 24 hour move in total crypto market cap.
+
+**Why did each bag die? (7)**
+- Every losing position opens a "Why it died" drawer built only from CoinGecko onchain data: `/onchain/networks/solana/tokens/{address}/info` (freeze and mint authority, GeckoTerminal score, holders), `/tokens/{address}/pools` (deepest pool and reserve), `/pools/{pool}/liquidity_events?kind=remove` (the largest liquidity removal), `/tokens/{address}/ohlcv/day` (daily price against the wallet's average cost), `/tokens/{address}/top_holders` and `/holders_chart` (top 10 concentration and the 30 day holder trend) and `/tokens/{address}/trades` (the sell share of the last 24 hours). The verdict is one sentence computed from those numbers.
+
+A leak check greps every client asset of the deployed build for the key and finds none. Data by CoinGecko is linked in the footer of every page.
 
 ## How the project uses Solana
 - Holdings: CoinGecko's wallet balances, cross-checked with `getParsedTokenAccountsByOwner` against the Token program and Token-2022, so pump.fun era tokens on either program are priced.
@@ -50,5 +65,5 @@ What would make the next app better:
 2. **Bot and MEV wallets.** Wallets that trade for a living share the endpoint with retail wallets: one sampled wallet reports $3.06B realized across 145 tokens. We gate on an aggregate-PnL threshold we chose ourselves. A wallet-level label or a bot score in the response would let every consumer app draw the same line.
 3. **Average-cost basis only.** Every figure is lifetime average cost. Tax losses are per lot and per year, so apps need either per-trade rows (token, side, amount, price, timestamp) or a `from`/`to` window on the PnL endpoint. That one addition turns a loss estimate into a year-end schedule.
 4. **The balances endpoint is the right shape.** One call returned 37 balance rows for a 38-holding wallet and matched the chain on every row we compared. A block height or `last_updated` next to each balance would let an app say how fresh the amount is, so it can decide between the CoinGecko figure and an RPC read without guessing.
-6. **Trades windows.** `/onchain/networks/solana/wallets/{address}/trades` needs `from` and `to` together and caps a window at 30 days; the `/onchain/wallets/{address}/trades?networks=solana` form returns 404. A wallet with 4,248 trades this year took six parallel windows. A `since` cursor without the window rule would make a year-to-date read one call.
 5. **Spot value for illiquid tokens.** For thin pump.fun tokens the CoinGecko spot value sits above what Jupiter pays: across our 17-bag sample the listed values sum to $1,161.86 against a $936.97 exit. `total_reserve_in_usd` from the balances endpoint is the field that makes that visible, and we flag a thin pool from it; the same field in the price endpoint would save a call.
+6. **Trades windows.** `/onchain/networks/solana/wallets/{address}/trades` needs `from` and `to` together and caps a window at 30 days; the `/onchain/wallets/{address}/trades?networks=solana` form returns 404. A wallet with 4,248 trades this year took six parallel windows. A `since` cursor without the window rule would make a year-to-date read one call.

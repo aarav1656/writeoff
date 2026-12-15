@@ -54,18 +54,35 @@ Traders describe the need in their own words. On r/CryptoTax an adviser tells a 
 
 ## How CoinGecko API is used
 
-All calls are made server side with the Pro API key in the `x-cg-pro-api-key` header, from the Next.js routes `app/api/scan`, `app/api/scan/gains`, `app/api/fx` and `app/api/bag/[mint]`. The key never reaches the browser.
+Writeoff reads sixteen CoinGecko Pro endpoints, grouped by the job each one does. Every call is made server side with the key in the `x-cg-pro-api-key` header, from the routes `app/api/scan`, `app/api/scan/gains`, `app/api/fx` and `app/api/bag/[mint]`. The key never reaches the browser.
 
-- `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` supplies each wallet's token list and the average buy price that sets the cost basis. Writeoff pages through up to five pages (500 positions) and reports how many of the wallet's positions it covered.
-- `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows, followed by cursor. Realized gain per sell is the sell value minus the amount sold times CoinGecko's average cost for that token, which prefills the gains field. The wallet's lifetime realized PnL is the fallback when no sells come back.
-- The same response carries the wallet's realized and unrealized totals, which drive the retail gate.
-- `GET /onchain/wallets/{address}/balances?networks=solana` supplies each held token's CoinGecko balance, cross-checked against the on-chain amount (a gap above 0.5% marks the row Balance unconfirmed and the on-chain amount is the one signed) and its `total_reserve_in_usd`, shown as the Pool figure and raising Thin exit when the reserve is under 5x the position's exit value.
-- **Why it died.** Every losing position opens a post-mortem drawer, read from `GET /onchain/networks/solana/tokens/{address}/info` (freeze and mint authority, GT score, holder count), `/tokens/{address}/pools` (the top pool and its reserve), `/pools/{pool}/liquidity_events?kind=remove` (the largest liquidity removal and its date), `/tokens/{address}/ohlcv/day` (the daily price chart against the wallet's average cost), `/tokens/{address}/top_holders` and `/holders_chart` (top 10 concentration with the pool excluded, holder trend), `/tokens/{address}/trades` (sell share of the last 24 hours) and the wallet's own `/wallets/{address}/trades?token=` (its first buy). The drawer states the cause in one sentence computed from those numbers.
-- `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the CoinGecko spot value of each held token, compared against the Jupiter exit to raise the Thin exit badge.
-- `GET /exchange_rates` and `GET /simple/supported_vs_currencies` turn every figure into the holder's own currency. The cross rate is the target currency's BTC rate over the USD BTC rate, the picker lists the fiat currencies CoinGecko supports, and the default follows the browser locale and is remembered. Cost, exit, loss, offset and tax saved all convert, and the gains field is entered in that currency.
-- `GET /simple/price?ids=solana&vs_currencies={fiat}` prices the returned deposit, so the rail reads `0.2124 SOL ≈ ₹1,099` in the user's currency.
-- `GET /global/fear_and_greed_chart?days=7` and `GET /global` put one line of market context on the results page: the day's Fear and Greed reading with its seven-day bars, and the 24 hour move in total crypto market cap.
-- **CoinGecko data at work** is a panel under every scan that lists each CoinGecko endpoint the page called, with call count, median and slowest latency, response status and KB read, stamped with the Solana slot. `/api/scan` and `/api/scan/gains` return the timings of the calls they made.
+**What the wallet paid, and whether it is retail (1 endpoint)**
+- `GET /onchain/wallets/{address}/pnl?networks=solana&per_page=100&page=N` returns every token the wallet has traded with its average buy price, which sets the cost basis (held x average cost). Writeoff pages through up to five pages (500 positions) and prints how many of the wallet's positions it covered. The same response carries the realized and unrealized totals that drive the retail gate: an aggregate above $1,000,000 earns a Not a retail wallet stamp and no figures.
+
+**What it holds, and what that is worth on paper (2 endpoints)**
+- `GET /onchain/wallets/{address}/balances?networks=solana` supplies each held token's CoinGecko balance, cross-checked against the on-chain amount (a gap above 0.5% marks the row Balance unconfirmed and the on-chain amount is the one signed), and its `total_reserve_in_usd`, shown as the Pool figure and raising Thin exit when the reserve is under 5x the position's exit value.
+- `GET /onchain/simple/networks/solana/token_price/{addresses}` gives the CoinGecko spot value of each held token, set against the Jupiter exit to raise the Thin exit badge.
+
+**This year's realized gains (1 endpoint)**
+- `GET /onchain/networks/solana/wallets/{address}/trades?from=&to=&per_page=300` returns every sell since 1 January in 29-day windows, followed by cursor. Each sell is priced against CoinGecko's average cost for the token, and the net prefills the gains field with the method printed under it. The same endpoint with `token=` finds the wallet's first buy of a bag for the post-mortem.
+
+**Your own currency (3 endpoints)**
+- `GET /exchange_rates` and `GET /simple/supported_vs_currencies` turn every figure into the holder's currency. The cross rate is the target currency's BTC rate over the USD BTC rate, the picker lists the fiat currencies CoinGecko supports, and the default follows the browser locale. Cost, exit, loss, offset and tax saved all convert, and the gains field is entered in that currency.
+- `GET /simple/price?ids=solana&vs_currencies={fiat}` prices the returned deposit, so the rail reads `0.2124 SOL ≈ ₹1,099`.
+
+**Market mood (2 endpoints)**
+- `GET /global/fear_and_greed_chart?days=7` and `GET /global` put one line of context on the results page: the day's Fear and Greed reading with its seven-day bars, and the 24 hour move in total crypto market cap.
+
+**Why it died (7 endpoints, one drawer per losing bag)**
+- `GET /onchain/networks/solana/tokens/{address}/info`: freeze and mint authority, GeckoTerminal score, holder count.
+- `GET /onchain/networks/solana/tokens/{address}/pools?include=dex`: the deepest pool and its reserve.
+- `GET /onchain/networks/solana/pools/{pool}/liquidity_events?kind=remove`: the largest liquidity removal and its date.
+- `GET /onchain/networks/solana/tokens/{address}/ohlcv/day`: the daily price chart drawn against the wallet's average cost.
+- `GET /onchain/networks/solana/tokens/{address}/top_holders` and `/holders_chart?days=30`: top 10 concentration with the pool excluded, and the 30 day holder trend.
+- `GET /onchain/networks/solana/tokens/{address}/trades`: the sell share of the last 24 hours.
+- The drawer states the cause in one sentence computed from those numbers.
+
+**CoinGecko data at work** is a panel under every scan that lists each CoinGecko endpoint the page called, with call count, median and slowest latency, response status and KB read, stamped with the Solana slot. `/api/scan` and `/api/scan/gains` return the timings of the calls they made.
 
 Data by CoinGecko, linked in the footer of every page.
 
