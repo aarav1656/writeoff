@@ -35,3 +35,5 @@
 @keyframes pm-pulse { 50% { opacity: 0.5; } }
 @media (max-width: 640px) { .pm-drawer { width: 100%; padding: 16px; border-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .pm-skel i { animation: none; } }
+.tok-sub a.ext { white-space: nowrap; flex: none; }
+.tok-sub .pm-open { flex: none; }

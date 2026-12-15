@@ -403,7 +403,7 @@ export function buildVerdict(core: Core, avgCostUsd: number | null): Verdict {
       const big = r.sharePct !== null && r.sharePct >= THRESHOLDS.removalBadShare;
       f.push({ key: 'liquidity', tone: big ? 'bad' : 'warn', text: `Liquidity pulled on ${day(r.at)}: a ${money(r.usd)} removal${r.sharePct !== null ? `, ${pct(r.sharePct)} of today's ${money(l.reserveUsd ?? 0)} pool` : ''}.` });
     } else {
-      f.push({ key: 'liquidity', tone: 'ok', text: `No liquidity removal above ${money(THRESHOLDS.removalMinUsd)} in the ${l.events} removals read.` });
+      f.push({ key: 'liquidity', tone: 'ok', text: l.events === 0 ? 'No liquidity removals on record for this pool.' : `No liquidity removal above ${money(THRESHOLDS.removalMinUsd)} in the ${l.events} removals read.` });
     }
   }
 
