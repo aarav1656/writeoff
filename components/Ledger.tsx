@@ -8,6 +8,7 @@ import { price, qty, short, sol, solscan, usd } from '@/lib/format';
 import { Outcome, Progress, executePlan } from '@/lib/execute';
 import { planCsv, receiptCsv } from '@/lib/receipt';
 import { GainsInput } from './GainsInput';
+import { ShareCard } from './ShareCard';
 import { Avatar, CopyButton, Disc, External, Mark, WriteoffBar } from './bits';
 
 function download(name: string, text: string) {
@@ -239,6 +240,7 @@ export function Ledger() {
               </div>
             </div>
             {lookup()}
+            {ok && <ShareCard wallet={ok.wallet} amount={ok.totalBookableLossUsd} />}
           </div>
         )}
 

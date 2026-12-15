@@ -77,6 +77,8 @@ button { font: inherit; color: inherit; }
 .ident-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 16px; font-weight: 500; line-height: 24px; }
 .ident-facts { color: var(--text-2); font-size: 13px; }
 .ident-facts b { color: var(--text); font-weight: 500; }
+.share-card { display: flex; align-items: center; gap: 12px; }
+.share-card img { display: block; width: 160px; height: 84px; object-fit: cover; border: 1px solid var(--border); border-radius: 10px; }
 .lookup { display: flex; gap: 8px; margin-left: auto; width: min(460px, 100%); }
 .input { height: 40px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--text); padding: 0 12px; font: inherit; min-width: 0; flex: 1; }
 .input::placeholder { color: var(--text-3); }
