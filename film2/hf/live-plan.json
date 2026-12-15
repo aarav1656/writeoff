@@ -1,65 +1,79 @@
 {
  "l1": [
   {
-   "src": "v3-live-s3",
-   "a": 2,
-   "b": 8.2
+   "src": "v4-live-scan",
+   "a": 1.5,
+   "b": 8
   }
  ],
  "l2": [
   {
-   "src": "v3-live-s4",
-   "a": 2,
-   "b": 12.5
-  }
- ],
- "l3": [
-  {
-   "src": "v3-live-s6",
-   "a": 0,
-   "b": 11.5
-  }
- ],
- "l4": [
-  {
-   "src": "v3-live-s6",
-   "a": 11.5,
-   "b": 19.5
-  }
- ],
- "l5": [
-  {
-   "src": "v3-live-s7",
+   "src": "v4-live-rows",
    "a": 1,
    "b": 9
   }
  ],
+ "pm": [
+  {
+   "src": "v4-live-pm",
+   "a": 1.2,
+   "b": "END"
+  }
+ ],
+ "l3": [
+  {
+   "src": "v4-live-gains",
+   "a": 1,
+   "b": 8.6
+  }
+ ],
+ "l4": [
+  {
+   "src": "v4-live-gains",
+   "a": 8.6,
+   "b": "END"
+  }
+ ],
+ "cur": [
+  {
+   "src": "v4-live-cur",
+   "a": 0.8,
+   "b": 10.8
+  }
+ ],
+ "l5": [
+  {
+   "src": "v4-live-bot",
+   "a": 2,
+   "b": 8.6
+  }
+ ],
  "l6": [
   {
-   "src": "v3-live-s8b",
-   "a": 0,
-   "b": 6.7
+   "src": "v4-live-review",
+   "a": 1,
+   "b": 4.6
   }
  ],
  "l7": [
   {
    "src": "v3-card-mech3",
-   "a": 3,
+   "a": 4.4,
    "b": 10.2
   }
  ],
  "l8": [
   {
-   "src": "v3-live-s9a",
-   "a": 0.6,
-   "b": 4.6,
-   "share": 0.45
+   "src": "v4-live-share",
+   "a": 0.5,
+   "b": 4,
+   "share": 0.5
   },
   {
    "src": "v3-card-blink3",
-   "a": 0.8,
-   "b": 7.8,
-   "share": 0.55
+   "a": 1,
+   "b": 5,
+   "share": 0.5
   }
  ]
 }

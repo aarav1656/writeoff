@@ -30,6 +30,7 @@ ids.forEach((id, i) => {
   const parts = PLAN[id]; const tot = parts.reduce((a, p) => a + (p.share ?? 1), 0);
   let used = 0; const info = [];
   parts.forEach((p, j) => {
+    if (p.b === 'END') p = { ...p, b: load(p.src).total - 0.05 };
     const cnt = j === parts.length - 1 ? N - used : Math.round(N * (p.share ?? 1) / tot);
     for (let k = 0; k < cnt; k++) { const u = cnt > 1 ? k / (cnt - 1) : 0; const f = at(p.src, p.a + (p.b - p.a) * u); n++; fs.symlinkSync(f, out + String(n).padStart(5, '0') + '.jpg'); }
     used += cnt; info.push(p.src + ' ' + p.a + '-' + p.b + ' @' + ((p.b - p.a) / (cnt / FPS)).toFixed(2) + 'x');

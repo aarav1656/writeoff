@@ -1,143 +1,147 @@
 {
- "total": 177.76740196551725,
+ "total": 172.66449999999998,
  "T": {
   "p1": [
    0.55,
    8.106375
   ],
   "p2": [
-   8.386375,
-   15.42325
+   8.306375,
+   15.34325
   ],
   "p3": [
-   15.703249999999999,
-   22.469749999999998
+   15.543249999999999,
+   22.304667
   ],
   "p4": [
-   22.74975,
-   29.087833
+   22.504666999999998,
+   28.266499999999997
   ],
   "s1": [
-   29.887833,
-   32.616041
+   28.766499999999997,
+   31.494707999999996
   ],
   "s2": [
-   32.896041000000004,
-   37.028708
+   31.694707999999995,
+   35.827374999999996
   ],
   "s3": [
-   37.308708,
-   41.237541
+   36.027375,
+   39.956208
   ],
   "h1": [
-   42.037541,
-   50.164833
+   42.556208,
+   50.683499999999995
   ],
   "h2": [
-   50.444833,
-   55.98375
+   50.8835,
+   56.422416999999996
   ],
   "h3": [
-   56.26375,
-   60.972458
+   56.622417,
+   61.331125
   ],
   "h4": [
-   61.252458000000004,
-   64.441666
+   61.531125,
+   64.720333
   ],
   "hx": [
-   64.721666,
-   74.721666
+   64.920333,
+   71.878208
   ],
   "h5": [
-   75.001666,
-   79.742958
+   72.078208,
+   76.8195
   ],
   "a1": [
-   80.542958,
-   86.281791
+   77.3195,
+   83.058333
   ],
   "a2": [
-   86.561791,
-   89.942166
+   83.25833300000001,
+   86.63870800000001
   ],
   "l1": [
-   90.742166,
-   95.42329099999999
+   87.13870800000001,
+   91.821875
   ],
   "l2": [
-   95.703291,
-   101.140541
+   92.02187500000001,
+   97.45912500000001
+  ],
+  "pm": [
+   98.15912500000002,
+   104.99879200000002
   ],
   "l3": [
-   102.32054099999999,
-   111.617083
+   105.19879200000003,
+   115.13712500000003
   ],
   "l4": [
-   111.897083,
-   121.867583
+   115.33712500000003,
+   122.51437500000003
+  ],
+  "cur": [
+   122.71437500000003,
+   130.76116700000003
   ],
   "l5": [
-   122.147583,
-   128.272041
+   130.96116700000002,
+   136.673875
   ],
   "l6": [
-   128.552041,
-   135.000083
+   136.873875,
+   140.141208
   ],
   "l7": [
-   135.280083,
-   141.738083
+   140.341208,
+   145.6115
   ],
   "l8": [
-   142.018083,
-   148.28533299999998
+   145.8115,
+   152.07874999999999
   ],
   "c1": [
-   149.485333,
-   155.00257437931035
+   152.57874999999999,
+   157.58445799999998
   ],
   "c2": [
-   155.28257437931035,
-   158.3860226551724
-  ],
-  "c3": [
-   158.6660226551724,
-   165.21774679310346
+   157.78445799999997,
+   161.55349999999999
   ],
   "c4": [
-   165.49774679310346,
-   170.325333
+   161.75349999999997,
+   165.76383299999998
   ],
   "c5": [
-   170.605333,
-   176.46740196551724
+   165.96383299999997,
+   171.66449999999998
   ]
  },
  "SC": {
   "p": [
    0,
-   29.487833000000002
+   28.516499999999997
   ],
   "s": [
-   29.487833000000002,
-   41.637541
+   28.516499999999997,
+   41.256208
   ],
   "h": [
-   41.637541,
-   80.142958
+   41.256208,
+   77.0695
   ],
   "a": [
-   80.142958,
-   90.34216599999999
+   77.0695,
+   86.88870800000001
   ],
   "live": [
-   90.34216599999999,
-   148.885333
+   86.88870800000001,
+   152.32874999999999
   ],
   "c": [
-   148.885333,
-   177.76740196551725
+   152.32874999999999,
+   172.66449999999998
   ]
  },
  "caps": [
@@ -157,343 +161,343 @@
    "text": "Traders call that a bag."
   },
   {
-   "start": 8.386375,
-   "end": 10.14559375,
+   "start": 8.306375,
+   "end": 10.06559375,
    "text": "Writeoff sells bags like this,"
   },
   {
-   "start": 10.14559375,
-   "end": 12.139375,
+   "start": 10.06559375,
+   "end": 12.059375,
    "text": "books the loss against your taxes,"
   },
   {
-   "start": 12.139375,
-   "end": 15.42325,
+   "start": 12.059375,
+   "end": 15.34325,
    "text": "and refunds your locked deposits, all with one approval."
   },
   {
-   "start": 15.703249999999999,
-   "end": 17.95875,
-   "text": "This wallet holds about thirty of them."
+   "start": 15.543249999999999,
+   "end": 17.797055666666665,
+   "text": "This wallet holds about twenty of them."
   },
   {
-   "start": 17.95875,
-   "end": 20.503416666666666,
+   "start": 17.797055666666665,
+   "end": 20.339810777777778,
    "text": "Sell at a loss before December thirty-first,"
   },
   {
-   "start": 20.503416666666666,
-   "end": 22.469749999999998,
+   "start": 20.339810777777778,
+   "end": 22.304667,
    "text": "and the loss lowers your tax bill."
   },
   {
-   "start": 22.74975,
-   "end": 25.017504467889907,
-   "text": "Every token you held also keeps a small"
+   "start": 22.504666999999998,
+   "end": 24.65807933333333,
+   "text": "Each token also keeps a small deposit"
   },
   {
-   "start": 25.017504467889907,
-   "end": 27.51784913761468,
-   "text": "deposit locked until its account is closed."
+   "start": 24.65807933333333,
+   "end": 26.695090999999998,
+   "text": "locked until its account is closed."
   },
   {
-   "start": 27.51784913761468,
-   "end": 29.087833,
-   "text": "Here, about eleven dollars."
+   "start": 26.695090999999998,
+   "end": 28.266499999999997,
+   "text": "Here, about twelve dollars."
   },
   {
-   "start": 29.887833,
-   "end": 32.616041,
+   "start": 28.766499999999997,
+   "end": 31.494707999999996,
    "text": "Writeoff does three things, with one approval."
   },
   {
-   "start": 32.896041000000004,
-   "end": 34.25472604109589,
+   "start": 31.694707999999995,
+   "end": 33.05339304109589,
    "text": "It sells each bag at the"
   },
   {
-   "start": 34.25472604109589,
-   "end": 35.953082342465756,
+   "start": 33.05339304109589,
+   "end": 34.75174934246575,
    "text": "price a buyer will really pay,"
   },
   {
-   "start": 35.953082342465756,
-   "end": 37.028708,
+   "start": 34.75174934246575,
+   "end": 35.827374999999996,
    "text": "and books the loss."
   },
   {
-   "start": 37.308708,
-   "end": 39.2731245,
+   "start": 36.027375,
+   "end": 37.9917915,
    "text": "Then it closes the empty accounts,"
   },
   {
-   "start": 39.2731245,
-   "end": 41.237541,
+   "start": 37.9917915,
+   "end": 39.956208,
    "text": "and the deposits come back to you."
   },
   {
-   "start": 42.037541,
-   "end": 43.47855021985816,
+   "start": 42.556208,
+   "end": 43.99721721985815,
    "text": "Paste any wallet address."
   },
   {
-   "start": 43.47855021985816,
-   "end": 45.38068239007092,
+   "start": 43.99721721985815,
+   "end": 45.89934939007092,
    "text": "CoinGecko, a crypto data service,"
   },
   {
-   "start": 45.38068239007092,
-   "end": 47.167533822695034,
+   "start": 45.89934939007092,
+   "end": 47.68620082269503,
    "text": "tells it what the wallet holds,"
   },
   {
-   "start": 47.167533822695034,
-   "end": 48.78146414893617,
+   "start": 47.68620082269503,
+   "end": 49.30013114893617,
    "text": "what it paid for each token,"
   },
   {
-   "start": 48.78146414893617,
-   "end": 50.164833,
+   "start": 49.30013114893617,
+   "end": 50.683499999999995,
    "text": "and every trade it made."
   },
   {
-   "start": 50.444833,
-   "end": 53.67586791666667,
+   "start": 50.8835,
+   "end": 54.11453491666666,
    "text": "Then it double-checks them on the Solana network itself,"
   },
   {
-   "start": 53.67586791666667,
-   "end": 55.98375,
+   "start": 54.11453491666666,
+   "end": 56.422416999999996,
    "text": "so a stale number never becomes a claim."
   },
   {
-   "start": 56.26375,
-   "end": 59.10032108433735,
+   "start": 56.622417,
+   "end": 59.45898808433735,
    "text": "For every losing bag it asks Jupiter, an exchange,"
   },
   {
-   "start": 59.10032108433735,
-   "end": 60.972458,
+   "start": 59.45898808433735,
+   "end": 61.331125,
    "text": "what a buyer would pay right now."
   },
   {
-   "start": 61.252458000000004,
-   "end": 63.04289056140351,
+   "start": 61.531125,
+   "end": 63.32155756140351,
    "text": "What you paid, minus that price,"
   },
   {
-   "start": 63.04289056140351,
-   "end": 64.441666,
+   "start": 63.32155756140351,
+   "end": 64.720333,
    "text": "is the loss you can book."
   },
   {
-   "start": 64.721666,
-   "end": 68.13207062427746,
+   "start": 64.920333,
+   "end": 68.31301585123967,
    "text": "CoinGecko also explains why a bag died: its security flags,"
   },
   {
-   "start": 68.13207062427746,
-   "end": 71.71588565317919,
+   "start": 68.31301585123967,
+   "end": 71.878208,
    "text": "price history, liquidity pulls, top holders and recent trades."
   },
   {
-   "start": 71.71588565317919,
-   "end": 74.721666,
-   "text": "It sets your local currency and the market mood too."
-  },
-  {
-   "start": 75.001666,
-   "end": 77.14102946341464,
+   "start": 72.078208,
+   "end": 74.21757146341464,
    "text": "Then you approve once in your wallet,"
   },
   {
-   "start": 77.14102946341464,
-   "end": 79.742958,
+   "start": 74.21757146341464,
+   "end": 76.8195,
    "text": "and every bag sells and every account closes."
   },
   {
-   "start": 80.542958,
-   "end": 83.55729452525253,
+   "start": 77.3195,
+   "end": 80.33383652525254,
    "text": "Under the hood, small server routes scan the wallet,"
   },
   {
-   "start": 83.55729452525253,
-   "end": 86.281791,
+   "start": 80.33383652525254,
+   "end": 83.058333,
    "text": "build the transactions and draw the share card."
   },
   {
-   "start": 86.561791,
-   "end": 88.45250922033898,
+   "start": 83.25833300000001,
+   "end": 85.14905122033899,
    "text": "The data keys stay on the server."
   },
   {
-   "start": 88.45250922033898,
-   "end": 89.942166,
+   "start": 85.14905122033899,
+   "end": 86.63870800000001,
    "text": "Only your wallet can sign."
   },
   {
-   "start": 90.742166,
-   "end": 93.05452895180723,
+   "start": 87.13870800000001,
+   "end": 89.45207965060241,
    "text": "Here is that same wallet in the live app:"
   },
   {
-   "start": 93.05452895180723,
-   "end": 95.42329099999999,
-   "text": "about thirty bags worth less than it paid."
+   "start": 89.45207965060241,
+   "end": 91.821875,
+   "text": "about twenty bags worth less than it paid."
   },
   {
-   "start": 95.703291,
-   "end": 98.16436205263157,
+   "start": 92.02187500000001,
+   "end": 94.48294605263159,
    "text": "Each row sets what it paid, from CoinGecko,"
   },
   {
-   "start": 98.16436205263157,
-   "end": 99.99585678947368,
+   "start": 94.48294605263159,
+   "end": 96.3144407894737,
    "text": "against what Jupiter pays today."
   },
   {
-   "start": 99.99585678947368,
-   "end": 101.140541,
+   "start": 96.3144407894737,
+   "end": 97.45912500000001,
    "text": "The gap is the loss."
   },
   {
-   "start": 102.32054099999999,
-   "end": 105.15960472455089,
+   "start": 98.15912500000002,
+   "end": 99.61322743307089,
+   "text": "Tap why it died on any bag."
+  },
+  {
+   "start": 99.61322743307089,
+   "end": 102.09058713385829,
+   "text": "CoinGecko shows its price since the first buy,"
+  },
+  {
+   "start": 102.09058713385829,
+   "end": 104.99879200000002,
+   "text": "the liquidity that was pulled, and who holds the rest."
+  },
+  {
+   "start": 105.19879200000003,
+   "end": 108.30833177300616,
    "text": "Losses only save tax against profits already taken."
   },
   {
-   "start": 105.15960472455089,
-   "end": 108.44401177844311,
+   "start": 108.30833177300616,
+   "end": 111.90564249079758,
    "text": "So Writeoff reads the sells this wallet made since January,"
   },
   {
-   "start": 108.44401177844311,
-   "end": 111.617083,
-   "text": "and fills in the profit: more than four thousand dollars."
+   "start": 111.90564249079758,
+   "end": 115.13712500000003,
+   "text": "and fills in the profit: about four thousand dollars."
   },
   {
-   "start": 111.897083,
-   "end": 115.592033,
-   "text": "Selling these bags books about sixteen hundred dollars of loss."
-  },
-  {
-   "start": 115.592033,
-   "end": 116.94098299999999,
+   "start": 115.33712500000003,
+   "end": 116.679212398374,
    "text": "At twenty-four percent,"
   },
   {
-   "start": 116.94098299999999,
-   "end": 119.58023299999999,
-   "text": "that saves about four hundred dollars in tax,"
+   "start": 116.679212398374,
+   "end": 120.23866158536589,
+   "text": "selling these bags saves almost three hundred dollars in tax,"
   },
   {
-   "start": 119.58023299999999,
-   "end": 121.867583,
-   "text": "and returns eleven dollars of deposits."
+   "start": 120.23866158536589,
+   "end": 122.51437500000003,
+   "text": "and returns twelve dollars of deposits."
   },
   {
-   "start": 122.147583,
-   "end": 125.49335172222222,
-   "text": "A wallet showing three billion dollars of profit is a fund,"
+   "start": 122.71437500000003,
+   "end": 125.6789825789474,
+   "text": "Pick your own currency and every figure converts."
   },
   {
-   "start": 125.49335172222222,
-   "end": 128.272041,
-   "text": "not a person, so Writeoff refuses to plan for it."
+   "start": 125.6789825789474,
+   "end": 127.31254185714289,
+   "text": "Market mood sits beside it,"
   },
   {
-   "start": 128.552041,
-   "end": 129.6932873716814,
-   "text": "Back to this wallet."
+   "start": 127.31254185714289,
+   "end": 130.76116700000003,
+   "text": "and a receipt lists every CoinGecko call behind the scan."
   },
   {
-   "start": 129.6932873716814,
-   "end": 132.94583953097344,
-   "text": "Before you sign, you review every sale and every deposit,"
+   "start": 130.96116700000002,
+   "end": 134.0671053300971,
+   "text": "A wallet with three billion dollars of profit is a fund,"
   },
   {
-   "start": 132.94583953097344,
-   "end": 135.000083,
-   "text": "and untick any bag you want to keep."
+   "start": 134.0671053300971,
+   "end": 136.673875,
+   "text": "not a person, so Writeoff will not plan for it."
   },
   {
-   "start": 135.280083,
-   "end": 137.72365056756755,
+   "start": 136.873875,
+   "end": 140.141208,
+   "text": "Before you sign, you review every sale and every deposit."
+  },
+  {
+   "start": 140.341208,
+   "end": 142.82831208988765,
    "text": "We rehearsed all forty-one transactions on"
   },
   {
-   "start": 137.72365056756755,
-   "end": 139.9344974144144,
+   "start": 142.82831208988765,
+   "end": 145.0785491235955,
    "text": "the live network without sending them."
   },
   {
-   "start": 139.9344974144144,
-   "end": 141.738083,
-   "text": "All forty-one would go through."
+   "start": 145.0785491235955,
+   "end": 145.6115,
+   "text": "All pass."
   },
   {
-   "start": 142.018083,
-   "end": 143.5848955,
+   "start": 145.8115,
+   "end": 147.3783125,
    "text": "Every result is also a link."
   },
   {
-   "start": 143.5848955,
-   "end": 145.48745353571428,
+   "start": 147.3783125,
+   "end": 149.28087053571429,
    "text": "A share card to post, and a Blink:"
   },
   {
-   "start": 145.48745353571428,
-   "end": 148.28533299999998,
+   "start": 149.28087053571429,
+   "end": 152.07874999999999,
    "text": "a link that opens as a transaction in your wallet."
   },
   {
-   "start": 149.485333,
-   "end": 151.15910285664472,
-   "text": "Is that one wallet a fluke?"
+   "start": 152.57874999999999,
+   "end": 153.84525443373494,
+   "text": "Is one wallet enough?"
   },
   {
-   "start": 151.15910285664472,
-   "end": 155.00257437931035,
+   "start": 153.84525443373494,
+   "end": 157.58445799999998,
    "text": "We checked three samples of a hundred recent memecoin traders."
   },
   {
-   "start": 155.28257437931035,
-   "end": 158.3860226551724,
-   "text": "Of seventy-eight losing bags, seventy-two still had a buyer."
+   "start": 157.78445799999997,
+   "end": 159.81394215384614,
+   "text": "We found seventy-eight losing bags."
   },
   {
-   "start": 158.6660226551724,
-   "end": 159.88359970735428,
-   "text": "In the latest sample,"
+   "start": 159.81394215384614,
+   "end": 161.55349999999999,
+   "text": "Seventy-two still had a buyer."
   },
   {
-   "start": 159.88359970735428,
-   "end": 163.07249198687825,
-   "text": "real buyer prices found two hundred twenty-five dollars"
-  },
-  {
-   "start": 163.07249198687825,
-   "end": 165.21774679310346,
-   "text": "more loss to book than listed prices."
-  },
-  {
-   "start": 165.49774679310346,
-   "end": 167.0149881724138,
+   "start": 161.75349999999997,
+   "end": 163.01389037142854,
    "text": "The code is on GitHub,"
   },
   {
-   "start": 167.0149881724138,
-   "end": 170.325333,
+   "start": 163.01389037142854,
+   "end": 165.76383299999998,
    "text": "and its tests check every row against live data."
   },
   {
-   "start": 170.605333,
-   "end": 173.77563560380014,
+   "start": 165.96383299999997,
+   "end": 169.04684678571425,
    "text": "Writeoff turns your losing memecoins into a tax loss,"
   },
   {
-   "start": 173.77563560380014,
-   "end": 176.46740196551724,
+   "start": 169.04684678571425,
+   "end": 171.66449999999998,
    "text": "and gets your deposits back, in one approval."
   }
  ],
@@ -505,109 +509,218 @@
   },
   {
    "id": "p2",
-   "start": 8.386375,
+   "start": 8.306375,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/p2.wav"
   },
   {
    "id": "p3",
-   "start": 15.703249999999999,
+   "start": 15.543249999999999,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/p3.wav"
   },
   {
    "id": "p4",
-   "start": 22.74975,
+   "start": 22.504666999999998,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/p4.wav"
   },
   {
    "id": "s1",
-   "start": 29.887833,
+   "start": 28.766499999999997,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/s1.wav"
   },
   {
    "id": "s2",
-   "start": 32.896041000000004,
+   "start": 31.694707999999995,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/s2.wav"
   },
   {
    "id": "s3",
-   "start": 37.308708,
+   "start": 36.027375,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/s3.wav"
   },
   {
    "id": "h1",
-   "start": 42.037541,
+   "start": 42.556208,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/h1.wav"
   },
   {
    "id": "h2",
-   "start": 50.444833,
+   "start": 50.8835,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/h2.wav"
   },
   {
    "id": "h3",
-   "start": 56.26375,
+   "start": 56.622417,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/h3.wav"
   },
   {
    "id": "h4",
-   "start": 61.252458000000004,
+   "start": 61.531125,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/h4.wav"
   },
   {
+   "id": "hx",
+   "start": 64.920333,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/hx.wav"
+  },
+  {
    "id": "h5",
-   "start": 75.001666,
+   "start": 72.078208,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/h5.wav"
   },
   {
    "id": "a1",
-   "start": 80.542958,
+   "start": 77.3195,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/a1.wav"
   },
   {
    "id": "a2",
-   "start": 86.561791,
+   "start": 83.25833300000001,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/A/clips/a2.wav"
   },
   {
    "id": "l1",
-   "start": 90.742166,
+   "start": 87.13870800000001,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l1.wav"
   },
   {
    "id": "l2",
-   "start": 95.703291,
+   "start": 92.02187500000001,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l2.wav"
   },
   {
+   "id": "pm",
+   "start": 98.15912500000002,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/pm.wav"
+  },
+  {
    "id": "l3",
-   "start": 102.32054099999999,
+   "start": 105.19879200000003,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l3.wav"
   },
   {
    "id": "l4",
-   "start": 111.897083,
+   "start": 115.33712500000003,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l4.wav"
   },
   {
+   "id": "cur",
+   "start": 122.71437500000003,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/cur.wav"
+  },
+  {
    "id": "l5",
-   "start": 122.147583,
+   "start": 130.96116700000002,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l5.wav"
   },
   {
    "id": "l6",
-   "start": 128.552041,
+   "start": 136.873875,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l6.wav"
   },
   {
    "id": "l7",
-   "start": 135.280083,
+   "start": 140.341208,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l7.wav"
   },
   {
    "id": "l8",
-   "start": 142.018083,
+   "start": 145.8115,
    "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/l8.wav"
+  },
+  {
+   "id": "c1",
+   "start": 152.57874999999999,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/c1.wav"
+  },
+  {
+   "id": "c2",
+   "start": 157.78445799999997,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/c2.wav"
+  },
+  {
+   "id": "c4",
+   "start": 161.75349999999997,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/c4.wav"
+  },
+  {
+   "id": "c5",
+   "start": 165.96383299999997,
+   "file": "/Users/kamal/Desktop/revenue/solana/writeoff/film2/hf/../vo/B/clips/c5.wav"
   }
  ],
- "realClips": 22
+ "events": [
+  {
+   "t": 28.376499999999997,
+   "kind": "whoosh"
+  },
+  {
+   "t": 41.116208,
+   "kind": "whoosh"
+  },
+  {
+   "t": 76.9295,
+   "kind": "whoosh"
+  },
+  {
+   "t": 86.74870800000001,
+   "kind": "whoosh"
+  },
+  {
+   "t": 152.18875,
+   "kind": "whoosh"
+  },
+  {
+   "t": 8.066374999999999,
+   "kind": "whoosh"
+  },
+  {
+   "t": 15.303249999999998,
+   "kind": "whoosh"
+  },
+  {
+   "t": 50.4835,
+   "kind": "whoosh"
+  },
+  {
+   "t": 56.222417,
+   "kind": "whoosh"
+  },
+  {
+   "t": 61.131125000000004,
+   "kind": "whoosh"
+  },
+  {
+   "t": 64.520333,
+   "kind": "whoosh"
+  },
+  {
+   "t": 71.678208,
+   "kind": "whoosh"
+  },
+  {
+   "t": 161.5135,
+   "kind": "whoosh"
+  },
+  {
+   "t": 165.72383299999998,
+   "kind": "whoosh"
+  },
+  {
+   "t": 4.479315000000001,
+   "kind": "thud"
+  },
+  {
+   "t": 31.194707999999995,
+   "kind": "click"
+  },
+  {
+   "t": 15.074305327868853,
+   "kind": "click"
+  },
+  {
+   "t": 72.97820800000001,
+   "kind": "click"
+  }
+ ],
+ "realClips": 29
 }

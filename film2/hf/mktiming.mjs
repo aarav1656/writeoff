@@ -10,8 +10,8 @@ const dur = (l) => {
   }
   return { d: l.cap.split(/\s+/).length / 2.9, real: false };
 };
-const GAP = +(process.env.GAP || 0.28), SGAP = +(process.env.SGAP || 0.8), LEAD = 0.55, TAIL = +(process.env.TAIL || 1.3);
-const HOLD = { l2: 0.9, l8: 0.4 };
+const GAP = +(process.env.GAP || 0.2), SGAP = +(process.env.SGAP || 0.5), LEAD = 0.55, TAIL = +(process.env.TAIL || 1.0);
+const HOLD = { l2: 0.5, s3: 2.1 };
 const key = { problem: 'p', solution: 's', how: 'h', arch: 'a', live: 'live', close: 'c' };
 let t = LEAD; const T = {}; const files = []; let prev = null; let real = 0;
 for (const l of script) {
@@ -52,5 +52,15 @@ for (const l of script) {
 // captions never overlap: clamp ends to next start
 for (let i = 0; i < caps.length - 1; i++) if (caps[i].end > caps[i + 1].start) caps[i].end = caps[i + 1].start;
 for (const c of caps) c.end = Math.max(c.end, c.start + 0.3);
-fs.writeFileSync(D + 'timing.json', JSON.stringify({ total, T, SC, caps, files, realClips: real }, null, 1));
+// sound events
+const lineText = Object.fromEntries(script.map((l) => [l.id, l.cap]));
+const atp = (id, phrase) => { const tx = lineText[id]; const i = tx.indexOf(phrase); return T[id][0] + (T[id][1] - T[id][0]) * Math.max(0, i) / tx.length; };
+const events = [];
+for (const k of ['p', 's', 'h', 'a', 'live']) events.push({ t: SC[k][1] - 0.14, kind: 'whoosh' });
+events.push({ t: (T.p1[1] + T.p2[0]) / 2 - 0.14, kind: 'whoosh' }, { t: (T.p2[1] + T.p3[0]) / 2 - 0.14, kind: 'whoosh' });
+for (const id of ['h2', 'h3', 'h4', 'hx', 'h5']) if (T[id]) events.push({ t: T[id][0] - 0.4, kind: 'whoosh' });
+if (T.c4) events.push({ t: (T.c2[1] + T.c4[0]) / 2 - 0.14, kind: 'whoosh' }, { t: (T.c4[1] + T.c5[0]) / 2 - 0.14, kind: 'whoosh' });
+events.push({ t: T.p1[0] + (T.p1[1] - T.p1[0]) * 0.52, kind: 'thud' });
+events.push({ t: T.s1[1] - 0.3, kind: 'click' }, { t: atp('p2', 'all with') + 1.0, kind: 'click' }, { t: T.h5[0] + 0.9, kind: 'click' });
+fs.writeFileSync(D + 'timing.json', JSON.stringify({ total, T, SC, caps, files, events, realClips: real }, null, 1));
 console.log('timing: total', total.toFixed(2), 'real clips', real + '/' + script.length, JSON.stringify(SC));

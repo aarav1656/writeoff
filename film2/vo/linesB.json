@@ -11,31 +11,39 @@
  "lines": [
   {
    "id": "l1",
-   "text": "Here is that same wallet in the live app: about thirty bags worth less than it paid."
+   "text": "Here is that same wallet in the live app: about twenty bags worth less than it paid."
   },
   {
    "id": "l2",
    "text": "Each row sets what it paid, from CoinGecko, against what Jupiter pays today. The gap is the loss."
   },
   {
+   "id": "pm",
+   "text": "Tap why it died on any bag. CoinGecko shows its price since the first buy, the liquidity that was pulled, and who holds the rest."
+  },
+  {
    "id": "l3",
-   "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars."
+   "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: about four thousand dollars."
   },
   {
    "id": "l4",
-   "text": "Selling these bags books about sixteen hundred dollars of loss. At twenty four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits."
+   "text": "At twenty four percent, selling these bags saves almost three hundred dollars in tax, and returns twelve dollars of deposits."
+  },
+  {
+   "id": "cur",
+   "text": "Pick your own currency and every figure converts. Market mood sits beside it, and a receipt lists every CoinGecko call behind the scan."
   },
   {
    "id": "l5",
-   "text": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it."
+   "text": "A wallet with three billion dollars of profit is a fund, not a person, so Writeoff will not plan for it."
   },
   {
    "id": "l6",
-   "text": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep."
+   "text": "Before you sign, you review every sale and every deposit."
   },
   {
    "id": "l7",
-   "text": "We rehearsed all forty one transactions on the live network without sending them. All forty one would go through."
+   "text": "We rehearsed all forty one transactions on the live network without sending them. All pass."
   },
   {
    "id": "l8",
@@ -47,11 +55,7 @@
   },
   {
    "id": "c2",
-   "text": "Of seventy eight losing bags, seventy two still had a buyer."
-  },
-  {
-   "id": "c3",
-   "text": "In the latest sample, real buyer prices found two hundred twenty five dollars more loss to book than listed prices."
+   "text": "We found seventy eight losing bags. Seventy two still had a buyer."
   },
   {
    "id": "c4",

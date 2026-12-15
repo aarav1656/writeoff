@@ -16,17 +16,17 @@ const blk=box(126,740,410,150,'background:#181c22'); txt(blk,24,22,'Any Blink cl
 const colS=box(690,170,640,760,'background:#0f1216;'); txt(colS,30,22,'NEXT.JS SERVER','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
 const routes=[['/api/scan','read and price a wallet'],['/api/scan/gains','profits since January'],['/api/build','unsigned transactions'],['/api/actions/close-dust','the Blink'],['/api/og','share card image'],['/api/rpc','RPC proxy'],['/api/bag/[mint]','post-mortem for one bag'],['/api/fx','local currency rates']];
 const RY=i=>218+i*78;
-const rEls=routes.map((r,i)=>{const n=box(720,RY(i),580,68,'background:#181c22'); txt(n,22,6,r[0],mono+'font-size:25px;color:#e9edf2;font-weight:500'); txt(n,22,38,r[1],'font:400 20px IBM Plex Sans;color:#8a93a0'); return n;});
+const rEls=routes.map((r,i)=>{const n=box(720,RY(i),580,68,'background:#181c22'); txt(n,22,4,r[0],mono+'font-size:28px;color:#e9edf2;font-weight:500'); txt(n,22,38,r[1],'font:400 23px IBM Plex Sans;color:#8a93a0'); return n;});
 const keys=box(720,846,580,64,'background:rgba(245,165,36,.12);border-color:#f5a524;display:flex;align-items:center;gap:14px;padding-left:20px;box-sizing:border-box'); keys.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#f5a524"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#f5a524" stroke-width="2.6" fill="none"/></svg><span style="font:500 24px IBM Plex Sans;color:#f5a524">API keys live here, never in the browser</span>';
 const colX=box(1450,170,374,760,'background:#0f1216;'); txt(colX,30,22,'DATA AND SETTLEMENT','font:500 24px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
 const ext=[['CoinGecko Pro','16 endpoints: wallets, tokens, pools, rates'],['Helius RPC','Solana token accounts'],['Jupiter','exit quotes and swaps']];
 const EY=[260,480,700];
-const eEls=ext.map((e,i)=>{const n=box(1480,EY[i],314,170,'background:#181c22'); txt(n,22,26,e[0],'font:600 34px IBM Plex Sans;color:#e9edf2'); txt(n,22,84,e[1],'font:400 24px/1.3 IBM Plex Sans;color:#8a93a0;width:270px'); return n;});
-const mkp=(d,col)=>{const p=document.createElementNS(svgNS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',col||'#2f3640'); p.setAttribute('stroke-width',3); p.setAttribute('stroke-linecap','round'); svg.appendChild(p); const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; return {p,L};};
+const eEls=ext.map((e,i)=>{const n=box(1480,EY[i],314,170,'background:#181c22'); txt(n,22,26,e[0],'font:600 34px IBM Plex Sans;color:#e9edf2'); txt(n,22,84,e[1],'font:400 26px/1.3 IBM Plex Sans;color:#8a93a0;width:272px'); return n;});
+const mkp=(d,col)=>{const p=document.createElementNS(svgNS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',col||'#2f3640'); p.setAttribute('stroke-width',2.5); p.setAttribute('stroke-opacity',0.55); p.setAttribute('stroke-linecap','round'); svg.appendChild(p); const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; p.style.strokeDashoffset=L; return {p,L};};
 const bez=(x1,y1,x2,y2)=>'M'+x1+' '+y1+' C'+(x1+90)+' '+y1+' '+(x2-90)+' '+y2+' '+x2+' '+y2;
 // routes -> externals (real imports)
 const EDGES=[[0,0],[0,1],[0,2],[1,0],[2,2],[2,1],[3,0],[3,1],[3,2],[5,1],[6,0],[7,0]]; // route index -> ext index
-const ECOL=['#3ecf8e','#f5a524','#5aa0ff'];
+const ECOL=['#5aa0ff','#5aa0ff','#5aa0ff'];
 const eds=EDGES.map(([r,e])=>({r,e,...mkp(bez(1300,RY(r)+34,1480,EY[e]+85+(r%3-1)*18),ECOL[e])}));
 // browser <-> server
 const bs=[[page,0],[wad,2]];

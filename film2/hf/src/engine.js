@@ -29,3 +29,5 @@ function seamStyle(node,t,S0,S1,first,last){
   node.style.filter=b>0.2?'blur('+b.toFixed(2)+'px)':'none';
 }
 const COL={ground:'#0b0d10',panel:'#12151a',raised:'#181c22',border:'#232830',strong:'#2f3640',text:'#e9edf2',sec:'#8a93a0',ter:'#7b8492',loss:'#ff5c61',saved:'#3ecf8e',warn:'#f5a524',link:'#5aa0ff'};
+
+const NUM={paid:496.54,exit:77.80,loss:496.54-77.80,bags:21,bagsWord:'TWENTY',sol:0.2132,solUsd:12,tax:284,sells:'1,998'};

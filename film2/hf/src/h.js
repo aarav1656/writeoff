@@ -19,7 +19,7 @@ txt(addr,36,26,'WALLET ADDRESS','font:500 22px IBM Plex Sans;letter-spacing:.1em
 const addrTxt=txt(addr,36,70,'',mono+'font-size:23px;color:#e9edf2;white-space:nowrap');
 const FULL='57CLUhRaKwFDma8u3h7NRyZXwTzqyTbJSgUPrDzwev1d';
 txt(world,A0+860,176,'<span style="background:#3ecf8e;color:#0b0d10;border-radius:8px;padding:4px 12px;font:600 24px IBM Plex Sans;margin-right:14px">CG</span>CoinGecko wallet data','font:500 32px IBM Plex Sans;color:#e9edf2');
-const feeds=[['What it holds','/onchain/wallets/{address}/balances','OTC  119,802'],['What it paid for each token','/onchain/wallets/{address}/pnl','OTC  bought at $496.54'],['Every trade it made','/onchain/networks/solana/wallets/{address}/trades','1,921 sells counted']].map((f,i)=>{
+const feeds=[['What it holds','/onchain/wallets/{address}/balances','OTC  119,802'],['What it paid for each token','/onchain/wallets/{address}/pnl','OTC  bought at $496.54'],['Every trade it made','/onchain/networks/solana/wallets/{address}/trades',NUM.sells+' sells counted']].map((f,i)=>{
   const c=box(A0+860,240+i*200,900,160); txt(c,34,24,f[0],'font:600 38px IBM Plex Sans;color:#e9edf2'); txt(c,34,80,f[1],mono+'font-size:23px;color:#7b8492'); const r=txt(c,34,112,f[2],mono+'font-size:30px;color:#3ecf8e;opacity:0;font-weight:500'); return {c,r};});
 const svgNS='http://www.w3.org/2000/svg';
 const mkpath=(d,color,w)=>{const s=document.createElementNS(svgNS,'svg'); s.setAttribute('width',1920*6); s.setAttribute('height',1080); s.style.cssText='position:absolute;left:0;top:0;overflow:visible;pointer-events:none'; const p=document.createElementNS(svgNS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',color); p.setAttribute('stroke-width',w||4); p.setAttribute('stroke-linecap','round'); s.appendChild(p); world.appendChild(s); const dot=document.createElementNS(svgNS,'circle'); dot.setAttribute('r',10); dot.setAttribute('fill','#e9edf2'); s.appendChild(dot); const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; return {p,dot,L};};
@@ -45,9 +45,9 @@ const A3=X(3);
 txt(world,A3+120,200,'The gap is the loss you can book','font:600 56px IBM Plex Sans;color:#e9edf2');
 const eqrow=mk('<div style="position:absolute;left:'+(A3+120)+'px;top:330px;width:1680px;display:flex;align-items:center;gap:48px"></div>',world);
 const mkn=(lab,val,col)=>mk('<div style="min-width:420px"><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em;margin-bottom:6px">'+lab+'</div><div style="'+mono+'font-size:104px;font-weight:500;letter-spacing:-.04em;color:'+col+'">'+val+'</div></div>',eqrow);
-const nPaid=mkn('YOU PAID','$496.54','#e9edf2'); const op1=mk('<div style="'+mono+'font-size:90px;color:#7b8492">\u2212</div>',eqrow); const nExit=mkn('BUYER PAYS','$77.33','#e9edf2'); const op2=mk('<div style="'+mono+'font-size:90px;color:#7b8492">=</div>',eqrow); const nLoss=mkn('LOSS','$419.21','#ff5c61');
+const nPaid=mkn('YOU PAID','$496.54','#e9edf2'); const op1=mk('<div style="'+mono+'font-size:90px;color:#7b8492">\u2212</div>',eqrow); const nExit=mkn('BUYER PAYS',fmt$(NUM.exit),'#e9edf2'); const op2=mk('<div style="'+mono+'font-size:90px;color:#7b8492">=</div>',eqrow); const nLoss=mkn('LOSS',fmt$(NUM.loss),'#ff5c61');
 const barT=box(A3+120,640,1680,70,'border-radius:14px;overflow:hidden;background:rgba(255,92,97,.2)'); const barF=mk('<div style="position:absolute;left:0;top:0;height:100%;width:0;background:#e9edf2"></div>',barT);
-txt(world,A3+120,740,'written-off bar: the white part is what you get back, the red part is the loss','font:400 28px IBM Plex Sans;color:#8a93a0');
+txt(world,A3+120,740,'The white part is what you get back. The red part is the loss.','font:500 36px IBM Plex Sans;color:#e9edf2');
 // ---- stage 4 : approve
 const A4=X(5);
 txt(world,A4+120,200,'One approval in your wallet','font:600 56px IBM Plex Sans;color:#e9edf2');
@@ -66,7 +66,7 @@ const panelPos=[[A4e+960,230,864],[A4e+960,490,864],[A4e+96,230,840],[A4e+960,69
 const order=[2,0,1,3];
 EP.forEach((g,gi)=>{ const pp=panelPos[gi==2?2:(gi==0?0:(gi==1?1:3))]; const h=70+g.items.length*52+16;
   const pn=box(pp[0],pp[1],pp[2],h,'background:#0f1216'); txt(pn,26,18,g.name,'font:500 22px IBM Plex Sans;letter-spacing:.12em;color:#8a93a0');
-  g.items.forEach((it,i)=>{ const c=txt(pn,18,62+i*52,it.p,mono+'font-size:20px;color:#e9edf2;background:#181c22;border:2px solid #2f3640;border-radius:10px;padding:8px 14px;white-space:nowrap;opacity:0;box-sizing:border-box;width:'+(pp[2]-36)+'px'); wallChips.push({c,k:it.k,g:gi,i}); nEP++; }); });
+  g.items.forEach((it,i)=>{ const c=txt(pn,18,62+i*52,it.p,mono+'font-size:24px;color:#e9edf2;background:#181c22;border:2px solid #2f3640;border-radius:10px;padding:7px 14px;white-space:nowrap;opacity:.3;box-sizing:border-box;width:'+(pp[2]-36)+'px'); wallChips.push({c,k:it.k,g:gi,i}); nEP++; }); });
 const epCount=txt(world,A4e+96,230+70+7*52+16+40,'<div id="h-epn" style="'+mono+'font-size:130px;font-weight:500;color:#3ecf8e;letter-spacing:-.04em">0</div><div style="font:500 30px IBM Plex Sans;color:#8a93a0;margin-top:-6px">CoinGecko endpoints, one scan and one post-mortem</div>','opacity:0');
 const epnEl=epCount.querySelector('#h-epn');
 // pan keyframes
@@ -94,19 +94,19 @@ window.draw_h=function(t){
   const h3=T.h3; const b2=eo4(seg(t,h3[0]-0.1,h3[0]+0.5)); bagB.style.opacity=b2; jup.style.opacity=eo3(seg(t,h3[0]+0.3,h3[0]+0.9)); outB.style.opacity=eo3(seg(t,h3[0]+1.2,h3[0]+1.8));
   [bagB,jup,outB].forEach(n=>n.style.transform='translate3d(0,'+((1-eo3(parseFloat(n.style.opacity)||0))*40)+'px,0)');
   [l2a,l2b].forEach((l,i)=>{const k=eio(seg(t,h3[0]+0.8+i*0.5,h3[0]+1.4+i*0.5)); l.p.style.strokeDashoffset=l.L*(1-k); const pk=seg(t,h3[0]+1.2+i*0.5,h3[0]+1.9+i*0.5); const pt=l.p.getPointAtLength(l.L*eio(pk)); l.dot.setAttribute('cx',pt.x); l.dot.setAttribute('cy',pt.y); l.dot.setAttribute('opacity',(pk>0&&pk<1)?1:0);});
-  const q=eo3(seg(t,h3[0]+1.6,h3[0]+2.6)); outV.textContent=fmt$(77.33*q); jr.textContent=q>0?'quote: sell now':'asking\u2026'; jr.style.color=q>0.99?'#e9edf2':'#7b8492';
+  const q=eo3(seg(t,h3[0]+1.6,h3[0]+2.6)); outV.textContent=q>0.02?fmt$(NUM.exit):'$\u2014'; outV.style.transform='scale('+(1+0.08*Math.sin(Math.PI*clamp((q-0.0)*1.0,0,1)))+')'; outV.style.transformOrigin='left center'; jr.textContent=q>0?'quote: sell now':'asking\u2026'; jr.style.color=q>0.99?'#e9edf2':'#7b8492';
   // stage3
   const h4=T.h4; const n1=eo4(seg(t,h4[0]-0.1,h4[0]+0.5)); nPaid.style.opacity=n1; op1.style.opacity=eo3(seg(t,h4[0]+0.4,h4[0]+0.8)); nExit.style.opacity=eo3(seg(t,h4[0]+0.6,h4[0]+1.1)); op2.style.opacity=eo3(seg(t,h4[0]+1.4,h4[0]+1.8)); nLoss.style.opacity=eo3(seg(t,h4[0]+1.6,h4[0]+2.1));
   nLoss.style.transform='scale('+lerp(1.12,1,eo3(seg(t,h4[0]+1.6,h4[0]+2.3)))+')'; nLoss.style.transformOrigin='left center';
-  barF.style.width=(77.33/496.54*100*eio(seg(t,h4[0]+1.0,h4[0]+2.2))).toFixed(2)+'%'; barT.style.opacity=eo3(seg(t,h4[0]+0.2,h4[0]+0.7));
+  barF.style.width=(NUM.exit/NUM.paid*100*eio(seg(t,h4[0]+1.0,h4[0]+2.2))).toFixed(2)+'%'; barT.style.opacity=eo3(seg(t,h4[0]+0.2,h4[0]+0.7));
   // explain
   const hx=T.hx; epCount.style.opacity=eo3(seg(t,hx[0]+0.2,hx[0]+0.8)); let lit=0;
-  wallChips.forEach((w,j)=>{ let s0; if(w.k) s0=at('hx',w.k)+0.15*w.i; else s0=hx[0]+0.1+0.15*(w.g*3+w.i); const k=eo3(seg(t,s0,s0+0.35)); w.c.style.opacity=k; w.c.style.transform='translate3d(0,'+((1-k)*14)+'px,0)'; w.c.style.borderColor=k>0.9?(w.k?'#3ecf8e':'#5aa0ff'):'#2f3640'; if(k>0.5)lit++; });
+  wallChips.forEach((w,j)=>{ let s0; if(w.k) s0=at('hx',w.k)+0.15*w.i+(w.g===3?0.9+0.12*w.i:0); else s0=hx[0]+0.1+0.15*(w.g*3+w.i); const k=eo3(seg(t,s0,s0+0.35)); w.c.style.opacity=0.3+0.7*k; w.c.style.transform='translate3d(0,'+((1-k)*14)+'px,0)'; w.c.style.borderColor=k>0.9?(w.k?'#3ecf8e':'#5aa0ff'):'#2f3640'; if(k>0.5)lit++; });
   epnEl.textContent=lit;
   // stage4
   const h5=T.h5; apb.style.opacity=eo4(seg(t,h5[0]-0.1,h5[0]+0.5)); const pr=seg(t,h5[0]+0.9,h5[0]+1.1)*(1-seg(t,h5[0]+1.1,h5[0]+1.4)); apb.style.transform='scale('+(1-0.05*pr)+')';
   rowsB.style.opacity=eo3(seg(t,h5[0]+0.1,h5[0]+0.7));
   rws.forEach((r,i)=>{const k=eo3(seg(t,h5[0]+1.2+i*0.35,h5[0]+1.6+i*0.35)); r.st.style.opacity=k; });
-  const dk=seg(t,h5[0]+1.4,h5[1]); depo.style.opacity=eo3(seg(t,h5[0]+1.4,h5[0]+1.9)); depEl.textContent='+'+(0.2040*eo3(dk)).toFixed(4)+' SOL';
+  const dk=seg(t,h5[0]+1.4,h5[1]); depo.style.opacity=eo3(seg(t,h5[0]+1.4,h5[0]+1.9)); depEl.textContent='+'+(NUM.sol*eo3(dk)).toFixed(4)+' SOL';
 };
 })();

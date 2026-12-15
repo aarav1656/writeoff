@@ -16,16 +16,16 @@
  {
   "id": "p3",
   "scene": "problem",
-  "text": "This wallet holds about thirty of them. Sell at a loss before December thirty first, and the loss lowers your tax bill.",
+  "text": "This wallet holds about twenty of them. Sell at a loss before December thirty first, and the loss lowers your tax bill.",
   "screen": "grid of thirty bags, calendar closing on Dec 31",
-  "cap": "This wallet holds about thirty of them. Sell at a loss before December thirty-first, and the loss lowers your tax bill."
+  "cap": "This wallet holds about twenty of them. Sell at a loss before December thirty-first, and the loss lowers your tax bill."
  },
  {
   "id": "p4",
   "scene": "problem",
-  "text": "Every token you held also keeps a small deposit locked until its account is closed. Here, about eleven dollars.",
+  "text": "Each token also keeps a small deposit locked until its account is closed. Here, about twelve dollars.",
   "screen": "locked deposit tags total 0.2047 SOL about $11",
-  "cap": "Every token you held also keeps a small deposit locked until its account is closed. Here, about eleven dollars."
+  "cap": "Each token also keeps a small deposit locked until its account is closed. Here, about twelve dollars."
  },
  {
   "id": "s1",
@@ -79,9 +79,9 @@
  {
   "id": "hx",
   "scene": "how",
-  "text": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades. It sets your local currency and the market mood too.",
+  "text": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades.",
   "screen": "endpoint wall: post-mortem, currency, market mood",
-  "cap": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades. It sets your local currency and the market mood too."
+  "cap": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades."
  },
  {
   "id": "h5",
@@ -107,9 +107,9 @@
  {
   "id": "l1",
   "scene": "live",
-  "text": "Here is that same wallet in the live app: about thirty bags worth less than it paid.",
+  "text": "Here is that same wallet in the live app: about twenty bags worth less than it paid.",
   "screen": "live scan of the wallet",
-  "cap": "Here is that same wallet in the live app: about thirty bags worth less than it paid."
+  "cap": "Here is that same wallet in the live app: about twenty bags worth less than it paid."
  },
  {
   "id": "l2",
@@ -119,39 +119,53 @@
   "cap": "Each row sets what it paid, from CoinGecko, against what Jupiter pays today. The gap is the loss."
  },
  {
+  "id": "pm",
+  "scene": "live",
+  "text": "Tap why it died on any bag. CoinGecko shows its price since the first buy, the liquidity that was pulled, and who holds the rest.",
+  "screen": "post-mortem drawer",
+  "cap": "Tap why it died on any bag. CoinGecko shows its price since the first buy, the liquidity that was pulled, and who holds the rest."
+ },
+ {
   "id": "l3",
   "scene": "live",
-  "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars.",
+  "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: about four thousand dollars.",
   "screen": "gains field auto-filled",
-  "cap": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars."
+  "cap": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: about four thousand dollars."
  },
  {
   "id": "l4",
   "scene": "live",
-  "text": "Selling these bags books about sixteen hundred dollars of loss. At twenty four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits.",
+  "text": "At twenty four percent, selling these bags saves almost three hundred dollars in tax, and returns twelve dollars of deposits.",
   "screen": "tax saved, deposit returned",
-  "cap": "Selling these bags books about sixteen hundred dollars of loss. At twenty-four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits."
+  "cap": "At twenty-four percent, selling these bags saves almost three hundred dollars in tax, and returns twelve dollars of deposits."
+ },
+ {
+  "id": "cur",
+  "scene": "live",
+  "text": "Pick your own currency and every figure converts. Market mood sits beside it, and a receipt lists every CoinGecko call behind the scan.",
+  "screen": "currency, market mood, data receipt",
+  "cap": "Pick your own currency and every figure converts. Market mood sits beside it, and a receipt lists every CoinGecko call behind the scan."
  },
  {
   "id": "l5",
   "scene": "live",
-  "text": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it.",
+  "text": "A wallet with three billion dollars of profit is a fund, not a person, so Writeoff will not plan for it.",
   "screen": "Not a retail wallet stamp (second wallet)",
-  "cap": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it."
+  "cap": "A wallet with three billion dollars of profit is a fund, not a person, so Writeoff will not plan for it."
  },
  {
   "id": "l6",
   "scene": "live",
-  "text": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep.",
+  "text": "Before you sign, you review every sale and every deposit.",
   "screen": "review before sign",
-  "cap": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep."
+  "cap": "Before you sign, you review every sale and every deposit."
  },
  {
   "id": "l7",
   "scene": "live",
-  "text": "We rehearsed all forty one transactions on the live network without sending them. All forty one would go through.",
+  "text": "We rehearsed all forty one transactions on the live network without sending them. All pass.",
   "screen": "41 of 41 dry runs",
-  "cap": "We rehearsed all forty-one transactions on the live network without sending them. All forty-one would go through."
+  "cap": "We rehearsed all forty-one transactions on the live network without sending them. All pass."
  },
  {
   "id": "l8",
@@ -170,16 +184,9 @@
  {
   "id": "c2",
   "scene": "close",
-  "text": "Of seventy eight losing bags, seventy two still had a buyer.",
+  "text": "We found seventy eight losing bags. Seventy two still had a buyer.",
   "screen": "72 of 78",
-  "cap": "Of seventy-eight losing bags, seventy-two still had a buyer."
- },
- {
-  "id": "c3",
-  "scene": "close",
-  "text": "In the latest sample, real buyer prices found two hundred twenty five dollars more loss to book than listed prices.",
-  "screen": "$320 vs $95 bars",
-  "cap": "In the latest sample, real buyer prices found two hundred twenty-five dollars more loss to book than listed prices."
+  "cap": "We found seventy-eight losing bags. Seventy-two still had a buyer."
  },
  {
   "id": "c4",
