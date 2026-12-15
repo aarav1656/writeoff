@@ -7,6 +7,7 @@ import { taxPlan } from '@/lib/formula';
 import { price, qty, short, sol, solscan, usd } from '@/lib/format';
 import { Outcome, Progress, executePlan } from '@/lib/execute';
 import { planCsv, receiptCsv } from '@/lib/receipt';
+import { GainsInput } from './GainsInput';
 import { Avatar, CopyButton, Disc, External, Mark, WriteoffBar } from './bits';
 
 function download(name: string, text: string) {
@@ -412,8 +413,7 @@ export function Ledger() {
               </div>
               <div className="sep" />
               <div>
-                <label className="field-label" htmlFor="gains">Realized gains this year</label>
-                <div className="money"><span>$</span><input id="gains" className="input" inputMode="decimal" value={gains} onChange={(e) => setGains(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="0" /></div>
+                <GainsInput wallet={ok.wallet} value={gains} onChange={setGains} />
                 <div className="chips" role="group" aria-label="Tax rate">
                   {RATES.map((r) => <button key={r} className="fchip" aria-pressed={Number(rate) === r} onClick={() => setRate(String(r))}>{r}%</button>)}
                   <input className="input" aria-label="Other tax rate" placeholder="Other" inputMode="decimal" value={RATES.includes(Number(rate)) ? '' : rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} />
@@ -426,7 +426,11 @@ export function Ledger() {
                 <div className="kv"><span>Minimum received ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}</b></div>
                 <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
               </div>
-              {!(Number(gains) > 0) && <p className="hint">Enter this year’s realized gains to see the tax saved.</p>}
+              {Number(gains) > 0 && selectedRows.length > 0 ? (
+                <p className="hint" style={{ color: 'var(--text)' }}>Selling these {selectedRows.length} {selectedRows.length === 1 ? 'bag' : 'bags'} offsets {usd(plan.offsetUsd)} of your {usd(Number(gains))} gains{Number(rate) > 0 ? `, saving about ${usd(plan.taxSavedUsd)} at ${rate}%` : ''}.</p>
+              ) : (
+                <p className="hint">Tick bags and enter this year’s realized gains to see the tax saved.</p>
+              )}
               <button className="btn primary block" disabled={bookDisabled} onClick={onBook}>{bookLabel}</button>
               {signHint && <p className="hint">{signHint}</p>}
               <button className="btn" onClick={() => download(`writeoff-plan-${ok.wallet.slice(0, 6)}.csv`, planCsv(ok.wallet, selectedRows, ok.provenance.asOf))} disabled={!selectedRows.length}>Download plan CSV</button>

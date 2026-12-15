@@ -35,6 +35,31 @@ export async function fetchPnlPage(wallet: string, page: number): Promise<PnlPag
   return body.data.attributes;
 }
 
+export interface TradeAttrs {
+  block_timestamp: string;
+  tx_hash: string;
+  kind: 'buy' | 'sell';
+  from_token_address: string;
+  to_token_address: string;
+  from_token_amount: string;
+  to_token_amount: string;
+  volume_in_usd: string | null;
+  is_anomalous: boolean;
+}
+
+export interface TradesPage {
+  trades: { id: string; attributes: TradeAttrs }[];
+  nextCursor: string | null;
+}
+
+export async function fetchTradesPage(wallet: string, from: string, to: string, cursor: string | null): Promise<TradesPage> {
+  const q = new URLSearchParams({ from, to, per_page: '300' });
+  if (cursor) q.set('cursor', cursor);
+  const url = `${ROOT}/onchain/networks/solana/wallets/${wallet}/trades?${q}`;
+  const body = await getJson<{ data: { id: string; attributes: TradeAttrs }[]; meta?: { next_cursor: string | null } }>(url, { headers: headers() });
+  return { trades: body.data ?? [], nextCursor: body.meta?.next_cursor ?? null };
+}
+
 export async function fetchTokenPrices(mints: string[]): Promise<Record<string, number>> {
   const out: Record<string, number> = {};
   for (let i = 0; i < mints.length; i += 30) {
