@@ -3,41 +3,39 @@
 Tags: @coingecko_api @superteam @solana. Attach submission/demo.mp4 to tweet 1.
 
 **1/6**
-48 of 50.
+16 of 17.
 
-We sampled 100 wallets that traded memecoins on pump.fun this morning. 36 hold losing bags: 50 bags in all, 48 still have a buyer on Jupiter right now.
+We pulled 100 recent memecoin traders on Solana this morning. 10 of them hold losing bags, 17 bags between them, and 16 of those 17 still have a buyer on Jupiter right now.
 
-That is a loss you can book before the year closes. Built with @coingecko_api on @solana for @superteam.
+A bag you can sell is a loss you can book before the year closes. Built with @coingecko_api on @solana for @superteam.
 
 **2/6**
-On r/CryptoTax, a memecoin trader was told: "If memecoins went to zero and you're still holding them, sell them or burn them this year. Realize the loss."
+On r/CryptoTax a memecoin trader was told: "If memecoins went to zero and you're still holding them, sell them or burn them this year. Realize the loss."
 
-On X, @degenparblo: "old accounts auto refund? no how do you get it back? close the empty ones"
+On X, @degenparblo, after Solana's rent cut: "old accounts auto refund? no how do you get it back? close the empty ones"
 
 **3/6**
 Writeoff reads a wallet and prices every losing bag two ways.
 
-What the wallet paid: the average buy price from CoinGecko's onchain wallet PnL endpoint.
-What it can sell for: a live Jupiter quote for the exact balance held on chain.
+What it paid and what it holds: both from CoinGecko's onchain wallet endpoints, with the holdings checked against the chain.
+What it can sell for: a live Jupiter quote for the exact balance.
 
-The gap is the bookable loss.
+The gap is the loss you can book.
 
 **4/6**
-Why not just use a price list? A quoted price is not a sale.
+A price list is not a sale. In the same 100 wallets, CoinGecko's listed values put the loss at $95.30. Jupiter's real exits put it at $320.20.
 
-Across the sample, the real Jupiter exit books $52.53 more loss than CoinGecko's spot values show: $1,331.25 against $1,278.72.
-
-Every row on screen is read from the system of record, not estimated.
+Three samples that morning pooled to 72 of 78 losing bags with a buyer. Every row on screen is read from the system of record.
 
 **5/6**
-It also says no.
+Gains fill themselves. Writeoff reads this year's sells from CoinGecko, costs each one, and prefills the number. On the demo wallet that was $4,194, an offset of $1,647 and about $395 of tax saved at 24%.
 
-One sampled address reads $3.06B realized on CoinGecko. That is a trading bot, not a person. Writeoff stamps it "Not a retail wallet" and shows no loss figures.
-
-16 of the 100 wallets got that stamp.
+It also says no: 13 of the 100 wallets read as trading bots and got a "Not a retail wallet" stamp instead of a plan.
 
 **6/6**
-To book the loss the owner approves once. Six transactions for six bags, each one sells through Jupiter and closes the emptied token account so the deposit returns. All six dry run clean on live Solana.
+One approval books the loss. Each bag sells through Jupiter and its token account closes in the same transaction, so the deposit comes back. All 41 transactions for the demo wallet dry-run clean on live Solana.
+
+Every wallet also gets a share card and a Blink that opens as a close-accounts transaction.
 
 Try it: https://writeoff-rho.vercel.app
 Code: https://github.com/kamalbuilds/writeoff

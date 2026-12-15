@@ -1,6 +1,6 @@
 # Writeoff
 
-Your dead memecoins are a deduction. Writeoff finds every losing bag in a Solana wallet, prices it at the exit Jupiter will actually pay today, offsets your realized gains, then sells the bags and closes the emptied token accounts in a single signing session. Rent comes back to the wallet, and a CSV receipt carries every transaction signature.
+Your dead memecoins are a deduction. Writeoff finds every losing bag in a Solana wallet, prices it at the exit Jupiter will actually pay today, offsets your realized gains, then sells the bags and closes the emptied token accounts in a single signing session. The token-account deposit (rent) comes back to the wallet, and a CSV receipt carries every transaction signature.
 
 **Live:** https://writeoff-rho.vercel.app
 
@@ -9,7 +9,8 @@ Your dead memecoins are a deduction. Writeoff finds every losing bag in a Solana
 1. **Paste an address or connect Phantom, Solflare or Backpack.** Reading is open to any wallet. Signing needs the wallet you scanned.
 2. **The ledger fills in.** Each held position shows the balance on-chain, CoinGecko's average cost, the cost basis, the live Jupiter exit in USDC, and the bookable loss.
 3. **Gains fill themselves.** Writeoff reads this year's sells from CoinGecko, prices each against CoinGecko's average cost and prefills your realized gains, editable, with the method printed under the field. Pick your rate and it says in plain words how much the bags you ticked offset and what that saves.
-4. **Book it.** One Jupiter swap per sell with the token account closed in the same transaction, burn and close for bags with no route, and batched closes for empty accounts. Approve once, watch every transaction reach finalized, then the wallet is re-read from the chain to confirm the positions are gone.
+4. **Share it.** `View share card` opens a PNG of the wallet's bookable loss, built from the live scan at `/api/og`, and `Share on X` posts it. The same wallet is also a Solana Action (a Blink): any Action-aware wallet or client can load `/api/actions/close-dust?account=<address>`, show the deposit waiting in empty token accounts and receive an unsigned transaction that closes them.
+5. **Book it.** One Jupiter swap per sell with the token account closed in the same transaction, burn and close for bags with no route, and batched closes for empty accounts. Approve once, watch every transaction reach finalized, then the wallet is re-read from the chain to confirm the positions are gone.
 
 The loss formula is fixed and visible on screen:
 
@@ -26,9 +27,10 @@ Wallets whose aggregate CoinGecko PnL passes $1,000,000 receive a **Not a retail
 
 ## Evidence
 
-- 100 wallets sampled from live pump.fun trades at finalized slot 481,314,939: 68 priced end to end, 16 stamped as not retail by the PnL gate. Of the 50 losing bags found, 48 (96%) have a Jupiter exit, and the real exit books $52.52 more loss than CoinGecko spot values show. The call and the sample are in `submission/NUMBERS.md`; `submission/wow.mjs` reproduces it.
-- The bot wallet `MfDuWe...` reads $3.06B realized in CoinGecko and is stamped. The retail wallet `57CLUh...` returns 18 held losing positions with $1,251.07 of bookable loss across 157 CoinGecko rows.
-- 34 sell-and-close, burn-and-close and close-empty transactions built by the app for four sampled retail wallets simulate clean on Solana mainnet (`tests/simulate.mts`, signature verification off, fee payer is the sampled wallet).
+- 100 wallets sampled from live pump.fun trades at finalized slot 481,748,331, scanned through the live app: 10 hold losing bags, 17 bags in all, and 16 of them (94%) have a Jupiter exit. Priced at the real exit the sample books $320.20 of loss against $95.30 at CoinGecko's listed values. Three fresh samples the same morning pool to 72 of 78 losing bags with a buyer (92%). The calls and the raw runs are in `submission/NUMBERS.md` and `submission/wow-runs/`; `submission/wow.mjs` reproduces them.
+- The bot wallet `MfDuWe...` reads $3.05B realized in CoinGecko and is stamped. The retail wallet `57CLUh...` returns 29 held losing positions, 27 with a Jupiter route and $1,647.48 of bookable loss, priced from 173 CoinGecko rows.
+- 41 sell-and-close, burn-and-close and close-empty transactions built by the app for the `57CLUh...` wallet simulate clean on Solana mainnet at finalized slot 481,760,073 (`submission/simulate-batch.mjs`, signature verification off, fee payer is the scanned wallet).
+- The Blink for the same wallet answers `GET` with its live deposit total and `POST` with an unsigned close transaction that simulates clean at finalized slot 481,760,117.
 - `tests/scan.test.ts` re-reads CoinGecko, the RPC and Jupiter independently and checks every row. Skewing the formula turns it red; restoring it turns it green.
 - `tests/no-key-leak.sh` greps every client asset of the deployed build for the CoinGecko key, the RPC key and the signing key. Planting a key in a static file turns it red.
 
@@ -38,11 +40,17 @@ Traders describe the need in their own words. On r/CryptoTax an adviser tells a 
 
 ## Screenshots
 
-![Losing positions with the plan rail: bookable loss, offset against gains, tax saved, rent returned](docs/ledger.png)
+![Losing positions with the plan rail: bookable loss, gains filled in from CoinGecko, tax saved, deposit returned](docs/ledger.png)
 
 ![Review before you sign: every sale and account close, untickable per bag](docs/positions.png)
 
 ![A bot wallet refused by the retail gate](docs/bot-gate.png)
+
+![Share card built from the live scan](docs/share-card.png)
+
+![The Blink: a link that opens as a close-accounts transaction](docs/blink.jpg)
+
+![The same ledger at 390 px](docs/mobile-390.png)
 
 ## How CoinGecko API is used
 
@@ -60,6 +68,7 @@ Data by CoinGecko, linked in the footer of every page.
 
 - **Holdings** come from `getParsedTokenAccountsByOwner` against both the Token program and Token-2022, so pump.fun era tokens on either program are priced.
 - **Exits** are Jupiter `/quote` calls for the exact on-chain amount to USDC, then `/swap-instructions`. Writeoff composes those instructions with an SPL `closeAccount` into one versioned v0 transaction with address lookup tables, so selling a bag and reclaiming its rent are atomic.
+- **Blink.** `app/api/actions/close-dust` follows the Solana Actions spec (`actions.json`, `X-Action-Version`, CORS). `GET` returns the action card with the live deposit total, `POST` builds an unsigned versioned transaction that closes up to twelve empty token accounts or burns and closes one dust position, and chains the next batch through `links.next`.
 - **No-route bags** use `burnChecked` followed by `closeAccount`. Empty accounts are closed twelve to a transaction.
 - **Signing** uses the Wallet Standard through `@solana/wallet-adapter-react` and `signAllTransactions`, one approval for the whole batch.
 - **Settlement** is polled over `getSignatureStatuses` until `finalized`. Proceeds and rent are read back from `getTransaction` balances, and the wallet is re-scanned as the post-condition.

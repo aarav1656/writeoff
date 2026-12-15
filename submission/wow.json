@@ -1,243 +1,234 @@
 {
-  "ranAt": "2026-12-14T06:51:01.454Z",
-  "finalizedSlot": 481314939,
+  "ranAt": "2026-12-15T08:59:44.655Z",
+  "finalizedSlot": 481748331,
   "app": "https://writeoff-rho.vercel.app",
   "sampled": 100,
   "states": {
-    "not_retail": 16,
-    "empty": 16,
-    "ok": 68
+    "ok": 59,
+    "empty": 28,
+    "not_retail": 13
   },
-  "retailWalletsWithLosingBags": 36,
-  "losingBags": 50,
-  "bagsWithJupiterExit": 48,
-  "shareWithExit": 0.96,
-  "costBasisUsd": 3903.932992697549,
-  "jupiterExitUsd": 2572.685982,
-  "coingeckoMarkUsd": 2625.2107986359,
-  "bookableLossUsd": 1331.2470106975486,
-  "lossAtCoingeckoMarkUsd": 1278.7221940616487,
-  "rowsWithCgMark": 48,
+  "retailWalletsWithLosingBags": 10,
+  "losingBags": 17,
+  "bagsWithJupiterExit": 16,
+  "shareWithExit": 0.9411764705882353,
+  "costBasisUsd": 1257.1621701864394,
+  "jupiterExitUsd": 936.9653250000001,
+  "coingeckoMarkUsd": 1161.8623566399986,
+  "bookableLossUsd": 320.1968451864395,
+  "lossAtCoingeckoMarkUsd": 95.29981354644087,
+  "rowsWithCgMark": 17,
   "thinExitBags": 0,
-  "largestWalletBookableLossUsd": 1030.565775731799,
-  "medianWalletBookableLossUsd": 2.634553706169379,
-  "bagsExitBelowCoingeckoMark": 49,
+  "largestWalletBookableLossUsd": 223.25693399803464,
+  "medianWalletBookableLossUsd": 1.347820028496448,
+  "bagsExitBelowCoingeckoMark": 14,
+  "nonThin": {
+    "bags": 17,
+    "costBasisUsd": 1257.1621701864394,
+    "jupiterExitUsd": 936.9653250000001,
+    "coingeckoMarkUsd": 1161.8623566399986,
+    "lossAtExitUsd": 320.1968451864393,
+    "lossAtCoingeckoMarkUsd": 95.29981354644087,
+    "extraLossAtExitUsd": 224.89703163999843
+  },
+  "bagRows": [
+    {
+      "wallet": null,
+      "costBasisUsd": 449.77312034015927,
+      "exitUsd": 300.926434,
+      "cgValueUsd": 452.47420300290855,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 351.9980310130612,
+      "exitUsd": 311.1926,
+      "cgValueUsd": 310.9858811698621,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 174.47130551107657,
+      "exitUsd": 144.903395,
+      "cgValueUsd": 144.8238807794212,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 56.94580013373756,
+      "exitUsd": 52.908894,
+      "cgValueUsd": 53.56446199259341,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 1.2649003041801095,
+      "exitUsd": 0.84424,
+      "cgValueUsd": 0.8571421270318176,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 84.14671676166745,
+      "exitUsd": 30.651114,
+      "cgValueUsd": 30.93492942361098,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 30.833752593403794,
+      "exitUsd": 0,
+      "cgValueUsd": 70.79125638727481,
+      "thinExit": false,
+      "action": "abandon"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 9.695546622302492,
+      "exitUsd": 8.500282,
+      "cgValueUsd": 8.66902058202605,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 25.348633420902633,
+      "exitUsd": 20.266226,
+      "cgValueUsd": 20.83361214789901,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 16.4812272203531,
+      "exitUsd": 15.240091,
+      "cgValueUsd": 15.538884132114697,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 18.683968180588614,
+      "exitUsd": 17.649826,
+      "cgValueUsd": 18.160358951148943,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 7.784512997618991,
+      "exitUsd": 7.314207,
+      "cgValueUsd": 7.463679066601564,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 19.213813432759718,
+      "exitUsd": 18.978277,
+      "cgValueUsd": 19.07244573139678,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 4.80376293195362,
+      "exitUsd": 4.627298,
+      "cgValueUsd": 4.6923323335847265,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 1.4702284752563255,
+      "exitUsd": 0.391317,
+      "cgValueUsd": 0.3905819670507133,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 2.965104028496448,
+      "exitUsd": 1.617284,
+      "cgValueUsd": 1.641918400828337,
+      "thinExit": false,
+      "action": "sell"
+    },
+    {
+      "wallet": null,
+      "costBasisUsd": 1.2817462189215225,
+      "exitUsd": 0.95384,
+      "cgValueUsd": 0.9677684446449406,
+      "thinExit": false,
+      "action": "sell"
+    }
+  ],
   "perWallet": [
     {
-      "wallet": "7XvN7Dc9cjfQj8C17oR26VToteky14tFaSVc1yHWpPZ8",
+      "wallet": "sssssgTJcAnJH8MW2cFZD8NSakzyQspeZimeDYN5iTb",
+      "bags": 4,
+      "withExit": 4,
+      "bookableLossUsd": 223.25693399803464
+    },
+    {
+      "wallet": "3RxAwyDMaASoxRjhBXVMawx6QJ8jKEoLyYkwDRsLdodu",
+      "bags": 1,
+      "withExit": 1,
+      "bookableLossUsd": 0.42066030418010947
+    },
+    {
+      "wallet": "Gkb9H6dWPrarMaFPRmDyR7CvoeEYdEb2eosmVAuQjXap",
       "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 5.146655798711674
+      "withExit": 1,
+      "bookableLossUsd": 84.32935535507124
     },
     {
-      "wallet": "EE5LCXueqQrDHyBiko9wArrWmyXgH5eYPou2BDW6WQcA",
-      "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 5.73730937128831
-    },
-    {
-      "wallet": "GrHwb8urtaiZ46QgXHYeLBz8a4XkCrJ5d4Nja1PDjM7H",
-      "bags": 3,
-      "withExit": 3,
-      "bookableLossUsd": 17.75103366452465
-    },
-    {
-      "wallet": "HtaoGWDtEgkjBFcuacPGgQHJDaeM7M5pqdw6Xo2SXgzw",
+      "wallet": "7GmY6UEwpzqSccokNLFvsXjJeTRRLDuk869a7HA5L7Ri",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 2.919227064978492
-    },
-    {
-      "wallet": "6VhhrB1KkufDXtTMvtAkJeZ8EAmfniaqBgLq5YFuyTX2",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.09731897429709058
-    },
-    {
-      "wallet": "7LAfwTALWnr9Nf5RULpffD8yQqZvrpMLjGNeq2zCtPXu",
-      "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 1.071071692705591
-    },
-    {
-      "wallet": "2jjfHSRexryj7yqWD5qsgJNYowbWQghVS3whZ75wsBm7",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 32.65570850948805
-    },
-    {
-      "wallet": "BsTrSvJLQYojPR3WSGtGu1ff4DHgYFEFDWPVWPeK5vGa",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.16600590006302474
-    },
-    {
-      "wallet": "AEsheAVDnc2pvbQPcTzCopCixdg2HjjKo6SfCPmck7WX",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.034265475696555026
-    },
-    {
-      "wallet": "BmNGXL1AJNSMAno5LU3c79jHaN1dfh1BP7rvoKdeKjoS",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 7.159172646459628
-    },
-    {
-      "wallet": "gGE8cAYRf7so7DAoFC4fchnjqJXAAPc5rJADRC2kPUR",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.6852411465861588
-    },
-    {
-      "wallet": "6B1QhzHvrckjzKM74VGzgkKZaiWdWvHzP8hDagn7SeUY",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 1.7784616674064024
-    },
-    {
-      "wallet": "FrX7JpaVUEHE8geQyttQokEx4ZFXq4Uo9ZzF13PpbtLC",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 6.279702518388564
-    },
-    {
-      "wallet": "DLtfajGntNDwxMq2euChw7YHmLbmZvW6EBbKmNTWZRU9",
-      "bags": 3,
-      "withExit": 3,
-      "bookableLossUsd": 34.94148935537055
+      "bookableLossUsd": 1.195264622302492
     },
     {
       "wallet": "38pQp1H38sc7YkjJqMWK9bkCXnEpgAWeRArCE3wvWz4E",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 5.13363699579962
+      "bookableLossUsd": 5.0824074209026335
     },
     {
-      "wallet": "FVG1jr5KUbS3iALeuQcJFfzR9VuNGbXMgm1roCvtoQR8",
-      "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 2.0493785405621914
-    },
-    {
-      "wallet": "D8waEn8x6TjAM4uWFJZqmNCSUpNaFsLoFzfFnHQdAEcN",
+      "wallet": "5V9QAFvUvBvURQhUaFCAdTZVKqv3Q1Mvo2EqFMhvJ1U5",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 0.729280455980726
+      "bookableLossUsd": 1.241136220353102
     },
     {
-      "wallet": "3MBydKYVL6TE6kJTz8nJhu1fZRUAwq4PAm7bHQqdPf8r",
+      "wallet": "8XnpKr4YNt3DEpa7H6uySq8H7FN7XimTzLEnE6ELe93s",
       "bags": 4,
       "withExit": 4,
-      "bookableLossUsd": 138.1904397216743
+      "bookableLossUsd": 1.9164495429209447
     },
     {
-      "wallet": "3rjBpysD9CEWW8Sjpg2HddfZP1GKcWHj5YxL3JCUYhX3",
+      "wallet": "7XvN7Dc9cjfQj8C17oR26VToteky14tFaSVc1yHWpPZ8",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 0.5699033064137722
+      "bookableLossUsd": 1.0789114752563256
     },
     {
-      "wallet": "GEZkrqiLY9HFQuxjkt86kSUsNiDqqg2gv55TC16NjzQx",
+      "wallet": "7XD4Ca4yaE3Liun21M8F4svcqGjRpcuVf1SQeVGWLQVh",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 2.528553360609152
+      "bookableLossUsd": 1.347820028496448
     },
     {
-      "wallet": "DmZ3b3CYcNmwKMPAtrefw1ukx84TCxwWLnSgYF3D3KYG",
+      "wallet": "Bnk2JYi4AA85QSr64zdx59bLpiWbc1cyG64uebbPSKu8",
       "bags": 1,
       "withExit": 1,
-      "bookableLossUsd": 5.164505880871897
-    },
-    {
-      "wallet": "36oGimS65ro2B43yQigy5tphWVpkqHJAZLjL4pUCstMB",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 4.9270430387623385
-    },
-    {
-      "wallet": "3JAzMepV5V563XBBexjADDXVVQrnqN6RoRG3Nsy19PYm",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 3.654796130370011
-    },
-    {
-      "wallet": "2wF8KWYxP2rVNzRvnSD6CGnudzwkC1WKkkF7nym9PR7U",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 4.666000933744201
-    },
-    {
-      "wallet": "2NUErpwyKugJGx8r22kUiUDuCNFvkTr1Drrbr1KnBeaA",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.3425474872893002
-    },
-    {
-      "wallet": "HWoJ1mGtVsFJbx1heC1ofqEvNr6jhPk3v2fyX7erviSv",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.4573920796742952
-    },
-    {
-      "wallet": "Db97C5kykJB9vqEq8EVLDTx847Vu8YRbp6b2iUV4YqiL",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.6112694803550511
-    },
-    {
-      "wallet": "94us53t4A1YvqoDQGkP8rhJ4seotWrt9gtpq3RW4Gs85",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.07461547788052725
-    },
-    {
-      "wallet": "GY93bf4TjAWorvJ6UzpLFV4bmtJyiXe8zPM8f1fLwoby",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 1.7120789727348935
-    },
-    {
-      "wallet": "sssssCUP5wgSW3sxjtQNa7u88ytE4st2Z7goX5kKNwi",
-      "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 1030.565775731799
-    },
-    {
-      "wallet": "613ZDrBuJmb6hA2F76Y5E4hA8P4X5AGKpfuGTsfsmpzA",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.7709628427722697
-    },
-    {
-      "wallet": "HJ4eFhF2jbg8FyFJmTzKBvGVBatRxxcqLh2KYYZJ5VFg",
-      "bags": 2,
-      "withExit": 2,
-      "bookableLossUsd": 5.602858415624988
-    },
-    {
-      "wallet": "CkqEsjR6EEbmaJvYxUjj2Mt9UyGiF2Sg1tZGbwJLb9sE",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 4.103220666573776
-    },
-    {
-      "wallet": "2djXrqH9EdAs3UD4hmjKNnMANsEQfQva9ZweL9cmDnx7",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.012618781335398177
-    },
-    {
-      "wallet": "2wKo2PhooybeQHu2kKzy3yJtxXkToEXD84oQgnSDnEHz",
-      "bags": 2,
-      "withExit": 0,
-      "bookableLossUsd": 2.634553706169379
-    },
-    {
-      "wallet": "CbMA2rERpiSgNowwLNyU4Dn8JL34aZcBg8wLKhPvSteS",
-      "bags": 1,
-      "withExit": 1,
-      "bookableLossUsd": 0.3229149045865056
+      "bookableLossUsd": 0.3279062189215225
     }
   ]
 }

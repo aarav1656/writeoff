@@ -60,6 +60,8 @@ const result = {
   largestWalletBookableLossUsd: Math.max(...withLoss.map((o) => sum(o.rows, (r) => r.bookableLossUsd))),
   medianWalletBookableLossUsd: (() => { const a = withLoss.map((o) => sum(o.rows, (r) => r.bookableLossUsd)).sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; })(),
   bagsExitBelowCoingeckoMark: rows.filter((r) => r.exitUsd < (r.cgValueUsd ?? Infinity)).length,
+  nonThin: (() => { const r = rows.filter((x) => !x.thinExit && x.cgValueUsd != null); const b = sum(r, (x) => x.costBasisUsd), e = sum(r, (x) => x.exitUsd), c = sum(r, (x) => x.cgValueUsd); return { bags: r.length, costBasisUsd: b, jupiterExitUsd: e, coingeckoMarkUsd: c, lossAtExitUsd: b - e, lossAtCoingeckoMarkUsd: b - c, extraLossAtExitUsd: c - e }; })(),
+  bagRows: rows.map((x) => ({ wallet: x.wallet ?? null, costBasisUsd: x.costBasisUsd, exitUsd: x.exitUsd, cgValueUsd: x.cgValueUsd ?? null, thinExit: !!x.thinExit, action: x.action })),
   perWallet: withLoss.map((o) => ({ wallet: o.wallet, bags: o.rows.length, withExit: o.rows.filter((r) => r.action === 'sell').length, bookableLossUsd: sum(o.rows, (r) => r.bookableLossUsd) })),
 };
 fs.writeFileSync(new URL('submission/wow.json', ROOT), JSON.stringify(result, null, 2));
