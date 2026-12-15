@@ -18,8 +18,8 @@ const addr=box(A0+90,440,680,150);
 txt(addr,36,26,'WALLET ADDRESS','font:500 22px IBM Plex Sans;letter-spacing:.1em;color:#8a93a0');
 const addrTxt=txt(addr,36,70,'',mono+'font-size:23px;color:#e9edf2;white-space:nowrap');
 const FULL='57CLUhRaKwFDma8u3h7NRyZXwTzqyTbJSgUPrDzwev1d';
-txt(world,A0+860,176,'<span style="background:#3ecf8e;color:#0b0d10;border-radius:8px;padding:4px 12px;font:600 24px IBM Plex Sans;margin-right:14px">CG</span>CoinGecko wallet data','font:500 32px IBM Plex Sans;color:#e9edf2');
-const feeds=[['What it holds','/onchain/wallets/{address}/balances','OTC  119,802'],['What it paid for each token','/onchain/wallets/{address}/pnl','OTC  bought at $496.54'],['Every trade it made','/onchain/networks/solana/wallets/{address}/trades',NUM.sells+' sells counted']].map((f,i)=>{
+txt(world,A0+860,176,BR('coingecko.png',44,IL+'border-radius:50%;margin-right:16px')+'CoinGecko wallet data','font:500 32px IBM Plex Sans;color:#e9edf2');
+const feeds=[['What it holds','/onchain/wallets/{address}/balances',TK('OTC',30,IL)+'OTC  119,802'],['What it paid for each token','/onchain/wallets/{address}/pnl',TK('OTC',30,IL)+'OTC  bought at $496.54'],['Every trade it made','/onchain/networks/solana/wallets/{address}/trades',NUM.sells+' sells counted']].map((f,i)=>{
   const c=box(A0+860,240+i*200,900,160); txt(c,34,24,f[0],'font:600 38px IBM Plex Sans;color:#e9edf2'); txt(c,34,80,f[1],mono+'font-size:23px;color:#7b8492'); const r=txt(c,34,112,f[2],mono+'font-size:30px;color:#3ecf8e;opacity:0;font-weight:500'); return {c,r};});
 const svgNS='http://www.w3.org/2000/svg';
 const mkpath=(d,color,w)=>{const s=document.createElementNS(svgNS,'svg'); s.setAttribute('width',1920*6); s.setAttribute('height',1080); s.style.cssText='position:absolute;left:0;top:0;overflow:visible;pointer-events:none'; const p=document.createElementNS(svgNS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke',color); p.setAttribute('stroke-width',w||4); p.setAttribute('stroke-linecap','round'); s.appendChild(p); world.appendChild(s); const dot=document.createElementNS(svgNS,'circle'); dot.setAttribute('r',10); dot.setAttribute('fill','#e9edf2'); s.appendChild(dot); const L=p.getTotalLength(); p.style.strokeDasharray=L+' '+L; return {p,dot,L};};
@@ -27,8 +27,8 @@ const links0=feeds.map((f,i)=>mkpath('M'+(A0+750)+' 515 C'+(A0+810)+' 515 '+(A0+
 // ---- stage 1 : check
 const A1=X(1);
 txt(world,A1+120,200,'Two independent readers','font:600 56px IBM Plex Sans;color:#e9edf2');
-const cg=box(A1+120,340,560,260); txt(cg,34,26,'CoinGecko says','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(cg,34,100,'OTC<br>119,802',mono+'font-size:54px;line-height:1.1;color:#e9edf2');
-const sol=box(A1+1160,340,560,260); txt(sol,34,26,'Solana says','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(sol,34,100,'OTC<br>119,802',mono+'font-size:54px;line-height:1.1;color:#e9edf2');
+const cg=box(A1+120,340,560,260); txt(cg,34,26,BR('coingecko.png',34,IL+'border-radius:50%')+'CoinGecko says','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(cg,34,100,TK('OTC',54,IL+'margin-right:18px')+'OTC<br>119,802',mono+'font-size:54px;line-height:1.1;color:#e9edf2');
+const sol=box(A1+1160,340,560,260); txt(sol,34,26,BR('solana-mark.svg',30,IL)+'Solana says','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(sol,34,100,TK('OTC',54,IL+'margin-right:18px')+'OTC<br>119,802',mono+'font-size:54px;line-height:1.1;color:#e9edf2');
 txt(sol,34,214,'token accounts, read from the chain',mono+'font-size:22px;color:#7b8492');
 const eq=mk('<div style="position:absolute;left:'+(A1+800)+'px;top:410px;width:260px;height:120px;border-radius:60px;background:#3ecf8e;display:flex;align-items:center;justify-content:center;opacity:0"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0b0d10" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>',world);
 const eqt=txt(world,A1+700,640,'They match within half a percent. A stale number never becomes a claim.','font:500 34px IBM Plex Sans;color:#e9edf2;text-align:center;width:460px;opacity:0;line-height:1.3');
@@ -36,9 +36,10 @@ const l1a=mkpath('M'+(A1+680)+' 470 L'+(A1+800)+' 470','#2f3640',4), l1b=mkpath(
 // ---- stage 2 : price
 const A2=X(2);
 txt(world,A2+120,200,'For every losing bag, a live exit quote','font:600 56px IBM Plex Sans;color:#e9edf2');
-const bagB=box(A2+120,360,460,220); txt(bagB,34,26,'The bag','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(bagB,34,100,'119,802 OTC',mono+'font-size:46px;color:#e9edf2');
-const jup=box(A2+730,330,460,280); txt(jup,34,26,'Jupiter','font:600 44px IBM Plex Sans;color:#e9edf2'); txt(jup,34,90,'an exchange on Solana','font:400 26px IBM Plex Sans;color:#8a93a0'); const jr=txt(jup,34,150,'quote: sell now',mono+'font-size:30px;color:#7b8492');
-const outB=box(A2+1340,360,460,220); txt(outB,34,26,'A buyer pays','font:500 28px IBM Plex Sans;color:#8a93a0'); const outV=txt(outB,34,92,'$0.00',mono+'font-size:76px;color:#3ecf8e;font-weight:500;letter-spacing:-.03em');
+const bagB=box(A2+120,360,460,220); txt(bagB,34,26,'The bag','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(bagB,34,100,TK('OTC',46,IL+'margin-right:16px')+'119,802 OTC',mono+'font-size:46px;color:#e9edf2');
+const jup=box(A2+730,330,460,280); txt(jup,34,26,BR('jupiter.svg',46,IL+'margin-right:16px')+'Jupiter','font:600 44px IBM Plex Sans;color:#e9edf2'); txt(jup,34,90,'an exchange on Solana','font:400 26px IBM Plex Sans;color:#8a93a0'); const jr=txt(jup,34,150,'quote: sell now',mono+'font-size:30px;color:#7b8492');
+const outB=box(A2+1340,360,460,220); txt(outB,34,26,'A buyer pays','font:500 28px IBM Plex Sans;color:#8a93a0'); txt(outB,340,100,TK('USDC',62),'');
+const outV=txt(outB,34,92,'$0.00',mono+'font-size:76px;color:#3ecf8e;font-weight:500;letter-spacing:-.03em');
 const l2a=mkpath('M'+(A2+580)+' 470 L'+(A2+730)+' 470','#2f3640',4), l2b=mkpath('M'+(A2+1190)+' 470 L'+(A2+1340)+' 470','#2f3640',4);
 // ---- stage 3 : book
 const A3=X(3);
@@ -51,17 +52,26 @@ txt(world,A3+120,740,'The white part is what you get back. The red part is the l
 // ---- stage 4 : approve
 const A4=X(5);
 txt(world,A4+120,200,'One approval in your wallet','font:600 56px IBM Plex Sans;color:#e9edf2');
-const apb=mk('<div style="position:absolute;left:'+(A4+120)+'px;top:360px;width:520px;height:110px;border-radius:22px;background:#e9edf2;color:#0b0d10;display:flex;align-items:center;justify-content:center;font:600 44px IBM Plex Sans">Approve once</div>',world);
-const rowsB=box(A4+760,300,1040,520);
-const rowT=['Sell OTC, close its account','Sell LMAOI, close its account','Sell TrumpWars, close its account','Sell ANSEM, close its account','\u2026 and every other bag'];
-const rws=rowT.map((r,i)=>{const n=mk('<div style="position:absolute;left:34px;right:34px;top:'+(26+i*96)+'px;height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #232830;font:500 32px IBM Plex Sans;color:#e9edf2"><span>'+r+'</span><span class="st" style="'+mono+'font-size:26px;color:#3ecf8e;opacity:0">sold \u00b7 closed</span></div>',rowsB); return {n,st:n.querySelector('.st')};});
-const depo=txt(world,A4+120,560,'<div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS BACK IN YOUR WALLET</div><div id="h-dep" style="'+mono+'font-size:92px;font-weight:500;color:#3ecf8e;letter-spacing:-.04em">+0.0000 SOL</div>','opacity:0');
+const PHX=A4+100, PHY=290;
+const phf=mk('<div style="position:absolute;left:'+PHX+'px;top:'+PHY+'px;width:520px;height:640px;border-radius:26px;background:#181818;border:2px solid #2e2e2e;box-shadow:0 30px 80px rgba(0,0,0,.6)"></div>',world);
+txt(phf,28,26,BR('phantom.svg',52,'border-radius:14px'),'');
+txt(phf,96,34,'Confirm transaction','font:600 32px IBM Plex Sans;color:#ffffff');
+txt(phf,28,100,'<div style="display:flex;align-items:center;gap:12px;background:#222;border-radius:12px;padding:10px 16px;font:500 22px IBM Plex Mono;color:#c9c9c9"><svg width="26" height="26" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#181c22"/><path d="M5 8l5.2 5.2 3-3L19 16" fill="none" stroke="#ff5c61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="#e9edf2" stroke-width="2.2" stroke-linecap="round"/></svg>writeoff-rho.vercel.app</div>','');
+txt(phf,28,176,'BALANCE CHANGES','font:500 20px IBM Plex Sans;letter-spacing:.12em;color:#8e8e8e');
+const phRows=[['OTC','OTC','\u2212119,802','#ff7a59',0],['USDC','USDC','+'+NUM.exit.toFixed(2),'#3ecf8e',0],['SOL','SOL','+0.0015','#3ecf8e',0]].map((r,i)=>txt(phf,28,214+i*76,'<div style="display:flex;align-items:center;gap:16px;width:464px;height:64px;background:#222;border-radius:14px;padding:0 16px;box-sizing:border-box;justify-content:space-between"><div style="display:flex;align-items:center;gap:14px">'+TK(r[0],40)+'<span style="font:600 28px IBM Plex Sans;color:#fff">'+r[1]+'</span></div><span style="font:500 28px IBM Plex Mono;color:'+r[3]+'">'+r[2]+'</span></div>',''));
+txt(phf,28,446,'<div style="display:flex;align-items:center;gap:14px;width:464px;height:64px;background:#222;border-radius:14px;padding:0 16px;box-sizing:border-box"><div style="display:flex">'+['Huss','TrumpWars','fone','OWED'].map((s,i)=>TK(s,40,'border:2px solid #222;margin-left:'+(i?-12:0)+'px')).join('')+'</div><span style="font:500 24px IBM Plex Sans;color:#c9c9c9">and the other bags</span></div>','');
+txt(phf,28,536,'<div style="display:flex;gap:14px"><div style="width:224px;height:64px;border-radius:32px;background:#2a2a2a;color:#fff;display:flex;align-items:center;justify-content:center;font:600 28px IBM Plex Sans">Cancel</div></div>','');
+const apb=txt(phf,262,536,'Confirm','width:230px;height:64px;border-radius:32px;background:#ab9ff2;color:#181818;display:flex;align-items:center;justify-content:center;font:600 28px IBM Plex Sans');
+const rowsB=box(A4+760,280,1040,460);
+const rowT=[['OTC','Sell OTC, close its account'],['Huss','Sell Huss, close its account'],['TrumpWars','Sell TrumpWars, close its account'],['fone','Sell fone, close its account'],[null,'\u2026 and every other bag']];
+const rws=rowT.map((r,i)=>{const n=mk('<div style="position:absolute;left:34px;right:34px;top:'+(20+i*88)+'px;height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #232830;font:500 32px IBM Plex Sans;color:#e9edf2"><span style="display:flex;align-items:center;gap:18px">'+(r[0]?TK(r[0],46):'<span style="width:46px"></span>')+r[1]+'</span><span class="st" style="'+mono+'font-size:26px;color:#3ecf8e;opacity:0">sold \u00b7 closed</span></div>',rowsB); return {n,st:n.querySelector('.st')};});
+const depo=txt(world,A4+760,775,TK('SOL',88)+'<div><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS BACK IN YOUR WALLET</div><div id="h-dep" style="'+mono+'font-size:80px;font-weight:500;color:#3ecf8e;letter-spacing:-.04em;line-height:1.05">+0.0000 SOL</div></div>','opacity:0;display:flex;align-items:center;gap:24px');
 const depEl=depo.querySelector('#h-dep');
 
 // ---- stage 4 : explain (endpoint wall)
 const A4e=X(4);
 const EP=ENDPOINTS.groups; const wallChips=[]; let nEP=0;
-txt(world,A4e+96,150,'<span style="background:#3ecf8e;color:#0b0d10;border-radius:8px;padding:4px 12px;font:600 24px IBM Plex Sans;margin-right:14px">CG</span>Every CoinGecko endpoint the app calls','font:600 46px IBM Plex Sans;color:#e9edf2');
+txt(world,A4e+96,150,BR('coingecko.png',44,IL+'border-radius:50%;margin-right:16px')+'Every CoinGecko endpoint the app calls','font:600 46px IBM Plex Sans;color:#e9edf2');
 const panelPos=[[A4e+960,230,864],[A4e+960,490,864],[A4e+96,230,840],[A4e+960,690,864]];
 const order=[2,0,1,3];
 EP.forEach((g,gi)=>{ const pp=panelPos[gi==2?2:(gi==0?0:(gi==1?1:3))]; const h=70+g.items.length*52+16;
@@ -104,7 +114,7 @@ window.draw_h=function(t){
   wallChips.forEach((w,j)=>{ let s0; if(w.k) s0=at('hx',w.k)+0.15*w.i+(w.g===3?0.9+0.12*w.i:0); else s0=hx[0]+0.1+0.15*(w.g*3+w.i); const k=eo3(seg(t,s0,s0+0.35)); w.c.style.opacity=0.3+0.7*k; w.c.style.transform='translate3d(0,'+((1-k)*14)+'px,0)'; w.c.style.borderColor=k>0.9?(w.k?'#3ecf8e':'#5aa0ff'):'#2f3640'; if(k>0.5)lit++; });
   epnEl.textContent=lit;
   // stage4
-  const h5=T.h5; apb.style.opacity=eo4(seg(t,h5[0]-0.1,h5[0]+0.5)); const pr=seg(t,h5[0]+0.9,h5[0]+1.1)*(1-seg(t,h5[0]+1.1,h5[0]+1.4)); apb.style.transform='scale('+(1-0.05*pr)+')';
+  const h5=T.h5; phf.style.opacity=eo4(seg(t,h5[0]-0.1,h5[0]+0.5)); phf.style.transform='translate3d(0,'+((1-eo4(seg(t,h5[0]-0.1,h5[0]+0.5)))*40)+'px,0)'; const pr=seg(t,h5[0]+0.9,h5[0]+1.1)*(1-seg(t,h5[0]+1.1,h5[0]+1.4)); apb.style.transform='scale('+(1-0.06*pr)+')'; apb.style.background=pr>0.3?'#c9c0f7':'#ab9ff2';
   rowsB.style.opacity=eo3(seg(t,h5[0]+0.1,h5[0]+0.7));
   rws.forEach((r,i)=>{const k=eo3(seg(t,h5[0]+1.2+i*0.35,h5[0]+1.6+i*0.35)); r.st.style.opacity=k; });
   const dk=seg(t,h5[0]+1.4,h5[1]); depo.style.opacity=eo3(seg(t,h5[0]+1.4,h5[0]+1.9)); depEl.textContent='+'+(NUM.sol*eo3(dk)).toFixed(4)+' SOL';

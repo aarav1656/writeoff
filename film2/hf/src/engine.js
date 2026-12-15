@@ -30,4 +30,8 @@ function seamStyle(node,t,S0,S1,first,last){
 }
 const COL={ground:'#0b0d10',panel:'#12151a',raised:'#181c22',border:'#232830',strong:'#2f3640',text:'#e9edf2',sec:'#8a93a0',ter:'#7b8492',loss:'#ff5c61',saved:'#3ecf8e',warn:'#f5a524',link:'#5aa0ff'};
 
-const NUM={paid:496.54,exit:77.80,loss:496.54-77.80,bags:21,bagsWord:'TWENTY',sol:0.2132,solUsd:12,tax:284,sells:'1,998'};
+const IMG=(p,sz,x)=>'<img src="assets/'+p+'" width="'+sz+'" height="'+sz+'" style="display:block;flex:none;'+(x||'')+'">';
+const TK=(s,sz,x)=>IMG('tokens/'+s+'.png',sz,'border-radius:50%;object-fit:cover;'+(x||''));
+const BR=(n,sz,x)=>IMG('brand/'+n,sz,x||'');
+const IL='display:inline-block;vertical-align:middle;margin-right:12px;';
+const NUM={paid:496.54,exit:77.40,loss:496.54-77.40,bags:21,bagsWord:'TWENTY',sol:0.2093,solUsd:12,tax:297,sells:'2,006'};

@@ -1,0 +1,152 @@
+{
+ "OTC": {
+  "mint": "MukLDtJ8Cx9DxLbeyLRSWPSposTMWuwHANbuaudpump",
+  "name": "OTC",
+  "symbol": "OTC",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102176519/large/pn8lxl1irryda52qtilqq983b8ep.?1788018945"
+ },
+ "Huss": {
+  "mint": "CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump",
+  "name": "Huss",
+  "symbol": "Huss",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102180540/large/IMG_3882.jpeg?1796349772"
+ },
+ "TrumpWars": {
+  "mint": "31HzUsjzTt7FBCGnDy68cBnELayVsnd3zYEBtsXXpump",
+  "name": "Trump Wars",
+  "symbol": "TrumpWars",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102180081/large/046DB77B-5836-4CA5-82AD-F11823DAA690.jpeg?1793802891"
+ },
+ "Winter": {
+  "mint": "C8Y7UFotk9JUf8B6ssFy6ZXDBnuinxrRV6FYu14Xpump",
+  "name": "Winter Arc",
+  "symbol": "Winter",
+  "image_url": "https://assets.geckoterminal.com/sr91ertw73lokdgoz4kb5ugeoyi7"
+ },
+ "OWED": {
+  "mint": "Dpgt4i8AExpDcumBwpEJ8rUzZwuj2RLMq2B9b12vpump",
+  "name": "Owed",
+  "symbol": "OWED",
+  "image_url": "https://assets.geckoterminal.com/jsmu33j8v2f6q4ip4opxri9kaaaw"
+ },
+ "UBM": {
+  "mint": "C1fJqH7ieBgmGjL87ReoX94ATeDomvnnWzrksVRNpump",
+  "name": "Universal Brain Model",
+  "symbol": "UBM",
+  "image_url": "https://assets.geckoterminal.com/tph3qwrg1pz8g28i0e75oo3gjea8"
+ },
+ "Moe": {
+  "mint": "AEtWwKRUfvgyMVDWLvNYgeTiVAC1YfRujmyssrG6pump",
+  "name": "モエ",
+  "symbol": "Moe",
+  "image_url": "https://assets.geckoterminal.com/5sj0jfz76rif5tekr8l8dlw1ji1t"
+ },
+ "JIMMY": {
+  "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+  "name": "Jimmy Rustles",
+  "symbol": "JIMMY",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102180412/large/ivxggoguvrnxuj1wnbtft1xw6u4g.?1795532164"
+ },
+ "Squishy": {
+  "mint": "2GDKok8kwNcfLWrtZ6AMeiecqt5WapzJhcLXaL4Qpump",
+  "name": "Squishy",
+  "symbol": "Squishy",
+  "image_url": "https://assets.geckoterminal.com/fra4ba9uk326qj0qq5ud5o6zla81"
+ },
+ "MANIFEST": {
+  "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+  "name": "Manifesting",
+  "symbol": "MANIFEST",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102173340/large/manifesting.jpg?1779374701"
+ },
+ "Ibex": {
+  "mint": "DYxYsFH17cSfyNyxmQjo8hgZiLrYmrkeEzC1mX6Mpump",
+  "name": "Schopenhauerian Ibex",
+  "symbol": "Ibex",
+  "image_url": "https://assets.geckoterminal.com/lra0udtqhje5zvsc6d1tvul248hz"
+ },
+ "QGUY": {
+  "mint": "59TtnkSEBXWMLZkMdMnPt45qwyhxescXAm19xSkNpump",
+  "name": "Just a Quantum Guy",
+  "symbol": "QGUY",
+  "image_url": "https://assets.geckoterminal.com/wvbgefel377iu7f5cvlksagesu1a"
+ },
+ "three": {
+  "mint": "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+  "name": "three.ws",
+  "symbol": "three",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102173088/large/Generated_Image_April_29__2026_-_11_39AM.jpg?1777732999"
+ },
+ "TEST": {
+  "mint": "Wd77xH2MGrDQCNTtMiG5vpT9v7XpWYRG6Nq6jPUpump",
+  "name": "Testicular",
+  "symbol": "TEST",
+  "image_url": "https://assets.geckoterminal.com/3ztqyny0wzt8cgbk7aq9op3nzpby"
+ },
+ "WOJAK": {
+  "mint": "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+  "name": "Wojak",
+  "symbol": "WOJAK",
+  "image_url": "https://coin-images.coingecko.com/coins/images/70552/large/o6zl61yh9k32fu3rimuoe4sxlfeq.?1762469550"
+ },
+ "mihao": {
+  "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+  "name": "ni hao cat",
+  "symbol": "mihao",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102180225/large/g1i6vgqt2s0oe4tclnb3j8zbg8jz.?1794394690"
+ },
+ "bitchwife": {
+  "mint": "8DLFn83WtGQ1TAfpoSFgFvuxVpUo2MqHWLzDJWL3pump",
+  "name": "bitch wife",
+  "symbol": "bitchwife",
+  "image_url": "https://assets.geckoterminal.com/o7azqfpeslvtuoehtpz2qwj62tf5"
+ },
+ "wizardcat": {
+  "mint": "6W3H5nEzuLUpTbcMrhRfMiDPCZ4QuBmZPBkeAMzypump",
+  "name": "Wizard Cat",
+  "symbol": "wizardcat",
+  "image_url": "https://assets.geckoterminal.com/7z3g23u2k6sc6l9f6qtuuoh6kgjn"
+ },
+ "Joby": {
+  "mint": "4SnKwnz6DyagftnFqdxsvWvehrcbEDhxmmXNQk2Jpump",
+  "name": "Free Joby",
+  "symbol": "Joby",
+  "image_url": "https://assets.geckoterminal.com/uyires6ftyrrhmym2uvgxq7ap2jd"
+ },
+ "Doom": {
+  "mint": "nLN1ajRRJbxK2bViJENkaVeAuLigPEWycc1fXHLpump",
+  "name": "Stare of Doom",
+  "symbol": "Doom",
+  "image_url": "https://assets.geckoterminal.com/7156qntddtkmbpv0welarm7yrkoy"
+ },
+ "EKOS": {
+  "mint": "CwubepDFJndzSKFmAMAm9u8Xx3PrizAwSq8hcGimpump",
+  "name": "EKOS",
+  "symbol": "EKOS",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102179669/large/ekos.jpg?1792541160"
+ },
+ "USDC": {
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602"
+ },
+ "SOL": {
+  "mint": "So11111111111111111111111111111111111111112",
+  "name": "Wrapped SOL",
+  "symbol": "SOL",
+  "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989"
+ },
+ "fone": {
+  "mint": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+  "name": "apeonfone",
+  "symbol": "fone",
+  "image_url": "https://coin-images.coingecko.com/coins/images/102176480/large/4f8dx0m7hfvmbi1skahg5bjkwx7d.?1787890380"
+ },
+ "Chadmas": {
+  "mint": "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump",
+  "name": "Chadmas",
+  "symbol": "Chadmas",
+  "image_url": "https://assets.geckoterminal.com/apc6y103skhkgoa76t2r31vqo8dm"
+ }
+}

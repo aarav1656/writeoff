@@ -2,22 +2,20 @@
 (function(){
 const S=document.getElementById('sc-p'); const [S0,S1]=SC.p;
 const mark=(sz)=>'<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#181c22"/><path d="M5 8l5.2 5.2 3-3L19 16" fill="none" stroke="#ff5c61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18.5h14" stroke="#e9edf2" stroke-width="2.2" stroke-linecap="round"/></svg>';
-let GID=0;
-const coinSvg=(sz,label,hue)=>{const g='cg'+(GID++);return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 200 200"><defs><radialGradient id="'+g+'" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="hsl('+hue+',85%,78%)"/><stop offset=".45" stop-color="hsl('+hue+',70%,52%)"/><stop offset="1" stop-color="hsl('+hue+',65%,30%)"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#'+g+')"/><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3"/><circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4"/>'+(label?'<text x="100" y="118" text-anchor="middle" font-family="IBM Plex Mono" font-weight="500" font-size="54" fill="rgba(20,12,0,.78)">'+label+'</text>':'<path d="M70 120 l22 -26 l16 16 l22 -30" fill="none" stroke="rgba(20,12,0,.6)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>')+'</svg>';};
 const PH=[0,1,2].map(i=>mk('<div style="position:absolute;inset:0"></div>',S));
 const [ph1,ph2,ph3]=PH;
 // chip in phases 1 and 3
-const chipHtml='<div style="position:absolute;left:96px;top:70px;display:flex;align-items:center;gap:18px"><div style="width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7fe0a5,#1f7a4a)"></div><div><div style="font:500 28px IBM Plex Mono;color:#e9edf2">57CLUh\u2026wev1d</div><div style="font:400 21px IBM Plex Sans;color:#8a93a0;margin-top:2px">a real Solana wallet, read from the chain</div></div></div>';
+const chipHtml='<div style="position:absolute;left:96px;top:70px;display:flex;align-items:center;gap:18px"><div style="width:52px;height:52px;border-radius:50%;background:#181c22;border:2px solid #2f3640;display:flex;align-items:center;justify-content:center">'+BR('solana-mark.svg',28)+'</div><div><div style="font:500 28px IBM Plex Mono;color:#e9edf2">57CLUh\u2026wev1d</div><div style="font:400 21px IBM Plex Sans;color:#8a93a0;margin-top:2px">a real Solana wallet, read from the chain</div></div></div>';
 mk(chipHtml,ph1); mk(chipHtml,ph3);
 // ---------- PH1 crash
 const floorY=880;
 mk('<div style="position:absolute;left:96px;top:'+floorY+'px;width:1728px;height:2px;background:#2f3640"></div>',ph1);
 const shadow=mk('<div style="position:absolute;left:360px;top:'+(floorY-14)+'px;width:320px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(10px)"></div>',ph1);
-const coin=mk('<div style="position:absolute;left:380px;top:0;width:280px;height:280px">'+coinSvg(280,'OTC',42)+'</div>',ph1);
+const coin=mk('<div style="position:absolute;left:380px;top:0;width:280px;height:280px">'+TK('OTC',280,'box-shadow:0 0 0 6px rgba(255,255,255,.14),0 30px 60px rgba(0,0,0,.5)')+'</div>',ph1);
 const bag=mk('<div style="position:absolute;left:560px;top:0;font:600 50px IBM Plex Sans;letter-spacing:.14em;color:#0b0d10;background:#e9edf2;padding:10px 26px 12px;border-radius:8px;transform-origin:left center">BAG</div>',ph1);
 const card=mk('<div style="position:absolute;left:1010px;top:260px;width:800px;height:560px;border-radius:20px;background:#12151a;border:2px solid #232830"></div>',ph1);
 const lbl=(txt,x,y,c)=>mk('<div style="position:absolute;left:'+x+'px;top:'+y+'px;font:500 24px IBM Plex Sans;letter-spacing:.08em;color:'+(c||'#8a93a0')+'">'+txt+'</div>',card);
-lbl('OTC \u00b7 119,802 TOKENS',40,36);
+lbl(TK('OTC',34,IL)+'OTC \u00b7 119,802 TOKENS',40,26);
 const paidLbl=lbl('PAID',40,100);
 const paidVal=mk('<div style="position:absolute;left:40px;top:128px;font:500 84px IBM Plex Mono;color:#e9edf2;letter-spacing:-.02em">$496.54</div>',card);
 const worthLbl=lbl('A BUYER PAYS TODAY',430,100);
@@ -35,12 +33,13 @@ const chips=['Sells the bag','Books the loss','Refunds the deposit'].map((s,i)=>
 const btn=mk('<div style="position:absolute;left:660px;top:820px;width:600px;height:110px;border-radius:20px;background:#e9edf2;color:#0b0d10;display:flex;align-items:center;justify-content:center;font:600 44px IBM Plex Sans;transform-origin:center">One approval</div>',ph2);
 // ---------- PH3 grid + calendar + locks
 const R3=rng(7);
-const gx0=110,gy0=290,cell=140;
-const bags=[]; for(let i=0;i<NUM.bags;i++){const c=i%7,r=Math.floor(i/7);const hue=Math.floor(R3()*300+20);
-  const n=mk('<div style="position:absolute;left:'+(gx0+c*cell)+'px;top:'+(gy0+r*cell)+'px;width:110px;height:110px"></div>',ph3);
-  n.innerHTML='<div class="cn" style="position:absolute;inset:0">'+coinSvg(110,'',hue)+'</div><div class="dn" style="position:absolute;right:-6px;bottom:-6px;width:42px;height:42px;border-radius:50%;background:#ff5c61;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6" stroke="#0b0d10" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lk" style="position:absolute;left:-10px;top:-12px;width:46px;height:46px;border-radius:12px;background:#f5a524;display:flex;align-items:center;justify-content:center;opacity:0"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#0b0d10"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#0b0d10" stroke-width="2.6" fill="none"/></svg></div>';
-  bags.push({n,c,r,hue,dn:n.querySelector('.dn'),lk:n.querySelector('.lk'),cn:n.querySelector('.cn'),ord:R3()});}
-const gridTitle=mk('<div style="position:absolute;left:130px;top:170px;font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.06em">ABOUT '+NUM.bagsWord+' BAGS, EACH WORTH LESS THAN IT COST</div>',ph3);
+const GRID=['OTC','Huss','TrumpWars','fone','OWED','Chadmas','UBM','Squishy','MANIFEST','Moe','JIMMY','EKOS','QGUY','three','TEST','WOJAK','Joby','Doom','wizardcat'];
+const gx0=110,gy0=270,cell=140,rowH=176;
+const bags=[]; GRID.forEach((sym,i)=>{const c=i%7,r=Math.floor(i/7);
+  const n=mk('<div style="position:absolute;left:'+(gx0+c*cell)+'px;top:'+(gy0+r*rowH)+'px;width:110px;height:110px"></div>',ph3);
+  n.innerHTML='<div class="cn" style="position:absolute;inset:0">'+TK(sym,110,'border:3px solid #232830;box-sizing:border-box')+'</div><div style="position:absolute;left:-15px;width:140px;top:120px;text-align:center;font:500 22px IBM Plex Mono;color:#8a93a0;white-space:nowrap">'+sym+'</div><div class="dn" style="position:absolute;right:-6px;bottom:-6px;width:42px;height:42px;border-radius:50%;background:#ff5c61;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6" stroke="#0b0d10" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lk" style="position:absolute;left:-10px;top:-12px;width:46px;height:46px;border-radius:12px;background:#f5a524;display:flex;align-items:center;justify-content:center;opacity:0"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#0b0d10"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#0b0d10" stroke-width="2.6" fill="none"/></svg></div>';
+  bags.push({n,c,r,dn:n.querySelector('.dn'),lk:n.querySelector('.lk'),cn:n.querySelector('.cn'),ord:R3()});});
+const gridTitle=mk('<div style="position:absolute;left:130px;top:170px;font:500 28px IBM Plex Sans;color:#8a93a0;letter-spacing:.06em">ABOUT TWENTY BAGS, EACH WORTH LESS THAN IT COST</div>',ph3);
 // calendar
 const calX=1130,calY=210,cw=96,ch=90;
 const cal=mk('<div style="position:absolute;left:'+calX+'px;top:'+calY+'px;width:710px;height:700px;border-radius:20px;background:#12151a;border:2px solid #232830;overflow:hidden"></div>',ph3);
@@ -54,7 +53,7 @@ const ring=mk('<div style="position:absolute;width:112px;height:112px;border-rad
 const d31=days[30].n; ring.style.left=(parseFloat(d31.style.left)-8)+'px'; ring.style.top=(parseFloat(d31.style.top)-8)+'px';
 const shut=mk('<div style="position:absolute;left:0;top:-704px;width:100%;height:704px;background:#0b0d10;border-bottom:4px solid #ff5c61;display:flex;align-items:flex-end;justify-content:center"><div style="font:600 64px IBM Plex Sans;letter-spacing:.04em;color:#ff5c61;padding-bottom:70px;text-align:center;line-height:1.1">TAX YEAR<br>CLOSES DEC 31</div></div>',cal);
 // locks counter
-const cnt=mk('<div style="position:absolute;left:1130px;top:270px;width:690px;opacity:0"><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS LOCKED IN THIS WALLET</div><div id="p-lock" style="font:600 150px IBM Plex Mono;color:#f5a524;letter-spacing:-.04em;margin-top:8px">0.0000</div><div style="font:500 44px IBM Plex Mono;color:#e9edf2;margin-top:-8px">SOL <span style="color:#8a93a0;font-weight:400">\u2248 $11 held until each account closes</span></div></div>',ph3);
+const cnt=mk('<div style="position:absolute;left:1130px;top:270px;width:690px;opacity:0"><div style="font:500 26px IBM Plex Sans;color:#8a93a0;letter-spacing:.08em">DEPOSITS LOCKED IN THIS WALLET</div><div id="p-lock" style="font:600 150px IBM Plex Mono;color:#f5a524;letter-spacing:-.04em;margin-top:8px">0.0000</div><div style="font:500 44px IBM Plex Mono;color:#e9edf2;margin-top:-8px">SOL <span style="color:#8a93a0;font-weight:400">\u2248 $12 held until each account closes</span></div></div>',ph3);
 const lockEl=cnt.querySelector('#p-lock');
 
 function drawP(t){
