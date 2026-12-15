@@ -56,32 +56,46 @@ export async function POST(req: NextRequest) {
     return error('account must be a valid Solana public key.', 400);
   }
 
-  const requestedBatch = Number(req.nextUrl.searchParams.get('batch') ?? 0);
-  if (!Number.isSafeInteger(requestedBatch) || requestedBatch < 0 || requestedBatch > 200) {
-    return error('batch must be an integer from 0 to 200.', 400);
+  const stageParam = req.nextUrl.searchParams.get('stage');
+  if (stageParam && stageParam !== 'dust' && stageParam !== 'empty') return error('stage must be dust or empty.', 400);
+  const cursor = req.nextUrl.searchParams.get('cursor') ?? '';
+  if (cursor) {
+    try { new PublicKey(cursor); } catch { return error('cursor must be a Solana public key.', 400); }
   }
 
   try {
     const result = await scanWallet(account);
     if (result.state !== 'ok') return error('This wallet has no empty or dust accounts to close.', 409);
-    const items = result.dust.map((row) => ({ mint: row.mint, program: row.program, intent: 'burn' as const }));
-    const built = await buildTransactions(account, items, result.emptyAccounts);
-    const tx = built.txs[requestedBatch];
-    if (!tx) return error(requestedBatch === 0 ? 'This wallet has no empty or dust accounts to close.' : 'All close-account batches are complete.', 409);
+    const stage = stageParam ?? (result.dust.length ? 'dust' : 'empty');
+    const dust = [...result.dust].filter((row) => row.mint > cursor).sort((a, b) => a.mint.localeCompare(b.mint));
+    const empties = [...result.emptyAccounts].filter((item) => item.account > cursor).sort((a, b) => a.account.localeCompare(b.account));
+    const selectedDust = stage === 'dust' ? dust.slice(0, 1) : [];
+    const selectedEmpties = stage === 'empty' ? empties.slice(0, 12) : [];
+    if (!selectedDust.length && !selectedEmpties.length) return error('All close-account batches are complete.', 409);
 
-    const href = `/api/actions/close-dust?account=${encodeURIComponent(account)}&batch=${requestedBatch + 1}`;
+    const built = await buildTransactions(account, selectedDust.map((row) => ({ mint: row.mint, program: row.program, intent: 'burn' as const })), selectedEmpties);
+    const tx = built.txs[0];
+    if (!tx) return error('Could not build a close-account transaction.', 502);
+    const hasMoreDust = stage === 'dust' && dust.length > 1;
+    const hasEmpties = result.emptyAccounts.length > 0;
+    const hasMoreEmpties = stage === 'empty' && empties.length > selectedEmpties.length;
+    const nextStage = hasMoreDust ? 'dust' : hasMoreEmpties || (stage === 'dust' && hasEmpties) ? 'empty' : null;
+    const nextCursor = hasMoreDust ? selectedDust[0].mint : hasMoreEmpties ? selectedEmpties.at(-1)!.account : '';
+    const href = nextStage
+      ? `/api/actions/close-dust?account=${encodeURIComponent(account)}&stage=${nextStage}${nextCursor ? `&cursor=${encodeURIComponent(nextCursor)}` : ''}`
+      : '';
     return json({
       type: 'transaction',
       transaction: tx.base64,
       message: `${tx.label}. Review the transaction in your wallet before signing.`,
-      links: { next: requestedBatch + 1 < built.txs.length
+      links: { next: nextStage
         ? { type: 'inline', action: {
             type: 'action',
             title: 'Writeoff',
             icon: `${req.nextUrl.origin}/icon.svg`,
             description: 'Continue closing empty and dust token accounts.',
             label: 'Close next batch',
-            links: { actions: [{ type: 'transaction', href, label: `Close next batch (${requestedBatch + 2} of ${built.txs.length})` }] },
+            links: { actions: [{ type: 'transaction', href, label: 'Close next batch' }] },
           } }
         : { type: 'inline', action: {
             type: 'completed',
