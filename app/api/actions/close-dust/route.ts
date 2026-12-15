@@ -36,8 +36,8 @@ export async function GET(req: NextRequest) {
       icon: `${req.nextUrl.origin}/icon.svg`,
       title: 'Writeoff',
       description: result.state === 'ok'
-        ? `Close empty and dust token accounts. Live rent to reclaim: ${rent.toFixed(5)} SOL.`
-        : 'Close empty and dust token accounts and reclaim their rent.',
+        ? `Close empty and dust token accounts. Deposit to reclaim: ${rent.toFixed(5)} SOL.`
+        : 'Close empty and dust token accounts and reclaim their deposits.',
       label: 'Close accounts',
       disabled: !hasCloseable,
       links: { actions: [{ type: 'transaction', label: 'Close accounts', href: `/api/actions/close-dust?account=${encodeURIComponent(account)}` }] },

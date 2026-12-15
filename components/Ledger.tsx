@@ -216,7 +216,7 @@ export function Ledger() {
               </div>
             </div>
             <ul className="steps">
-              <li><b>Read</b><span>Balances come from Solana, what you paid comes from CoinGecko.</span></li>
+              <li><b>Read</b><span>Balances and what you paid come from CoinGecko, checked against Solana.</span></li>
               <li><b>Price</b><span>Each bag is valued at what Jupiter will pay for it right now.</span></li>
               <li><b>Book</b><span>One approval sells every bag and closes its empty account.</span></li>
             </ul>
@@ -235,7 +235,7 @@ export function Ledger() {
               </div>
               <div className="ident-facts">
                 {ok ? (
-                  <><b>{ok.provenance.heldMints}</b> tokens held, <b>{ok.rows.length}</b> under water, <b>{sol(ok.reclaimableRentLamports)}</b> of rent to reclaim</>
+                  <><b>{ok.provenance.heldMints}</b> tokens held, <b>{ok.rows.length}</b> under water, <b>{sol(ok.reclaimableRentLamports)}</b> of deposit to reclaim</>
                 ) : scanning ? 'Reading CoinGecko, Solana and Jupiter' : ''}
               </div>
             </div>
@@ -344,7 +344,7 @@ export function Ledger() {
 
               {(ok.dust.length > 0 || ok.emptyAccounts.length > 0) && (
                 <section className="panel" style={{ marginTop: 20 }} aria-label="Rent recovery">
-                  <div className="panel-head"><h2 className="grow">Rent to reclaim</h2><span className="muted" style={{ fontSize: 13 }}>{sol(ok.reclaimableRentLamports)}</span></div>
+                  <div className="panel-head"><h2 className="grow">Deposit to reclaim</h2><span className="muted" style={{ fontSize: 13 }}>{sol(ok.reclaimableRentLamports)}</span></div>
                   <div className="rows">
                     {ok.dust.length > 0 && (
                       <label className="row">
@@ -395,7 +395,7 @@ export function Ledger() {
                   </ol>
                   <div className="totals">
                     <div className="kv"><span>USDC received</span><b>{usd(outcome.results.reduce((s, r) => s + (r.usdcReceived ?? 0), 0))}</b></div>
-                    <div className="kv"><span>Net SOL, rent back less fees</span><b>{(outcome.results.reduce((s, r) => s + (r.solDeltaLamports ?? 0), 0) / 1e9).toFixed(5)}</b></div>
+                    <div className="kv"><span>Net SOL, deposits back less fees</span><b>{(outcome.results.reduce((s, r) => s + (r.solDeltaLamports ?? 0), 0) / 1e9).toFixed(5)}</b></div>
                     <div className="kv"><span>Positions verified closed on-chain</span><b>{outcome.postCondition.remainingMints.length === 0 ? 'All' : `${outcome.postCondition.remainingMints.length} remain`}</b></div>
                     <button className="btn" style={{ marginTop: 12, alignSelf: 'flex-start' }} onClick={() => download(`writeoff-receipt-${outcome.wallet.slice(0, 6)}.csv`, receiptCsv(outcome))}>Download receipt CSV</button>
                   </div>
@@ -427,7 +427,7 @@ export function Ledger() {
                 <div className={plan.taxSavedUsd > 0 ? 'kv saved' : 'kv'}><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
                 <div className="kv"><span>Sold for, about</span><b>{usd(selectedExit)} USDC</b></div>
                 <div className="kv"><span>Minimum received ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}</b></div>
-                <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
+                <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}</b></div>
               </div>
               {Number(gains) > 0 && selectedRows.length > 0 ? (
                 <p className="hint" style={{ color: 'var(--text)' }}>Selling these {selectedRows.length} {selectedRows.length === 1 ? 'bag' : 'bags'} offsets {usd(plan.offsetUsd)} of your {usd(Number(gains))} gains{Number(rate) > 0 ? `, saving about ${usd(plan.taxSavedUsd)} at ${rate}%` : ''}.</p>
@@ -465,7 +465,7 @@ export function Ledger() {
             <label className="dlg-row" key={r.mint}>
               <input type="checkbox" className="cb" checked onChange={() => toggle(r.mint)} aria-label={`Remove ${r.symbol} from the batch`} />
               <Disc seed={r.mint} label={r.symbol} size={28} />
-              <span className="grow"><b style={{ fontWeight: 500 }}>Sell {qty(r.held)} {r.symbol}</b><span className="sub">Close the account, rent back {sol(r.rentLamports)}</span></span>
+              <span className="grow"><b style={{ fontWeight: 500 }}>Sell {qty(r.held)} {r.symbol}</b><span className="sub">Close the account, deposit back {sol(r.rentLamports)}</span></span>
               <b style={{ fontWeight: 500 }}>+{usd(r.exitUsd)}</b>
             </label>
           ))}
@@ -477,7 +477,7 @@ export function Ledger() {
             <div className="kv"><span>You receive about</span><b>{usd(selectedExit)} USDC</b></div>
             <div className="kv"><span>At least ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))} USDC</b></div>
             <div className="kv"><span>Worst price impact</span><b>{Math.max(0, ...selectedRows.map((r) => r.priceImpactPct ?? 0)).toFixed(2)}%</b></div>
-            <div className="kv"><span>Rent returned</span><b>{sol(rentBack)}</b></div>
+            <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}</b></div>
             <div className="kv"><span>Loss booked</span><b>{usd(selectedLoss)}</b></div>
           </div>
           <div className="dlg-actions">
