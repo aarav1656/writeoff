@@ -32,6 +32,10 @@ Wallets whose aggregate CoinGecko PnL passes $1,000,000 receive a **Not a retail
 - `tests/scan.test.ts` re-reads CoinGecko, the RPC and Jupiter independently and checks every row. Skewing the formula turns it red; restoring it turns it green.
 - `tests/no-key-leak.sh` greps every client asset of the deployed build for the CoinGecko key, the RPC key and the signing key. Planting a key in a static file turns it red.
 
+## Who asked for it
+
+Traders describe the need in their own words. On r/CryptoTax an adviser tells a memecoin trader: "If memecoins went to zero and you're still holding them, sell them or burn them this year. Realize the loss." On X, @degenparblo writes after Solana's rent cut: "old accounts auto refund? no how do you get it back? close the empty ones". The twelve named people, fifteen verbatim quotes and the direct alternatives, each read from its live page, live in `gtm/writeoff`.
+
 ## Screenshots
 
 ![Losing positions with the plan rail: bookable loss, offset against gains, tax saved, rent returned](docs/ledger.png)

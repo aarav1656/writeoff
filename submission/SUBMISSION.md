@@ -12,6 +12,9 @@ Writeoff sells your underwater memecoins at the price Jupiter will really pay, b
 - Demo film: submission/demo.mp4 (2 min 35 s)
 - Numbers behind the film: submission/NUMBERS.md
 
+## Who asked for it
+Traders say it in their own words. On r/CryptoTax an adviser tells a memecoin trader: "If memecoins went to zero and you're still holding them, sell them or burn them this year. Realize the loss." On X, @degenparblo writes after Solana's rent cut: "old accounts auto refund? no how do you get it back? close the empty ones". Writeoff is that advice and that close, in one approval. Twelve named people, fifteen verbatim quotes and the direct alternatives, each read from its live page, are in gtm/writeoff.
+
 ## What the project does
 Paste any Solana address. Writeoff finds every losing memecoin bag in the wallet, shows what the wallet paid and what Jupiter will pay for the bag this second, and totals the loss you can book before the year closes. Enter this year's realized gains and a tax rate to see the offset and the tax saved. To book it, the wallet owner approves once and Writeoff sends one transaction per bag, each selling the bag and closing its emptied token account so the small deposit returns to the wallet. A CSV receipt lists every transaction signature.
 
