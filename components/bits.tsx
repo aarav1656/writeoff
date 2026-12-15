@@ -7,8 +7,25 @@ export function hue(s: string): number {
   return h;
 }
 
-export function Disc({ seed, label, size = 32 }: { seed: string; label: string; size?: number }) {
+export function Disc({ seed, label, size = 32, src }: { seed: string; label: string; size?: number; src?: string | null }) {
   const h = hue(seed);
+  const [broken, setBroken] = useState(false);
+  if (src && !broken) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="disc disc-img"
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setBroken(true)}
+        style={{ width: size, height: size }}
+      />
+    );
+  }
   return (
     <span
       className="disc"

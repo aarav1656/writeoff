@@ -82,6 +82,28 @@ export async function fetchBalances(wallet: string): Promise<Balances> {
   };
 }
 
+/** Logo per mint from the onchain tokens/multi endpoint; CoinGecko's "missing.png" placeholder and absent images are left out so callers fall back to the letter disc. */
+export async function fetchTokenImages(mints: string[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  const chunks: string[][] = [];
+  for (let i = 0; i < mints.length; i += 30) chunks.push(mints.slice(i, i + 30));
+  const bodies = await Promise.all(
+    chunks.map((chunk) =>
+      getJson<{ data: { attributes: { address: string; image_url: string | null } }[] }>(
+        `${ROOT}/onchain/networks/solana/tokens/multi/${chunk.join(',')}`,
+        { headers: headers() },
+      ).catch(() => null),
+    ),
+  );
+  for (const body of bodies) {
+    for (const t of body?.data ?? []) {
+      const url = t.attributes.image_url;
+      if (url && url.startsWith('https://') && !/missing/i.test(url)) out[t.attributes.address] = url.replace('/large/', '/small/');
+    }
+  }
+  return out;
+}
+
 export async function fetchTokenPrices(mints: string[]): Promise<Record<string, number>> {
   const out: Record<string, number> = {};
   for (let i = 0; i < mints.length; i += 30) {

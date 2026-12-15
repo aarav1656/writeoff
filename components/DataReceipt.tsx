@@ -35,7 +35,7 @@ export function DataReceipt({ calls, slot, asOf }: { calls: Call[]; slot?: numbe
           <span>{kb.toFixed(0)} KB read</span>
           {slot !== undefined && <span>Solana slot {slot.toLocaleString()}</span>}
           {asOf && <span>Read {new Date(asOf).toUTCString()}</span>}
-          <a href="https://www.coingecko.com/en/api?utm_source=writeoff&utm_medium=referral" target="_blank" rel="noreferrer">Data by CoinGecko</a>
+          <a href="https://www.coingecko.com/en/api?utm_source=writeoff&utm_medium=referral" target="_blank" rel="noreferrer" className="brand"><img src="/brand/coingecko.png" alt="" width={14} height={14} />Data by CoinGecko</a>
         </div>
       </div>
     </details>

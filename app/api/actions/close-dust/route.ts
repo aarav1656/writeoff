@@ -30,10 +30,12 @@ export async function GET(req: NextRequest) {
     const rent = result.state === 'ok'
       ? [...result.dust, ...result.emptyAccounts].reduce((sum, item) => sum + item.rentLamports, 0) / 1e9
       : 0;
+    const logoMints = result.state === 'ok' ? [...result.dust].filter((r) => r.imageUrl).slice(0, 4).map((r) => r.mint) : [];
+    const icon = logoMints.length ? `${req.nextUrl.origin}/api/actions/icon?m=${logoMints.join(',')}` : `${req.nextUrl.origin}/icon.svg`;
     const hasCloseable = result.state === 'ok' && (result.dust.length + result.emptyAccounts.length > 0);
     return json({
       type: 'action',
-      icon: `${req.nextUrl.origin}/icon.svg`,
+      icon,
       title: 'Writeoff',
       description: result.state === 'ok'
         ? `Close empty and dust token accounts. Deposit to reclaim: ${rent.toFixed(5)} SOL.`

@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import type { Row } from '@/lib/types';
 import type { ChartPoint, Postmortem, Tone } from '@/lib/postmortem';
 import { price, short } from '@/lib/format';
+import { Disc } from './bits';
 import './postmortem.css';
 
 type Loaded = (Postmortem & { state: 'ok' }) | { state: 'error'; error: string };
@@ -116,9 +117,12 @@ function Drawer({ row, wallet, onClose }: { row: Row; wallet: string; onClose: (
     <div className="pm-scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <aside className="pm-drawer" role="dialog" aria-modal="true" aria-label={`Post-mortem for ${row.symbol}`}>
         <header className="pm-head">
-          <div>
-            <h2>Why {row.symbol} died</h2>
-            <a className="ext mono" style={{ fontSize: 12 }} href={`https://solscan.io/token/${row.mint}`} target="_blank" rel="noreferrer">{short(row.mint)}</a>
+          <div className="pm-title">
+            <Disc seed={row.mint} label={row.symbol} size={36} src={row.imageUrl} />
+            <div>
+              <h2>Why {row.symbol} died</h2>
+              <a className="ext mono" style={{ fontSize: 12 }} href={`https://solscan.io/token/${row.mint}`} target="_blank" rel="noreferrer">{short(row.mint)}</a>
+            </div>
           </div>
           <button ref={closeRef} className="icon-btn" onClick={onClose} aria-label="Close post-mortem">✕</button>
         </header>

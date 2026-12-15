@@ -350,7 +350,7 @@ export function Ledger() {
                         <td><input type="checkbox" className="cb" aria-label={`Select ${r.symbol}`} checked={picked.has(r.mint)} onChange={() => toggle(r.mint)} /></td>
                         <td className="c-tok">
                           <div className="tok">
-                            <Disc seed={r.mint} label={r.symbol} />
+                            <Disc seed={r.mint} label={r.symbol} src={r.imageUrl} />
                             <div className="tok-t">
                               <span className="tok-sym">{r.symbol}</span>
                               <span className="tok-sub">
@@ -486,8 +486,8 @@ export function Ledger() {
         {ok && <DataReceipt calls={[...scanCalls, ...gainsCalls, ...(fxResp?.calls ?? [])]} slot={ok.provenance.slot} asOf={ok.provenance.asOf} />}
 
         <footer className="foot">
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko</a>
-          <span>Exits quoted by Jupiter. Settled on Solana.</span>
+          <a className="brand" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer"><img src="/brand/coingecko.png" alt="" width={16} height={16} />Data by CoinGecko</a>
+          <span className="brand"><img src="/brand/jupiter.svg" alt="" width={16} height={16} />Exits quoted by Jupiter. <img src="/brand/solana.png" alt="" width={16} height={16} />Settled on Solana.</span>
           <span>Not tax advice.</span>
         </footer>
       </main>
@@ -508,7 +508,7 @@ export function Ledger() {
           {selectedRows.map((r) => (
             <label className="dlg-row" key={r.mint}>
               <input type="checkbox" className="cb" checked onChange={() => toggle(r.mint)} aria-label={`Remove ${r.symbol} from the batch`} />
-              <Disc seed={r.mint} label={r.symbol} size={28} />
+              <Disc seed={r.mint} label={r.symbol} size={28} src={r.imageUrl} />
               <span className="grow"><b style={{ fontWeight: 500 }}>Sell {qty(r.held)} {r.symbol}</b><span className="sub">Close the account, deposit back {sol(r.rentLamports)}</span></span>
               <b style={{ fontWeight: 500 }}>+{usd(r.exitUsd)}</b>
             </label>

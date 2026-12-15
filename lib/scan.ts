@@ -1,5 +1,5 @@
 import { PublicKey } from '@solana/web3.js';
-import { Balances, PnlRow, MAX_PAGES, fetchBalances, fetchPnlPage, fetchTokenPrices } from './coingecko';
+import { Balances, PnlRow, MAX_PAGES, fetchBalances, fetchPnlPage, fetchTokenImages, fetchTokenPrices } from './coingecko';
 import { HeldAccount, readTokenAccounts } from './chain';
 import { mapLimit } from './http';
 import { quoteToUsdc } from './jupiter';
@@ -61,9 +61,10 @@ export async function scanWallet(input: string): Promise<ScanResult> {
   const bigC = cands.filter((c) => c.basis >= DUST_BASIS_USD);
   const toQuote = bigC.slice(0, QUOTE_BUDGET);
 
-  const [quotes, prices] = await Promise.all([
+  const [quotes, prices, images] = await Promise.all([
     mapLimit(toQuote, 5, (c) => quoteToUsdc(c.acct.mint, c.acct.amountRaw)),
     fetchTokenPrices(toQuote.map((c) => c.acct.mint)),
+    fetchTokenImages([...toQuote, ...dustC.slice(0, 60)].map((c) => c.acct.mint)),
   ]);
 
   const build = (c: Cand, exitUsd: number, routes: number, impact: number | null, cgPrice: number | undefined): Row => {
@@ -75,6 +76,7 @@ export async function scanWallet(input: string): Promise<ScanResult> {
       mint: c.acct.mint,
       symbol: c.pnl.symbol,
       name: c.pnl.name,
+      imageUrl: images[c.acct.mint] ?? null,
       program: c.acct.program,
       account: c.acct.account,
       rentLamports: c.acct.lamports,

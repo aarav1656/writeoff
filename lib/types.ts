@@ -4,6 +4,7 @@ export interface Row {
   mint: string;
   symbol: string;
   name: string;
+  imageUrl: string | null;
   program: 'spl' | 'token2022';
   account: string;
   rentLamports: number;
