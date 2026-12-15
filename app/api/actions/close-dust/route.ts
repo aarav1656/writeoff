@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function buildAction(req: NextRequest) {
   const body = await req.json().catch(() => null) as { account?: string } | null;
   const account = body?.account ?? '';
   try {
@@ -105,7 +105,18 @@ export async function POST(req: NextRequest) {
             label: 'Done',
           } } },
     });
-  } catch {
+  } catch (e) {
+    console.error('close-dust build failed', e instanceof Error ? e.message : e);
     return error('Could not build a close-account transaction. Try again after the wallet data refreshes.', 502);
   }
+}
+
+export async function POST(req: NextRequest) {
+  const clone = req.clone() as NextRequest;
+  let res = await buildAction(req);
+  if (res.status === 502) {
+    console.error('close-dust build failed once, retrying');
+    res = await buildAction(clone);
+  }
+  return res;
 }
