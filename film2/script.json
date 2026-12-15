@@ -1,0 +1,198 @@
+[
+ {
+  "id": "p1",
+  "scene": "problem",
+  "text": "This wallet paid four hundred ninety seven dollars for one meme coin. A buyer would pay seventy seven today. Traders call that a bag.",
+  "screen": "OTC coin crashes; paid bar vs exit bar; counter 497 to 77",
+  "cap": "This wallet paid four hundred ninety-seven dollars for one memecoin. A buyer would pay seventy-seven today. Traders call that a bag."
+ },
+ {
+  "id": "p2",
+  "scene": "problem",
+  "text": "Writeoff sells bags like this, books the loss against your taxes, and refunds your locked deposits, all with one approval.",
+  "screen": "Writeoff wordmark over the crash, one approval button",
+  "cap": "Writeoff sells bags like this, books the loss against your taxes, and refunds your locked deposits, all with one approval."
+ },
+ {
+  "id": "p3",
+  "scene": "problem",
+  "text": "This wallet holds about thirty of them. Sell at a loss before December thirty first, and the loss lowers your tax bill.",
+  "screen": "grid of thirty bags, calendar closing on Dec 31",
+  "cap": "This wallet holds about thirty of them. Sell at a loss before December thirty-first, and the loss lowers your tax bill."
+ },
+ {
+  "id": "p4",
+  "scene": "problem",
+  "text": "Every token you held also keeps a small deposit locked until its account is closed. Here, about eleven dollars.",
+  "screen": "locked deposit tags total 0.2047 SOL about $11",
+  "cap": "Every token you held also keeps a small deposit locked until its account is closed. Here, about eleven dollars."
+ },
+ {
+  "id": "s1",
+  "scene": "solution",
+  "text": "Writeoff does three things, with one approval.",
+  "screen": "three verbs and one approval button",
+  "cap": "Writeoff does three things, with one approval."
+ },
+ {
+  "id": "s2",
+  "scene": "solution",
+  "text": "It sells each bag at the price a buyer will really pay, and books the loss.",
+  "screen": "bags sold into loss ledger",
+  "cap": "It sells each bag at the price a buyer will really pay, and books the loss."
+ },
+ {
+  "id": "s3",
+  "scene": "solution",
+  "text": "Then it closes the empty accounts, and the deposits come back to you.",
+  "screen": "accounts close, SOL returns",
+  "cap": "Then it closes the empty accounts, and the deposits come back to you."
+ },
+ {
+  "id": "h1",
+  "scene": "how",
+  "text": "Paste any wallet address. CoinGecko, a crypto data service, tells it what the wallet holds, what it paid for each token, and every trade it made.",
+  "screen": "flow: address -> CoinGecko balances, PnL, trades",
+  "cap": "Paste any wallet address. CoinGecko, a crypto data service, tells it what the wallet holds, what it paid for each token, and every trade it made."
+ },
+ {
+  "id": "h2",
+  "scene": "how",
+  "text": "Then it double-checks them on the Solana network itself, so a stale number never becomes a claim.",
+  "screen": "Solana RPC cross-check",
+  "cap": "Then it double-checks them on the Solana network itself, so a stale number never becomes a claim."
+ },
+ {
+  "id": "h3",
+  "scene": "how",
+  "text": "For every losing bag it asks Jupiter, an exchange, what a buyer would pay right now.",
+  "screen": "Jupiter exit quote per bag",
+  "cap": "For every losing bag it asks Jupiter, an exchange, what a buyer would pay right now."
+ },
+ {
+  "id": "h4",
+  "scene": "how",
+  "text": "What you paid, minus that price, is the loss you can book.",
+  "screen": "paid minus exit = bookable loss",
+  "cap": "What you paid, minus that price, is the loss you can book."
+ },
+ {
+  "id": "hx",
+  "scene": "how",
+  "text": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades. It sets your local currency and the market mood too.",
+  "screen": "endpoint wall: post-mortem, currency, market mood",
+  "cap": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades. It sets your local currency and the market mood too."
+ },
+ {
+  "id": "h5",
+  "scene": "how",
+  "text": "Then you approve once in your wallet, and every bag sells and every account closes.",
+  "screen": "one approval, accounts closed, rent back",
+  "cap": "Then you approve once in your wallet, and every bag sells and every account closes."
+ },
+ {
+  "id": "a1",
+  "scene": "arch",
+  "text": "Under the hood, small server routes scan the wallet, build the transactions and draw the share card.",
+  "screen": "architecture: routes scan, build, og, actions",
+  "cap": "Under the hood, small server routes scan the wallet, build the transactions and draw the share card."
+ },
+ {
+  "id": "a2",
+  "scene": "arch",
+  "text": "The data keys stay on the server. Only your wallet can sign.",
+  "screen": "keys server-side, wallet adapter signs",
+  "cap": "The data keys stay on the server. Only your wallet can sign."
+ },
+ {
+  "id": "l1",
+  "scene": "live",
+  "text": "Here is that same wallet in the live app: about thirty bags worth less than it paid.",
+  "screen": "live scan of the wallet",
+  "cap": "Here is that same wallet in the live app: about thirty bags worth less than it paid."
+ },
+ {
+  "id": "l2",
+  "scene": "live",
+  "text": "Each row sets what it paid, from CoinGecko, against what Jupiter pays today. The gap is the loss.",
+  "screen": "paid vs exit rows",
+  "cap": "Each row sets what it paid, from CoinGecko, against what Jupiter pays today. The gap is the loss."
+ },
+ {
+  "id": "l3",
+  "scene": "live",
+  "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars.",
+  "screen": "gains field auto-filled",
+  "cap": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars."
+ },
+ {
+  "id": "l4",
+  "scene": "live",
+  "text": "Selling these bags books about sixteen hundred dollars of loss. At twenty four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits.",
+  "screen": "tax saved, deposit returned",
+  "cap": "Selling these bags books about sixteen hundred dollars of loss. At twenty-four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits."
+ },
+ {
+  "id": "l5",
+  "scene": "live",
+  "text": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it.",
+  "screen": "Not a retail wallet stamp (second wallet)",
+  "cap": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it."
+ },
+ {
+  "id": "l6",
+  "scene": "live",
+  "text": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep.",
+  "screen": "review before sign",
+  "cap": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep."
+ },
+ {
+  "id": "l7",
+  "scene": "live",
+  "text": "We rehearsed all forty one transactions on the live network without sending them. All forty one would go through.",
+  "screen": "41 of 41 dry runs",
+  "cap": "We rehearsed all forty-one transactions on the live network without sending them. All forty-one would go through."
+ },
+ {
+  "id": "l8",
+  "scene": "live",
+  "text": "Every result is also a link. A share card to post, and a Blink: a link that opens as a transaction in your wallet.",
+  "screen": "share card, Blink returns 0.17285 SOL",
+  "cap": "Every result is also a link. A share card to post, and a Blink: a link that opens as a transaction in your wallet."
+ },
+ {
+  "id": "c1",
+  "scene": "close",
+  "text": "Is one wallet enough? We checked three samples of one hundred recent meme coin traders.",
+  "screen": "three samples of 100 wallets",
+  "cap": "Is one wallet enough? We checked three samples of a hundred recent memecoin traders."
+ },
+ {
+  "id": "c2",
+  "scene": "close",
+  "text": "Of seventy eight losing bags, seventy two still had a buyer.",
+  "screen": "72 of 78",
+  "cap": "Of seventy-eight losing bags, seventy-two still had a buyer."
+ },
+ {
+  "id": "c3",
+  "scene": "close",
+  "text": "In the latest sample, real buyer prices found two hundred twenty five dollars more loss to book than listed prices.",
+  "screen": "$320 vs $95 bars",
+  "cap": "In the latest sample, real buyer prices found two hundred twenty-five dollars more loss to book than listed prices."
+ },
+ {
+  "id": "c4",
+  "scene": "close",
+  "text": "The code is on GitHub, and its tests check every row against live data.",
+  "screen": "github",
+  "cap": "The code is on GitHub, and its tests check every row against live data."
+ },
+ {
+  "id": "c5",
+  "scene": "close",
+  "text": "Writeoff turns your losing meme coins into a tax loss, and gets your deposits back, in one approval.",
+  "screen": "end card",
+  "cap": "Writeoff turns your losing memecoins into a tax loss, and gets your deposits back, in one approval."
+ }
+]

@@ -1,0 +1,73 @@
+{
+ "voice": "kamal",
+ "maxWps": 9,
+ "gap": 0.3,
+ "terms": [
+  [
+   "CoinGecko",
+   "coin[\\s-]*gecko"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "p1",
+   "text": "This wallet paid four hundred ninety seven dollars for one meme coin. A buyer would pay seventy seven today. Traders call that a bag."
+  },
+  {
+   "id": "p2",
+   "text": "Writeoff sells bags like this, books the loss against your taxes, and refunds your locked deposits, all with one approval."
+  },
+  {
+   "id": "p3",
+   "text": "This wallet holds about thirty of them. Sell at a loss before December thirty first, and the loss lowers your tax bill."
+  },
+  {
+   "id": "p4",
+   "text": "Every token you held also keeps a small deposit locked until its account is closed. Here, about eleven dollars."
+  },
+  {
+   "id": "s1",
+   "text": "Writeoff does three things, with one approval."
+  },
+  {
+   "id": "s2",
+   "text": "It sells each bag at the price a buyer will really pay, and books the loss."
+  },
+  {
+   "id": "s3",
+   "text": "Then it closes the empty accounts, and the deposits come back to you."
+  },
+  {
+   "id": "h1",
+   "text": "Paste any wallet address. CoinGecko, a crypto data service, tells it what the wallet holds, what it paid for each token, and every trade it made."
+  },
+  {
+   "id": "h2",
+   "text": "Then it double-checks them on the Solana network itself, so a stale number never becomes a claim."
+  },
+  {
+   "id": "h3",
+   "text": "For every losing bag it asks Jupiter, an exchange, what a buyer would pay right now."
+  },
+  {
+   "id": "h4",
+   "text": "What you paid, minus that price, is the loss you can book."
+  },
+  {
+   "id": "hx",
+   "text": "CoinGecko also explains why a bag died: its security flags, price history, liquidity pulls, top holders and recent trades. It sets your local currency and the market mood too."
+  },
+  {
+   "id": "h5",
+   "text": "Then you approve once in your wallet, and every bag sells and every account closes."
+  },
+  {
+   "id": "a1",
+   "text": "Under the hood, small server routes scan the wallet, build the transactions and draw the share card."
+  },
+  {
+   "id": "a2",
+   "text": "The data keys stay on the server. Only your wallet can sign."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "voice": "kamal",
+ "maxWps": 9,
+ "gap": 0.3,
+ "terms": [
+  [
+   "CoinGecko",
+   "coin[\\s-]*gecko"
+  ]
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Here is that same wallet in the live app: about thirty bags worth less than it paid."
+  },
+  {
+   "id": "l2",
+   "text": "Each row sets what it paid, from CoinGecko, against what Jupiter pays today. The gap is the loss."
+  },
+  {
+   "id": "l3",
+   "text": "Losses only save tax against profits already taken. So Writeoff reads the sells this wallet made since January, and fills in the profit: more than four thousand dollars."
+  },
+  {
+   "id": "l4",
+   "text": "Selling these bags books about sixteen hundred dollars of loss. At twenty four percent, that saves about four hundred dollars in tax, and returns eleven dollars of deposits."
+  },
+  {
+   "id": "l5",
+   "text": "A wallet showing three billion dollars of profit is a fund, not a person, so Writeoff refuses to plan for it."
+  },
+  {
+   "id": "l6",
+   "text": "Back to this wallet. Before you sign, you review every sale and every deposit, and untick any bag you want to keep."
+  },
+  {
+   "id": "l7",
+   "text": "We rehearsed all forty one transactions on the live network without sending them. All forty one would go through."
+  },
+  {
+   "id": "l8",
+   "text": "Every result is also a link. A share card to post, and a Blink: a link that opens as a transaction in your wallet."
+  },
+  {
+   "id": "c1",
+   "text": "Is one wallet enough? We checked three samples of one hundred recent meme coin traders."
+  },
+  {
+   "id": "c2",
+   "text": "Of seventy eight losing bags, seventy two still had a buyer."
+  },
+  {
+   "id": "c3",
+   "text": "In the latest sample, real buyer prices found two hundred twenty five dollars more loss to book than listed prices."
+  },
+  {
+   "id": "c4",
+   "text": "The code is on GitHub, and its tests check every row against live data."
+  },
+  {
+   "id": "c5",
+   "text": "Writeoff turns your losing meme coins into a tax loss, and gets your deposits back, in one approval."
+  }
+ ]
+}

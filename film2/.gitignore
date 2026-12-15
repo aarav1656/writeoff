@@ -1,0 +1,10 @@
+hf/assets/
+hf/snap*/
+hf/.hyperframes/
+hf/index.html
+vo/A/
+vo/B/
+vo/*.log
+sheets/
+*.wav
+*.mp4

@@ -1,0 +1,75 @@
+{
+  "_doc": "Locked narration voices on the mini VoiceStudio (voiceb). Approved by Kamal 2026-10-03. Keys are product names or roles; profile is the VoiceStudio profile id.",
+  "voices": {
+    "kamal": {
+      "profile": "b7af9f2a",
+      "desc": "Kamal clone (VoiceB-kamalfile), the founder voice",
+      "use": "founder pitch, Janus, anything 'in my voice'"
+    },
+    "janus": {
+      "profile": "b7af9f2a",
+      "desc": "Kamal clone, mastered",
+      "use": "Janus films"
+    },
+    "riya": {
+      "profile": "191e251b",
+      "desc": "Riya",
+      "use": "Chiron films"
+    },
+    "chiron": {
+      "profile": "191e251b",
+      "desc": "Riya",
+      "use": "Chiron films"
+    },
+    "beat": {
+      "profile": "d9309ccb",
+      "desc": "Designed: female, young adult, moderate pitch, Korean accent",
+      "use": "Beat films"
+    },
+    "heracles": {
+      "profile": "c781242d",
+      "desc": "Designed: male, young adult, moderate pitch, Chinese accent, mastered",
+      "use": "Heracles films"
+    },
+    "dibs": {
+      "profile": "79c338df",
+      "desc": "Kamal clone, denoised ref (Kamal (clean))",
+      "use": "Dibs films; chosen by Kamal 2026-11-12"
+    },
+    "postmark": {
+      "profile": "191e251b",
+      "desc": "Riya",
+      "use": "Postmark films; chosen by Kamal 2026-11-12 (shares narrator with Chiron by his choice)"
+    },
+    "shipday": {
+      "profile": "ba9611c2",
+      "desc": "Kaveri clone, reads ~55% slower than designed voices",
+      "use": "Shipday films; chosen by Kamal 2026-11-12"
+    },
+    "margin": {
+      "profile": "ba9611c2",
+      "desc": "Kaveri clone, reads slower than designed voices",
+      "use": "Margin films; assigned 2026-12-06 (Margin is Kaveri's team)"
+    },
+    "prism-maker": {
+      "profile": "b7af9f2a",
+      "desc": "Kamal clone (VoiceB-kamalfile)",
+      "use": "Prism Maker films; assigned 2026-12-06"
+    },
+    "payable": {
+      "profile": "191e251b",
+      "desc": "Riya (fallback: Sakib clone db906f74 failed Whisper read-back, 12 rejected takes on one line and 5.4 wps rushed speech)",
+      "use": "Payable films; assigned 2026-12-06"
+    },
+    "sakib": {
+      "profile": "db906f74",
+      "desc": "Sakib clone from sakib.mp3, denoised 24k mono, 6.85 s ref. Created 2026-12-06. NOT for narration: slurs words, rushes, fails read-back",
+      "use": "audition only"
+    }
+  },
+  "banned": {
+    "VoiceA-today": "likely the same speaker as Riya, two products would sound like one narrator",
+    "VoiceC-american": "rejected for Heracles, sounded AI",
+    "ElevenLabs premade (Adam, Alex, Brian, Daniel, Liam, Matilda, Samantha, Vikram)": "auditioned 2026-10, all rejected as too AI"
+  }
+}
