@@ -1,10 +1,10 @@
 import { getJson } from './http';
 
-const ROOT = 'https://pro-api.coingecko.com/api/v3';
+export const ROOT = 'https://pro-api.coingecko.com/api/v3';
 export const PAGE_SIZE = 100;
 export const MAX_PAGES = 5;
 
-function headers() {
+export function headers() {
   const key = process.env.COINGECKO_API_KEY;
   if (!key) throw new Error('COINGECKO_API_KEY is not configured');
   return { 'x-cg-pro-api-key': key, accept: 'application/json' };

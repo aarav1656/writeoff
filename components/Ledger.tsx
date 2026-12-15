@@ -4,10 +4,16 @@ import { useWallet } from '@solana/wallet-adapter-react';
 import { VersionedTransaction } from '@solana/web3.js';
 import type { Row, ScanResult } from '@/lib/types';
 import { taxPlan } from '@/lib/formula';
-import { price, qty, short, sol, solscan, usd } from '@/lib/format';
+import { qty, short, sol, solscan } from '@/lib/format';
+import { USD_FX, formatters, localeCurrency } from '@/lib/currency';
+import type { Call } from '@/lib/calls';
+import type { FxResponse } from '@/lib/market';
 import { Outcome, Progress, executePlan } from '@/lib/execute';
 import { planCsv, receiptCsv } from '@/lib/receipt';
 import { GainsInput } from './GainsInput';
+import { CurrencySelect } from './CurrencySelect';
+import { MarketMood } from './MarketMood';
+import { DataReceipt } from './DataReceipt';
 import { ShareCard } from './ShareCard';
 import { Avatar, CopyButton, Disc, External, Mark, WriteoffBar } from './bits';
 
@@ -51,6 +57,13 @@ export function Ledger() {
   const [days, setDays] = useState<number | null>(null);
   const [filter, setFilter] = useState<'all' | 'big' | 'route'>('all');
   const [mounted, setMounted] = useState(false);
+  const [fxResp, setFxResp] = useState<FxResponse | null>(null);
+  const [scanCalls, setScanCalls] = useState<Call[]>([]);
+  const [gainsCalls, setGainsCalls] = useState<Call[]>([]);
+  const fx = fxResp ?? USD_FX;
+  const { usd, fiat, price, symbol } = useMemo(() => formatters(fx), [fx]);
+  const lastRate = useRef(1);
+  const usdcTag = fx.currency === 'USD' ? ' USDC' : ' of USDC';
   const booted = useRef(false);
   const dlg = useRef<HTMLDialogElement>(null);
 
@@ -58,6 +71,29 @@ export function Ledger() {
     setDays(daysLeft());
     setMounted(true);
   }, []);
+
+  const loadFx = useCallback(async (cur: string) => {
+    try {
+      const body = (await (await fetch(`/api/fx?cur=${encodeURIComponent(cur)}`)).json()) as FxResponse | { state: 'error' };
+      if ('currency' in body) {
+        setFxResp(body);
+        localStorage.setItem('writeoff.currency', body.currency);
+      }
+    } catch {
+      /* the ledger stays in USD when CoinGecko rates are unreachable */
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadFx(localStorage.getItem('writeoff.currency') ?? localeCurrency(navigator.language));
+  }, [loadFx]);
+
+  useEffect(() => {
+    if (lastRate.current === fx.fxPerUsd) return;
+    const k = fx.fxPerUsd / lastRate.current;
+    lastRate.current = fx.fxPerUsd;
+    setGains((g) => (g ? String(Math.round(Number(g) * k)) : g));
+  }, [fx.fxPerUsd]);
 
   const run = useCallback(async (w: string) => {
     setScanning(true);
@@ -71,6 +107,7 @@ export function Ledger() {
       const body = await res.json();
       if (body.state === 'error') throw new Error(body.error);
       setScan(body as ScanResult);
+      setScanCalls((body.timings as Call[] | undefined) ?? []);
       if (body.state === 'ok') setPicked(new Set((body.rows as Row[]).filter((r) => r.action === 'sell' && !r.thinExit).map((r) => r.mint)));
     } catch (e) {
       setError(e instanceof Error ? e.message : 'scan failed');
@@ -102,7 +139,7 @@ export function Ledger() {
   const selectedLoss = selectedRows.reduce((s, r) => s + r.bookableLossUsd, 0);
   const selectedPaid = selectedRows.reduce((s, r) => s + r.costBasisUsd, 0);
   const selectedExit = selectedRows.reduce((s, r) => s + r.exitUsd, 0);
-  const plan = taxPlan(selectedLoss, Number(gains) || 0, Number(rate) || 0);
+  const plan = taxPlan(selectedLoss * fx.fxPerUsd, Number(gains) || 0, Number(rate) || 0);
   const dustRows = ok && includeDust ? ok.dust : [];
   const emptyAccts = ok && includeEmpty ? ok.emptyAccounts : [];
   const rentBack = [...selectedRows, ...dustRows].reduce((s, r) => s + r.rentLamports, 0) + emptyAccts.reduce((s, a) => s + a.rentLamports, 0);
@@ -189,6 +226,7 @@ export function Ledger() {
           <a className="brand" href="/"><Mark /> Writeoff</a>
           <span className="chip hide-sm"><span className="dot" /> Solana</span>
           {days !== null && <span className="chip warn hide-sm">Tax year closes in {days} days</span>}
+          {fxResp && <CurrencySelect value={fxResp.currency} list={fxResp.currencies} onChange={(c) => void loadFx(c)} />}
           {connectBtn}
         </div>
       </header>
@@ -243,6 +281,8 @@ export function Ledger() {
             {ok && <ShareCard wallet={ok.wallet} amount={ok.totalBookableLossUsd} />}
           </div>
         )}
+
+        {ok && fxResp && <MarketMood fng={fxResp.fng} market={fxResp.market} />}
 
         {scan?.state === 'not_retail' && (
           <section className="panel gate" aria-label="Not a retail wallet">
@@ -389,7 +429,7 @@ export function Ledger() {
                       <li key={r.id}>
                         <span className="grow">{r.label}</span>
                         <a className="ext mono" style={{ fontSize: 12 }} href={solscan(r.signature)} target="_blank" rel="noreferrer">{short(r.signature, 6)} <External /></a>
-                        <b style={{ fontWeight: 500, minWidth: 96, textAlign: 'right' }}>{r.status === 'finalized' ? (r.usdcReceived ? `+${usd(r.usdcReceived)} USDC` : `${(r.solDeltaLamports ?? 0) / 1e9 >= 0 ? '+' : ''}${((r.solDeltaLamports ?? 0) / 1e9).toFixed(5)} SOL`) : r.error ?? r.status}</b>
+                        <b style={{ fontWeight: 500, minWidth: 96, textAlign: 'right' }}>{r.status === 'finalized' ? (r.usdcReceived ? `+${usd(r.usdcReceived)}${usdcTag}` : `${(r.solDeltaLamports ?? 0) / 1e9 >= 0 ? '+' : ''}${((r.solDeltaLamports ?? 0) / 1e9).toFixed(5)} SOL`) : r.error ?? r.status}</b>
                       </li>
                     ))}
                   </ol>
@@ -416,21 +456,21 @@ export function Ledger() {
               </div>
               <div className="sep" />
               <div>
-                <GainsInput wallet={ok.wallet} value={gains} onChange={setGains} />
+                <GainsInput wallet={ok.wallet} value={gains} onChange={setGains} symbol={symbol} fxPerUsd={fx.fxPerUsd} fmt={usd} onCalls={setGainsCalls} />
                 <div className="chips" role="group" aria-label="Tax rate">
                   {RATES.map((r) => <button key={r} className="fchip" aria-pressed={Number(rate) === r} onClick={() => setRate(String(r))}>{r}%</button>)}
                   <input className="input" aria-label="Other tax rate" placeholder="Other" inputMode="decimal" value={RATES.includes(Number(rate)) ? '' : rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ''))} />
                 </div>
               </div>
               <div>
-                <div className="kv"><span>Offset against gains</span><b>{usd(plan.offsetUsd)}</b></div>
-                <div className={plan.taxSavedUsd > 0 ? 'kv saved' : 'kv'}><span>Estimated tax saved</span><b>{usd(plan.taxSavedUsd)}</b></div>
-                <div className="kv"><span>Sold for, about</span><b>{usd(selectedExit)} USDC</b></div>
+                <div className="kv"><span>Offset against gains</span><b>{fiat(plan.offsetUsd)}</b></div>
+                <div className={plan.taxSavedUsd > 0 ? 'kv saved' : 'kv'}><span>Estimated tax saved</span><b>{fiat(plan.taxSavedUsd)}</b></div>
+                <div className="kv"><span>Sold for, about</span><b>{usd(selectedExit)}{usdcTag}</b></div>
                 <div className="kv"><span>Minimum received ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}</b></div>
-                <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}</b></div>
+                <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}{fx.solFiat !== null && <span className="muted" style={{ fontWeight: 400 }}> ≈ {fiat((rentBack / 1e9) * fx.solFiat)}</span>}</b></div>
               </div>
               {Number(gains) > 0 && selectedRows.length > 0 ? (
-                <p className="hint" style={{ color: 'var(--text)' }}>Selling these {selectedRows.length} {selectedRows.length === 1 ? 'bag' : 'bags'} offsets {usd(plan.offsetUsd)} of your {usd(Number(gains))} gains{Number(rate) > 0 ? `, saving about ${usd(plan.taxSavedUsd)} at ${rate}%` : ''}.</p>
+                <p className="hint" style={{ color: 'var(--text)' }}>Selling these {selectedRows.length} {selectedRows.length === 1 ? 'bag' : 'bags'} offsets {fiat(plan.offsetUsd)} of your {fiat(Number(gains))} gains{Number(rate) > 0 ? `, saving about ${fiat(plan.taxSavedUsd)} at ${rate}%` : ''}.</p>
               ) : (
                 <p className="hint">Tick bags and enter this year’s realized gains to see the tax saved.</p>
               )}
@@ -440,6 +480,8 @@ export function Ledger() {
             </aside>
           </div>
         )}
+
+        {ok && <DataReceipt calls={[...scanCalls, ...gainsCalls, ...(fxResp?.calls ?? [])]} slot={ok.provenance.slot} asOf={ok.provenance.asOf} />}
 
         <footer className="foot">
           <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko</a>
@@ -474,10 +516,10 @@ export function Ledger() {
         </div>
         <div className="dlg-foot">
           <div>
-            <div className="kv"><span>You receive about</span><b>{usd(selectedExit)} USDC</b></div>
-            <div className="kv"><span>At least ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))} USDC</b></div>
+            <div className="kv"><span>You receive about</span><b>{usd(selectedExit)}{usdcTag}</b></div>
+            <div className="kv"><span>At least ({SLIPPAGE * 100}% slippage)</span><b>{usd(selectedExit * (1 - SLIPPAGE))}{usdcTag}</b></div>
             <div className="kv"><span>Worst price impact</span><b>{Math.max(0, ...selectedRows.map((r) => r.priceImpactPct ?? 0)).toFixed(2)}%</b></div>
-            <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}</b></div>
+            <div className="kv"><span>Deposit returned</span><b>{sol(rentBack)}{fx.solFiat !== null && <span className="muted" style={{ fontWeight: 400 }}> ≈ {fiat((rentBack / 1e9) * fx.solFiat)}</span>}</b></div>
             <div className="kv"><span>Loss booked</span><b>{usd(selectedLoss)}</b></div>
           </div>
           <div className="dlg-actions">

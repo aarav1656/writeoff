@@ -1,14 +1,18 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { GainsResult } from '@/lib/gains';
-import { usd } from '@/lib/format';
+import type { Call } from '@/lib/calls';
 
-export function GainsInput({ wallet, value, onChange }: { wallet: string; value: string; onChange: (v: string) => void }) {
+export function GainsInput({ wallet, value, onChange, symbol, fxPerUsd, fmt, onCalls }: { wallet: string; value: string; onChange: (v: string) => void; symbol: string; fxPerUsd: number; fmt: (usd: number) => string; onCalls: (c: Call[]) => void }) {
   const [g, setG] = useState<GainsResult | null>(null);
   const [loading, setLoading] = useState(false);
   const edited = useRef(false);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  const fxRef = useRef(fxPerUsd);
+  fxRef.current = fxPerUsd;
+  const callsRef = useRef(onCalls);
+  callsRef.current = onCalls;
 
   useEffect(() => {
     let live = true;
@@ -17,10 +21,11 @@ export function GainsInput({ wallet, value, onChange }: { wallet: string; value:
     setLoading(true);
     fetch(`/api/scan/gains?wallet=${encodeURIComponent(wallet)}`)
       .then((r) => r.json())
-      .then((body: GainsResult | { state: 'error' }) => {
+      .then((body: (GainsResult & { timings?: Call[] }) | { state: 'error' }) => {
         if (!live || body.state === 'error') return;
+        callsRef.current(body.timings ?? []);
         setG(body);
-        if (!edited.current && body.state !== 'none') onChangeRef.current(String(Math.max(0, Math.round(body.realizedUsd))));
+        if (!edited.current && body.state !== 'none') onChangeRef.current(String(Math.max(0, Math.round(body.realizedUsd * fxRef.current))));
       })
       .catch(() => {})
       .finally(() => live && setLoading(false));
@@ -34,10 +39,11 @@ export function GainsInput({ wallet, value, onChange }: { wallet: string; value:
     <div>
       <label className="field-label" htmlFor="gains">Realized gains this year</label>
       <div className="money">
-        <span>$</span>
+        <span>{symbol}</span>
         <input
           id="gains"
           className="input"
+          style={{ paddingLeft: 14 + 8 * symbol.length }}
           inputMode="decimal"
           value={value}
           onChange={(e) => {
@@ -52,7 +58,7 @@ export function GainsInput({ wallet, value, onChange }: { wallet: string; value:
         {g && g.state !== 'none' && (
           <>
             {g.label}. {g.state === 'ytd' ? `${g.costedSells.toLocaleString()} sells counted. ` : ''}
-            {net !== null && net < 0 ? `Your sells net to a loss of ${usd(-net)}, so no gains to offset. ` : ''}
+            {net !== null && net < 0 ? `Your sells net to a loss of ${fmt(-net)}, so no gains to offset. ` : ''}
             {g.truncated ? 'Very active wallet, the busiest days are partly covered. ' : ''}
             Edit it if your records differ.
           </>
