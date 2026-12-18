@@ -15,7 +15,7 @@ const cors = {
   'X-Blockchain-Ids': 'solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp',
 };
 
-const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: cors });
+const json = (data: unknown, status = 200, cache?: string) => NextResponse.json(data, { status, headers: cache ? { ...cors, 'Cache-Control': cache } : cors });
 const error = (message: string, status: number) => json({ message }, status);
 
 export function OPTIONS() {
@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
       label: 'Close accounts',
       disabled: !hasCloseable,
       links: { actions: [{ type: 'transaction', label: 'Close accounts', href: `/api/actions/close-dust?account=${encodeURIComponent(account)}` }] },
-    });
+    }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=300');
   } catch (e) {
     if (e instanceof Error && /Invalid public key|valid Solana/.test(e.message)) return error('account must be a valid Solana public key.', 400);
     console.error('close-dust read failed', e instanceof Error ? e.message : e);

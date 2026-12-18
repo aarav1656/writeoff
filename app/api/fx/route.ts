@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const cur = (req.nextUrl.searchParams.get('cur') ?? 'usd').slice(0, 8);
   try {
-    return NextResponse.json(await fetchFx(cur));
+    return NextResponse.json(await fetchFx(cur), { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=300' } });
   } catch (e) {
     return NextResponse.json({ state: 'error', error: e instanceof Error ? e.message : 'fx failed' }, { status: 502 });
   }

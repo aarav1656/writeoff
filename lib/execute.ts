@@ -149,7 +149,7 @@ export async function executePlan({ owner, rows, empties, signAll, onProgress }:
   await Promise.all(built.txs.map((t) => run(t.id)));
 
   emit('verifying', 'Re-reading the wallet from the chain');
-  const after = (await (await fetch(`/api/scan?wallet=${owner}`)).json()) as ScanResult;
+  const after = (await (await fetch(`/api/scan?wallet=${owner}&fresh=1`)).json()) as ScanResult;
   const finalizedKinds = results.filter((r) => r.status === 'finalized');
   const touched = new Set(finalizedKinds.flatMap((r) => r.mints));
   const stillThere = after.state === 'ok' ? [...after.rows, ...after.dust].map((r) => r.mint).filter((m) => touched.has(m)) : [];

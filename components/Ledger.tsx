@@ -175,7 +175,7 @@ export function Ledger() {
       };
       const o = await executePlan({ owner: ok.wallet, rows: [...selectedRows, ...dustRows], empties: emptyAccts, signAll, onProgress: setProgress });
       setOutcome(o);
-      const fresh = await (await fetch(`/api/scan?wallet=${ok.wallet}`)).json();
+      const fresh = await (await fetch(`/api/scan?wallet=${ok.wallet}&fresh=1`)).json();
       setScan(fresh);
       setPicked(new Set());
     } catch (e) {
