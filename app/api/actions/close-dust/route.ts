@@ -4,7 +4,7 @@ import { buildTransactions } from '@/lib/build';
 import { scanWallet } from '@/lib/scan';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 const cors = {
   'Access-Control-Allow-Origin': '*',

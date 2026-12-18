@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { PublicKey } from '@solana/web3.js';
 import { BuildEmpty, BuildItem, buildTransactions } from '@/lib/build';
 
-export const maxDuration = 60;
+export const maxDuration = 30;
 export const dynamic = 'force-dynamic';
 
 const isKey = (s: unknown) => {

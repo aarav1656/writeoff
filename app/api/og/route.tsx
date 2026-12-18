@@ -4,7 +4,7 @@ import { scanWallet } from '@/lib/scan';
 import { logoDataUri } from '@/lib/logos';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 export async function GET(req: NextRequest) {
   const wallet = req.nextUrl.searchParams.get('wallet') ?? '';
@@ -53,6 +53,6 @@ export async function GET(req: NextRequest) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=0, s-maxage=600, stale-while-revalidate=3600' } },
+    { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800' } },
   );
 }
